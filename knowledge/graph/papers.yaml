@@ -1,0 +1,2739 @@
+# Paper nodes of the knowledge graph. One entry per published source.
+# Field meanings and allowed values are defined in ontology.yaml.
+# "summary" is a plain-language paraphrase of what the source itself says at the depth given by "grounding".
+# Edit this file, then run: python tools/build_knowledge.py
+
+- id: 2022-marcolla-fhe-survey
+  title: "Survey on Fully Homomorphic Encryption, Theory, and Applications"
+  authors: [Chiara Marcolla, Victor Sucasas, Marc Manzano, Riccardo Bassoli, Frank H.P. Fitzek, Najwa Aaraj]
+  year: 2022
+  venue: Proceedings of the IEEE
+  url: https://eprint.iacr.org/2022/1602
+  area: orientation
+  tier: survey
+  grounding: abstract
+  summary: Broad survey of FHE covering the maths, the main schemes, security, machine-learning uses, cloud uses, and how software and hardware libraries perform.
+  edges:
+    - {rel: surveys, to: fhe}
+
+- id: 2015-peikert-decade-lattice
+  title: "A Decade of Lattice Cryptography"
+  authors: [Chris Peikert]
+  year: 2015
+  venue: Cryptology ePrint Archive 2015/939
+  url: https://eprint.iacr.org/2015/939
+  area: foundations
+  tier: survey
+  grounding: abstract
+  summary: Survey of lattice cryptography centred on the SIS and LWE problems and their ring versions, why they appear to resist quantum attack, and what is built on them.
+  edges:
+    - {rel: surveys, to: lwe}
+    - {rel: surveys, to: rlwe}
+
+- id: 2023-gouert-sok-fhe-libraries
+  title: "SoK: New Insights into Fully Homomorphic Encryption Libraries via Standardized Benchmarks"
+  authors: [Charles Gouert, Dimitris Mouris, Nektarios Georgios Tsoutsos]
+  year: 2023
+  venue: PoPETs 2023
+  url: https://eprint.iacr.org/2022/425
+  area: software
+  tier: survey
+  grounding: abstract
+  summary: Runs one benchmark suite (Terminator 2) across several FHE libraries through a common compiler (T2), and reports which library suits bit, whole-number or real-number workloads.
+  edges:
+    - {rel: surveys, to: fhe-library}
+
+- id: 2023-badawi-demystifying-bootstrapping
+  title: "Demystifying Bootstrapping in Fully Homomorphic Encryption"
+  authors: [Ahmad Al Badawi, Yuriy Polyakov]
+  year: 2023
+  venue: Cryptology ePrint Archive 2023/149
+  url: https://eprint.iacr.org/2023/149
+  area: bootstrapping
+  tier: survey
+  grounding: abstract
+  summary: Survey of bootstrapping across scheme families. CKKS bootstrapping has the highest throughput for real-number vectors; DM (FHEW) and CGGI (TFHE) have the lowest latency for small numbers and can apply a lookup table while refreshing; BGV and BFV sit between and cannot.
+  edges:
+    - {rel: surveys, to: bootstrapping}
+    - {rel: surveys, to: programmable-bootstrapping}
+
+- id: 2018-albrecht-he-standard
+  title: "Homomorphic Encryption Standard"
+  authors: [Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan]
+  year: 2018
+  venue: HomomorphicEncryption.org community standard (ePrint 2019/939)
+  url: https://eprint.iacr.org/2019/939
+  area: standards
+  tier: landmark
+  grounding: abstract
+  summary: The first community standard, approved by HomomorphicEncryption.org in 2018. Specifies the schemes, recommends parameters for set security levels and describes the known attacks with estimated running times.
+  edges:
+    - {rel: standardises, to: parameter-selection}
+
+- id: 2024-bossuat-security-guidelines
+  title: "Security Guidelines for Implementing Homomorphic Encryption"
+  authors: [Jean-Philippe Bossuat, Rosario Cammarota, Ilaria Chillotti, Benjamin R. Curtis, Wei Dai, Huijing Gong, Erin Hales, Duhyeong Kim, Bryan Kumara, Changmin Lee, Xianhui Lu, Carsten Maple, Alberto Pedrouzo-Ulloa, Rachel Player, Yuriy Polyakov, Luis Antonio Ruiz Lopez, Yongsoo Song, Donggeon Yhee]
+  year: 2024
+  venue: IACR Communications in Cryptology 2025 (ePrint 2024/463)
+  url: https://eprint.iacr.org/2024/463
+  area: standards
+  tier: recent
+  grounding: abstract
+  summary: Updated guidance on choosing parameters. Gives example LWE parameter sets per security level, complete FHE parameter sets, and a survey of what help each open-source library gives. Notes an ISO/IEC standardisation effort is under way.
+  edges:
+    - {rel: builds_on, to: 2018-albrecht-he-standard, basis: ours}
+    - {rel: standardises, to: parameter-selection}
+
+- id: 2021-joye-tfhe-guide
+  title: "Guide to Fully Homomorphic Encryption over the [Discretized] Torus"
+  authors: [Marc Joye]
+  year: 2021
+  venue: IACR TCHES 2022 (ePrint 2021/1402)
+  url: https://eprint.iacr.org/2021/1402
+  area: orientation
+  tier: survey
+  grounding: abstract
+  summary: A guide to TFHE and its implementation, with programmable bootstrapping explained in detail.
+  edges:
+    - {rel: surveys, to: tfhe}
+    - {rel: surveys, to: programmable-bootstrapping}
+
+- id: 2023-mann-secure-nn-inference-survey
+  title: "Towards Practical Secure Neural Network Inference: The Journey So Far and the Road Ahead"
+  authors: [Zoltán Ádám Mann, Christian Weinert, Daphnee Chabal, Joppe W. Bos]
+  year: 2023
+  venue: ACM Computing Surveys
+  url: https://eprint.iacr.org/2022/1483
+  area: private-inference
+  tier: survey
+  grounding: abstract
+  summary: Survey of secure neural-network inference with homomorphic encryption and multi-party computation, the properties of each approach, and what blocks large-scale deployment.
+  edges:
+    - {rel: surveys, to: private-inference}
+
+- id: 2010-lyubashevsky-rlwe
+  title: "On Ideal Lattices and Learning with Errors Over Rings"
+  authors: [Vadim Lyubashevsky, Chris Peikert, Oded Regev]
+  year: 2010
+  venue: EUROCRYPT 2010 (full version ePrint 2012/230)
+  url: https://eprint.iacr.org/2012/230
+  area: foundations
+  tier: landmark
+  grounding: abstract
+  summary: Introduces ring-LWE, a structured version of LWE that makes lattice cryptography efficient, and argues it is hard if worst-case problems on ideal lattices are hard even for quantum computers.
+  edges:
+    - {rel: introduces, to: rlwe}
+    - {rel: builds_on, to: 2005-regev-lwe, basis: abstract}
+
+- id: 2010-vandijk-fhe-integers
+  title: "Fully Homomorphic Encryption over the Integers"
+  authors: [Marten van Dijk, Craig Gentry, Shai Halevi, Vinod Vaikuntanathan]
+  year: 2010
+  venue: EUROCRYPT 2010
+  url: https://eprint.iacr.org/2009/616
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: A conceptually simple scheme using only whole-number addition and multiplication, made fully homomorphic with Gentry's techniques. Security rests on the approximate greatest-common-divisor problem.
+  edges:
+    - {rel: builds_on, to: 2009-gentry-fhe, basis: abstract}
+
+- id: 2011-smart-simd
+  title: "Fully Homomorphic SIMD Operations"
+  authors: [N. P. Smart, F. Vercauteren]
+  year: 2011
+  venue: Cryptology ePrint Archive 2011/133
+  url: https://eprint.iacr.org/2011/133
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: Shows how to pack many values into one ciphertext and operate on all of them at once (SIMD), and uses it to run the refresh step in parallel.
+  edges:
+    - {rel: introduces, to: batching}
+
+- id: 2011-brakerski-fhe-from-lwe
+  title: "Efficient Fully Homomorphic Encryption from (Standard) LWE"
+  authors: [Zvika Brakerski, Vinod Vaikuntanathan]
+  year: 2011
+  venue: Cryptology ePrint Archive 2011/344
+  url: https://eprint.iacr.org/2011/344
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: The first FHE based only on standard LWE. Introduces re-linearisation and dimension-modulus reduction, removing the need for ideal lattices and for Gentry's squashing step.
+  edges:
+    - {rel: introduces, to: relinearisation}
+    - {rel: introduces, to: modulus-switching}
+    - {rel: builds_on, to: 2005-regev-lwe, basis: abstract}
+    - {rel: builds_on, to: 2009-gentry-fhe, basis: ours}
+
+- id: 2011-brakerski-bgv
+  title: "Fully Homomorphic Encryption without Bootstrapping"
+  authors: [Zvika Brakerski, Craig Gentry, Vinod Vaikuntanathan]
+  year: 2011
+  venue: Cryptology ePrint Archive 2011/277
+  url: https://eprint.iacr.org/2011/277
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: BGV. Levelled FHE from LWE or ring-LWE that reaches a chosen depth without bootstrapping, keeping bootstrapping as an optional optimisation.
+  edges:
+    - {rel: introduces, to: bgv}
+    - {rel: introduces, to: levelled-he}
+    - {rel: builds_on, to: 2011-brakerski-fhe-from-lwe, basis: ours}
+    - {rel: builds_on, to: 2010-lyubashevsky-rlwe, basis: abstract}
+
+- id: 2012-brakerski-scale-invariant
+  title: "Fully Homomorphic Encryption without Modulus Switching from Classical GapSVP"
+  authors: [Zvika Brakerski]
+  year: 2012
+  venue: Cryptology ePrint Archive 2012/078
+  url: https://eprint.iacr.org/2012/078
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: A scale-invariant scheme in which noise grows linearly per multiplication instead of quadratically, using one modulus throughout. The "B" in BFV.
+  edges:
+    - {rel: builds_on, to: 2011-brakerski-fhe-from-lwe, basis: ours}
+
+- id: 2012-fan-fv
+  title: "Somewhat Practical Fully Homomorphic Encryption"
+  authors: [Junfeng Fan, Frederik Vercauteren]
+  year: 2012
+  venue: Cryptology ePrint Archive 2012/144
+  url: https://eprint.iacr.org/2012/144
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: BFV. Ports Brakerski's scale-invariant scheme to ring-LWE with two optimised relinearisation methods and concrete parameters.
+  edges:
+    - {rel: introduces, to: bfv}
+    - {rel: builds_on, to: 2012-brakerski-scale-invariant, basis: abstract}
+
+- id: 2013-gentry-gsw
+  title: "Homomorphic Encryption from Learning with Errors: Conceptually-Simpler, Asymptotically-Faster, Attribute-Based"
+  authors: [Craig Gentry, Amit Sahai, Brent Waters]
+  year: 2013
+  venue: CRYPTO 2013
+  url: https://eprint.iacr.org/2013/340
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: GSW. Ciphertexts are matrices, so adding and multiplying are mostly matrix operations, with no relinearisation step and no evaluation key. The building block inside FHEW and TFHE bootstrapping.
+  edges:
+    - {rel: introduces, to: gsw}
+    - {rel: builds_on, to: 2005-regev-lwe, basis: abstract}
+
+- id: 2014-alperinsheriff-faster-bootstrapping
+  title: "Faster Bootstrapping with Polynomial Error"
+  authors: [Jacob Alperin-Sheriff, Chris Peikert]
+  year: 2014
+  venue: CRYPTO 2014
+  url: https://eprint.iacr.org/2014/094
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: Bootstraps by arithmetic on GSW ciphertexts instead of boolean circuits, bringing both running time and error growth down to small polynomials.
+  edges:
+    - {rel: builds_on, to: 2013-gentry-gsw, basis: abstract}
+    - {rel: improves, to: bootstrapping}
+
+- id: 2014-ducas-fhew
+  title: "FHEW: Bootstrapping Homomorphic Encryption in less than a second"
+  authors: [Léo Ducas, Daniele Micciancio]
+  year: 2014
+  venue: Cryptology ePrint Archive 2014/816
+  url: https://eprint.iacr.org/2014/816
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: FHEW. Computes one simple bit operation and refreshes the result in about half a second on a personal computer, when HElib then took about six minutes per batch.
+  edges:
+    - {rel: introduces, to: fhew}
+    - {rel: builds_on, to: 2014-alperinsheriff-faster-bootstrapping, basis: ours}
+
+- id: 2016-chillotti-tfhe-asiacrypt
+  title: "Faster Fully Homomorphic Encryption: Bootstrapping in less than 0.1 Seconds"
+  authors: [Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène]
+  year: 2016
+  venue: ASIACRYPT 2016
+  url: https://eprint.iacr.org/2016/870
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: The first TFHE paper. Re-expresses FHEW bootstrapping through a simpler "external product", cutting it from under 1 second to under 0.1 seconds and the bootstrapping key from 1 GB to 24 MB.
+  edges:
+    - {rel: introduces, to: tfhe}
+    - {rel: builds_on, to: 2014-ducas-fhew, basis: abstract}
+    - {rel: builds_on, to: 2013-gentry-gsw, basis: abstract}
+
+- id: 2012-gentry-aes
+  title: "Homomorphic Evaluation of the AES Circuit"
+  authors: [Craig Gentry, Shai Halevi, Nigel P. Smart]
+  year: 2012
+  venue: CRYPTO 2012
+  url: https://eprint.iacr.org/2012/099
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: The first serious benchmark of a real circuit. One AES-128 encryption under BGV took about 4 minutes and 3 GB on a laptop, or about 2 seconds per block when 120 blocks are packed together.
+  edges:
+    - {rel: uses, to: bgv}
+    - {rel: uses, to: batching}
+
+- id: 2016-bajard-rns-bfv
+  title: "A Full RNS Variant of FV like Somewhat Homomorphic Encryption Schemes"
+  authors: [Jean-Claude Bajard, Julien Eynard, Anwar Hasan, Vincent Zucca]
+  year: 2016
+  venue: SAC 2016
+  url: https://eprint.iacr.org/2016/510
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: Makes BFV run entirely on small machine-sized numbers (the residue number system), with no big-number arithmetic. Reports 5x to 20x faster decryption and 2x to 4x faster multiplication.
+  edges:
+    - {rel: introduces, to: rns}
+    - {rel: improves, to: bfv}
+
+- id: 2018-cheon-rns-ckks
+  title: "A Full RNS Variant of Approximate Homomorphic Encryption"
+  authors: [Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song]
+  year: 2018
+  venue: SAC 2018
+  url: https://eprint.iacr.org/2018/931
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: The same small-number trick for CKKS. This "RNS-CKKS" form is what libraries implement. Reports 8.3x faster multiplication at ring dimension 32768.
+  edges:
+    - {rel: improves, to: ckks}
+    - {rel: uses, to: rns}
+    - {rel: builds_on, to: 2017-cheon-ckks, basis: abstract}
+
+- id: 2018-cheon-ckks-bootstrapping
+  title: "Bootstrapping for Approximate Homomorphic Encryption"
+  authors: [Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song]
+  year: 2018
+  venue: EUROCRYPT 2018
+  url: https://eprint.iacr.org/2018/153
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: The first bootstrapping for CKKS, turning it from levelled into fully homomorphic. Refreshing 128 numbers at 12 bits of precision took 139.8 seconds.
+  edges:
+    - {rel: introduces, to: ckks-bootstrapping}
+    - {rel: builds_on, to: 2017-cheon-ckks, basis: abstract}
+
+- id: 2018-chen-bfv-bootstrapping
+  title: "Homomorphic Lower Digits Removal and Improved FHE Bootstrapping"
+  authors: [Hao Chen, Kyoohyung Han]
+  year: 2018
+  venue: EUROCRYPT 2018
+  url: https://eprint.iacr.org/2018/067
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: Faster digit extraction for BFV and BGV bootstrapping, implemented in SEAL. 6.75 seconds for a 7-bit plaintext space with 64 slots.
+  edges:
+    - {rel: improves, to: bootstrapping}
+    - {rel: uses, to: bfv}
+    - {rel: uses, to: bgv}
+
+- id: 2014-halevi-helib-bootstrapping
+  title: "Bootstrapping for HElib"
+  authors: [Shai Halevi, Victor Shoup]
+  year: 2014
+  venue: EUROCRYPT 2015 (ePrint 2014/873)
+  url: https://eprint.iacr.org/2014/873
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: The first practical bootstrapping of fully packed BGV ciphertexts, in HElib. Under 3 minutes for a vector of 1024 elements on one core.
+  edges:
+    - {rel: improves, to: bootstrapping}
+    - {rel: uses, to: bgv}
+    - {rel: implemented_in, to: helib}
+
+- id: 2020-bossuat-ckks-bootstrapping-nonsparse
+  title: "Efficient Bootstrapping for Approximate Homomorphic Encryption with Non-Sparse Keys"
+  authors: [Jean-Philippe Bossuat, Christian Mouchet, Juan Troncoso-Pastoriza, Jean-Pierre Hubaux]
+  year: 2020
+  venue: EUROCRYPT 2021 (ePrint 2020/1203)
+  url: https://eprint.iacr.org/2020/1203
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: CKKS bootstrapping that no longer needs a sparse secret key and stays 128-bit secure. 18 seconds for 32768 numbers at 19.1 bits of mean precision; 14.1x the previous best throughput.
+  edges:
+    - {rel: improves, to: ckks-bootstrapping}
+    - {rel: builds_on, to: 2018-cheon-ckks-bootstrapping, basis: ours}
+
+- id: 2022-bae-meta-bts
+  title: "META-BTS: Bootstrapping Precision Beyond the Limit"
+  authors: [Youngjin Bae, Jung Hee Cheon, Wonhee Cho, Jaehyung Kim, Taekyung Kim]
+  year: 2022
+  venue: CCS 2022
+  url: https://eprint.iacr.org/2022/1167
+  area: bootstrapping
+  tier: recent
+  grounding: abstract
+  summary: Runs CKKS bootstrapping twice in a row to roughly double the precision of the refreshed numbers.
+  edges:
+    - {rel: improves, to: ckks-bootstrapping}
+
+- id: 2021-chillotti-improved-pbs
+  title: "Improved Programmable Bootstrapping with Larger Precision and Efficient Arithmetic Circuits for TFHE"
+  authors: [Ilaria Chillotti, Damien Ligier, Jean-Baptiste Orfila, Samuel Tap]
+  year: 2021
+  venue: ASIACRYPT 2021
+  url: https://eprint.iacr.org/2021/729
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: Removes a one-bit restriction from TFHE's programmable bootstrapping, adds a BFV-style multiplication, and lets bootstrapping handle larger whole numbers with smaller parameters.
+  edges:
+    - {rel: improves, to: programmable-bootstrapping}
+    - {rel: uses, to: tfhe}
+
+- id: 2022-lee-lmkcdey
+  title: "Efficient FHEW Bootstrapping with Small Evaluation Keys, and Applications to Threshold Homomorphic Encryption"
+  authors: [Yongwoo Lee, Daniele Micciancio, Andrey Kim, Rakyong Choi, Maxim Deryabin, Jieun Eom, Donghoon Yoo]
+  year: 2022
+  venue: EUROCRYPT 2023 (ePrint 2022/198)
+  url: https://eprint.iacr.org/2022/198
+  area: bootstrapping
+  tier: recent
+  grounding: abstract
+  summary: A third way to bootstrap FHEW-style ciphertexts that works with any kind of secret key while keeping keys small. Cuts evaluation-key size by more than 30% at 128-bit security.
+  edges:
+    - {rel: improves, to: fhew}
+    - {rel: builds_on, to: 2014-ducas-fhew, basis: abstract}
+    - {rel: builds_on, to: 2016-chillotti-tfhe-asiacrypt, basis: abstract}
+
+- id: 2018-boura-chimera
+  title: "CHIMERA: Combining Ring-LWE-based Fully Homomorphic Encryption Schemes"
+  authors: [Christina Boura, Nicolas Gama, Mariya Georgieva, Dimitar Jetchev]
+  year: 2018
+  venue: NutMiC 2019 (ePrint 2018/758)
+  url: https://eprint.iacr.org/2018/758
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: Shows how to switch a ciphertext between TFHE, BFV and CKKS (HEAAN) so each part of a computation can use the scheme that suits it.
+  edges:
+    - {rel: introduces, to: scheme-switching}
+    - {rel: uses, to: tfhe}
+    - {rel: uses, to: bfv}
+    - {rel: uses, to: ckks}
+
+- id: 2020-lu-pegasus
+  title: "PEGASUS: Bridging Polynomial and Non-polynomial Evaluations in Homomorphic Encryption"
+  authors: [Wen-jie Lu, Zhicong Huang, Cheng Hong, Yiping Ma, Hunter Qu]
+  year: 2020
+  venue: IEEE S&P 2021 (ePrint 2020/1606)
+  url: https://eprint.iacr.org/2020/1606
+  area: schemes
+  tier: landmark
+  grounding: abstract
+  summary: Practical switching between CKKS (for arithmetic) and FHEW-style lookups (for comparisons and other non-polynomial steps). Shrinks the conversion key from 80 GB to 12 MB.
+  edges:
+    - {rel: improves, to: scheme-switching}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: fhew}
+    - {rel: builds_on, to: 2018-boura-chimera, basis: ours}
+
+- id: 2024-bae-small-integers-ckks
+  title: "Bootstrapping Small Integers With CKKS"
+  authors: [Youngjin Bae, Jaehyung Kim, Damien Stehlé, Elias Suvanto]
+  year: 2024
+  venue: ASIACRYPT 2024
+  url: https://eprint.iacr.org/2024/1637
+  area: bootstrapping
+  tier: recent
+  grounding: abstract
+  summary: Uses CKKS bootstrapping to refresh small whole numbers and apply a lookup table at the same time, in bulk. Reports 3.75 ms amortised per 8-bit lookup on one CPU thread, blurring the line between the CKKS and TFHE families.
+  edges:
+    - {rel: improves, to: ckks-bootstrapping}
+    - {rel: uses, to: programmable-bootstrapping}
+
+- id: 2022-geelen-bgv-bfv-bootstrapping
+  title: "Bootstrapping for BGV and BFV Revisited"
+  authors: [Robin Geelen, Frederik Vercauteren]
+  year: 2022
+  venue: Journal of Cryptology 2023 (ePrint 2022/1363)
+  url: https://eprint.iacr.org/2022/1363
+  area: bootstrapping
+  tier: recent
+  grounding: abstract
+  summary: Puts BGV and BFV bootstrapping in one framework and shows both cost the same, correcting an earlier claim that BFV was cheaper.
+  edges:
+    - {rel: improves, to: bootstrapping}
+    - {rel: critiques, to: 2018-chen-bfv-bootstrapping, basis: abstract}
+
+- id: 2022-li-securing-ckks-dp
+  title: "Securing Approximate Homomorphic Encryption Using Differential Privacy"
+  authors: [Baiyu Li, Daniele Micciancio, Mark Schultz, Jessica Sorrell]
+  year: 2022
+  venue: CRYPTO 2022
+  url: https://eprint.iacr.org/2022/816
+  area: security
+  tier: landmark
+  grounding: abstract
+  summary: The fix for the Li-Micciancio attack. Adding Gaussian noise to a CKKS result after decryption, sized by differential-privacy reasoning, makes it safe to share. Proves the noise cannot be made much smaller.
+  edges:
+    - {rel: builds_on, to: 2021-li-ckks-passive-security, basis: ours}
+    - {rel: uses, to: ind-cpa-d}
+    - {rel: combines, to: differential-privacy}
+    - {rel: uses, to: ckks}
+
+- id: 2024-cheon-indcpad-exact
+  title: "Attacks Against the INDCPA-D Security of Exact FHE Schemes"
+  authors: [Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto]
+  year: 2024
+  venue: ACM CCS 2024
+  url: https://eprint.iacr.org/2024/127
+  area: security
+  tier: recent
+  grounding: abstract
+  summary: Shows the "sharing decrypted results leaks the key" problem is not limited to CKKS. Exact schemes as implemented allow a small chance of wrong decryption, and that is enough for key recovery. Demonstrated on BFV in OpenFHE and simulated for TFHE-rs defaults.
+  edges:
+    - {rel: attacks, to: bfv}
+    - {rel: attacks, to: tfhe}
+    - {rel: uses, to: ind-cpa-d}
+    - {rel: builds_on, to: 2021-li-ckks-passive-security, basis: ours}
+
+- id: 2024-checri-cpad-practical
+  title: "On the practical CPAD security of \"exact\" and threshold FHE schemes and libraries"
+  authors: [Marina Checri, Renaud Sirdey, Aymen Boudguiga, Jean-Paul Bultel]
+  year: 2024
+  venue: CRYPTO 2024
+  url: https://eprint.iacr.org/2024/116
+  area: security
+  tier: recent
+  grounding: abstract
+  summary: Independent demonstration of the same weakness for BFV, BGV and TFHE. Key recovery in under an hour on a laptop; threshold variants need extra "smudging" noise.
+  edges:
+    - {rel: attacks, to: bfv}
+    - {rel: attacks, to: bgv}
+    - {rel: attacks, to: tfhe}
+    - {rel: attacks, to: threshold-he}
+    - {rel: uses, to: ind-cpa-d}
+
+- id: 2015-albrecht-lwe-hardness
+  title: "On the concrete hardness of Learning with Errors"
+  authors: [Martin R. Albrecht, Rachel Player, Sam Scott]
+  year: 2015
+  venue: Journal of Mathematical Cryptology
+  url: https://eprint.iacr.org/2015/046
+  area: security
+  tier: landmark
+  grounding: abstract
+  summary: Collects how much work each known attack on LWE needs and ships a tool to compute it. The origin of the "lattice estimator" that every library's parameter tables rest on.
+  edges:
+    - {rel: introduces, to: lattice-estimator}
+    - {rel: uses, to: lwe}
+
+- id: 2016-bourse-circuit-privacy
+  title: "FHE Circuit Privacy Almost For Free"
+  authors: [Florian Bourse, Rafaël Del Pino, Michele Minelli, Hoeteck Wee]
+  year: 2016
+  venue: CRYPTO 2016
+  url: https://eprint.iacr.org/2016/381
+  area: security
+  tier: landmark
+  grounding: abstract
+  summary: Circuit privacy means the result ciphertext reveals nothing about the function that was computed (for us, the weights). Achieves it for a GSW variant without the usual heavy "noise flooding" or bootstrapping.
+  edges:
+    - {rel: improves, to: circuit-privacy}
+    - {rel: uses, to: gsw}
+
+- id: 2011-asharov-threshold-fhe
+  title: "Multiparty Computation with Low Communication, Computation and Interaction via Threshold FHE"
+  authors: [Gilad Asharov, Abhishek Jain, Daniel Wichs]
+  year: 2011
+  venue: Cryptology ePrint Archive 2011/613
+  url: https://eprint.iacr.org/2011/613
+  area: multiparty-he
+  tier: landmark
+  grounding: abstract
+  summary: Threshold FHE. Several parties jointly make one public key and each hold a share of the secret key, so they can only decrypt together. Gives MPC in 2 or 3 rounds.
+  edges:
+    - {rel: introduces, to: threshold-he}
+    - {rel: combines, to: mpc}
+
+- id: 2012-lopezalt-multikey-fhe
+  title: "On-the-Fly Multiparty Computation on the Cloud via Multikey Fully Homomorphic Encryption"
+  authors: [Adriana López-Alt, Eran Tromer, Vinod Vaikuntanathan]
+  year: 2012
+  venue: STOC 2012 (ePrint 2013/094)
+  url: https://eprint.iacr.org/2013/094
+  area: multiparty-he
+  tier: landmark
+  grounding: abstract
+  summary: Multi-key FHE. A cloud computes on inputs encrypted under different, unrelated keys; the key holders only take part at upload and at final decryption.
+  edges:
+    - {rel: introduces, to: multi-key-he}
+    - {rel: combines, to: mpc}
+
+- id: 2019-chen-multikey-packed
+  title: "Efficient Multi-Key Homomorphic Encryption with Packed Ciphertexts with Application to Oblivious Neural Network Inference"
+  authors: [Hao Chen, Wei Dai, Miran Kim, Yongsoo Song]
+  year: 2019
+  venue: ACM CCS 2019
+  url: https://eprint.iacr.org/2019/524
+  area: multiparty-he
+  tier: landmark
+  grounding: abstract
+  summary: Practical multi-key versions of BFV and CKKS. Uses them so that the data and the model are encrypted under different keys; classifying one encrypted handwritten digit took about 1.8 seconds.
+  edges:
+    - {rel: improves, to: multi-key-he}
+    - {rel: uses, to: bfv}
+    - {rel: uses, to: ckks}
+    - {rel: applies_to, to: private-inference}
+
+- id: 2020-mouchet-multiparty-he
+  title: "Multiparty Homomorphic Encryption from Ring-Learning-With-Errors"
+  authors: [Christian Mouchet, Juan Troncoso-Pastoriza, Jean-Philippe Bossuat, Jean-Pierre Hubaux]
+  year: 2020
+  venue: PoPETs 2021
+  url: https://eprint.iacr.org/2020/304
+  area: multiparty-he
+  tier: landmark
+  grounding: abstract
+  summary: A practical multiparty BFV implemented in Lattigo, where communication grows linearly with the number of parties. Demonstrated with 8,000 parties.
+  edges:
+    - {rel: improves, to: threshold-he}
+    - {rel: implemented_in, to: lattigo}
+    - {rel: combines, to: mpc}
+
+- id: 2017-boneh-threshold-fhe
+  title: "Threshold Cryptosystems From Threshold Fully Homomorphic Encryption"
+  authors: [Dan Boneh, Rosario Gennaro, Steven Goldfeder, Aayush Jain, Sam Kim, Peter M. R. Rasmussen, Amit Sahai]
+  year: 2017
+  venue: Cryptology ePrint Archive 2017/956
+  url: https://eprint.iacr.org/2017/956
+  area: multiparty-he
+  tier: landmark
+  grounding: abstract
+  summary: Builds threshold FHE from LWE and shows it can add "any t of n must cooperate" to many other cryptographic systems.
+  edges:
+    - {rel: improves, to: threshold-he}
+
+- id: 2022-badawi-openfhe
+  title: "OpenFHE: Open-Source Fully Homomorphic Encryption Library"
+  authors: [Ahmad Al Badawi, Andreea Alexandru, Jack Bates, Flavio Bergamaschi, David Bruce Cousins, Saroja Erabelli, Nicholas Genise, Shai Halevi, Hamish Hunt, Andrey Kim, Yongwoo Lee, Zeyu Liu, Daniele Micciancio, Carlo Pascoe, Yuriy Polyakov, Ian Quah, Saraswathy R.V., Kurt Rohloff, Jonathan Saylor, Dmitriy Suponitsky, Matthew Triplett, Vinod Vaikuntanathan, Vincent Zucca]
+  year: 2022
+  venue: WAHC 2022
+  url: https://eprint.iacr.org/2022/915
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: The design paper for OpenFHE, successor to PALISADE. All scheme families in one library, with bootstrapping and scheme switching assumed from the start and a layer for plugging in hardware accelerators.
+  edges:
+    - {rel: introduces, to: openfhe}
+
+- id: 2020-halevi-helib-design
+  title: "Design and implementation of HElib: a homomorphic encryption library"
+  authors: [Shai Halevi, Victor Shoup]
+  year: 2020
+  venue: Cryptology ePrint Archive 2020/1481
+  url: https://eprint.iacr.org/2020/1481
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: The design document for HElib, the first widely used FHE library (C++, BGV and CKKS). The document covers BGV only.
+  edges:
+    - {rel: introduces, to: helib}
+
+- id: 2021-jung-100x-gpu-bootstrapping
+  title: "Over 100x Faster Bootstrapping in Fully Homomorphic Encryption through Memory-centric Optimization with GPUs"
+  authors: [Wonkyung Jung, Sangpyo Kim, Jung Ho Ahn, Jung Hee Cheon, Younho Lee]
+  year: 2021
+  venue: Cryptology ePrint Archive 2021/508
+  url: https://eprint.iacr.org/2021/508
+  area: hardware
+  tier: landmark
+  grounding: abstract
+  summary: The first GPU implementation of CKKS bootstrapping. 257x faster than one CPU thread per bit refreshed; logistic-regression training 40x faster than 8 CPU threads.
+  edges:
+    - {rel: accelerates, to: ckks-bootstrapping}
+    - {rel: uses, to: gpu}
+
+- id: 2023-yang-phantom
+  title: "Phantom: A CUDA-Accelerated Word-Wise Homomorphic Encryption Library"
+  authors: [Hao Yang, Shiyu Shen, Wangchen Dai, Lu Zhou, Zhe Liu, Yunlei Zhao]
+  year: 2023
+  venue: IEEE Transactions on Dependable and Secure Computing
+  url: https://eprint.iacr.org/2023/049
+  area: software
+  tier: recent
+  grounding: abstract
+  summary: An open-source GPU library implementing BGV, BFV and CKKS in one framework. MOAI's GPU version is built on it.
+  edges:
+    - {rel: introduces, to: phantom}
+    - {rel: uses, to: gpu}
+
+- id: 2011-damgard-spdz
+  title: "Multiparty Computation from Somewhat Homomorphic Encryption"
+  authors: [Ivan Damgård, Valerio Pastro, Nigel P. Smart, Sarah Zakarias]
+  year: 2011
+  venue: Cryptology ePrint Archive 2011/535
+  url: https://eprint.iacr.org/2011/535
+  area: pets-mpc
+  tier: landmark
+  grounding: abstract
+  summary: SPDZ. Uses homomorphic encryption only in a preparation phase, to manufacture correlated randomness, so the live phase of the multi-party computation is fast. Secure even if all but one party cheat.
+  edges:
+    - {rel: combines, to: mpc}
+    - {rel: uses, to: bgv}
+
+- id: 2018-juvekar-gazelle
+  title: "GAZELLE: A Low Latency Framework for Secure Neural Network Inference"
+  authors: [Chiraag Juvekar, Vinod Vaikuntanathan, Anantha Chandrakasan]
+  year: 2018
+  venue: Cryptology ePrint Archive 2018/073
+  url: https://eprint.iacr.org/2018/073
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: The template for hybrid inference. Homomorphic encryption for the linear layers, garbled circuits for the non-linear ones. About three orders of magnitude faster online than CryptoNets.
+  edges:
+    - {rel: introduces, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+    - {rel: improves, to: private-inference}
+    - {rel: builds_on, to: 2016-giladbachrach-cryptonets, basis: abstract}
+
+- id: 2017-mohassel-secureml
+  title: "SecureML: A System for Scalable Privacy-Preserving Machine Learning"
+  authors: [Payman Mohassel, Yupeng Zhang]
+  year: 2017
+  venue: IEEE S&P 2017
+  url: https://eprint.iacr.org/2017/396
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: Private training by two-party computation between two servers that must not collude. Claims the first privacy-preserving system for training neural networks.
+  edges:
+    - {rel: uses, to: mpc}
+    - {rel: applies_to, to: private-training}
+
+- id: 2017-liu-minionn
+  title: "Oblivious Neural Network Predictions via MiniONN transformations"
+  authors: ["Jian Liu", "Mika Juuti", "Yao Lu", "N. Asokan"]
+  year: 2017
+  venue: "Cryptology ePrint Archive 2017/452"
+  url: https://eprint.iacr.org/2017/452
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Converts an existing trained network into one that gives private predictions, without changing how it was trained. An early hybrid of homomorphic encryption and two-party computation."
+  edges:
+    - {rel: combines, to: mpc}
+    - {rel: improves, to: private-inference}
+
+- id: 2020-mishra-delphi
+  title: "Delphi: A Cryptographic Inference Service for Neural Networks"
+  authors: ["Pratyush Mishra", "Ryan Lehmkuhl", "Akshayaram Srinivasan", "Wenting Zheng", "Raluca Ada Popa"]
+  year: 2020
+  venue: "USENIX Security 2020"
+  url: https://eprint.iacr.org/2020/050
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "A hybrid protocol plus a planner that reshapes the network to suit the cryptography. 22x better online latency than prior work."
+  edges:
+    - {rel: uses, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+    - {rel: builds_on, to: 2018-juvekar-gazelle, basis: ours}
+
+- id: 2020-rathee-cryptflow2
+  title: "CrypTFlow2: Practical 2-Party Secure Inference"
+  authors: ["Deevashwer Rathee", "Mayank Rathee", "Nishant Kumar", "Nishanth Chandran", "Divya Gupta", "Aseem Rastogi", "Rahul Sharma"]
+  year: 2020
+  venue: "ACM CCS 2020"
+  url: https://eprint.iacr.org/2020/1002
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Two-party inference at ImageNet scale (ResNet50, DenseNet121), an order of magnitude larger than earlier two-party work."
+  edges:
+    - {rel: uses, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+
+- id: 2022-huang-cheetah
+  title: "Cheetah: Lean and Fast Secure Two-Party Deep Neural Network Inference"
+  authors: ["Zhicong Huang", "Wen-jie Lu", "Cheng Hong", "Jiansheng Ding"]
+  year: 2022
+  venue: "USENIX Security 2022"
+  url: https://eprint.iacr.org/2022/207
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Evaluates linear layers under homomorphic encryption without the expensive rotation operation. ResNet50 in under 2.5 minutes and 2.3 GB over a wide-area network."
+  edges:
+    - {rel: uses, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+    - {rel: improves, to: private-inference}
+    - {rel: builds_on, to: 2020-rathee-cryptflow2, basis: abstract}
+
+- id: 2023-pang-bolt
+  title: "BOLT: Privacy-Preserving, Accurate and Efficient Inference for Transformers"
+  authors: ["Qi Pang", "Jinhao Zhu", "Helen Möllering", "Wenting Zheng", "Thomas Schneider"]
+  year: 2023
+  venue: "IEEE S&P 2024"
+  url: https://eprint.iacr.org/2023/1893
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Hybrid HE plus MPC inference for transformers. 10.91x less communication and 4.8x to 9.5x faster than the previous best."
+  edges:
+    - {rel: uses, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+    - {rel: applies_to, to: transformer}
+
+- id: 2023-lu-bumblebee
+  title: "BumbleBee: Secure Two-party Inference Framework for Large Transformers"
+  authors: ["Wen-jie Lu", "Zhicong Huang", "Zhen Gu", "Jingyu Li", "Jian Liu", "Cheng Hong", "Kui Ren", "Tao Wei", "WenGuang Chen"]
+  year: 2023
+  venue: "NDSS (ePrint 2023/1678)"
+  url: https://eprint.iacr.org/2023/1678
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Hybrid two-party inference for large transformers. Generates one LLaMA-7B token in about 14 minutes on CPUs; three times faster than BOLT with a tenth of the communication."
+  edges:
+    - {rel: uses, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+    - {rel: applies_to, to: transformer}
+    - {rel: improves, to: private-inference}
+
+- id: 2023-hou-ciphergpt
+  title: "CipherGPT: Secure Two-Party GPT Inference"
+  authors: ["Xiaoyang Hou", "Jian Liu", "Jingyu Li", "Yuhan Li", "Wen-jie Lu", "Cheng Hong", "Kui Ren"]
+  year: 2023
+  venue: "Cryptology ePrint Archive 2023/1147"
+  url: https://eprint.iacr.org/2023/1147
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Two-party private inference for a generative (GPT) model, with new protocols for matrix multiplication and GELU."
+  edges:
+    - {rel: uses, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+    - {rel: applies_to, to: generative-model}
+
+- id: 2024-park-powerformer
+  title: "Powerformer: Efficient Privacy-Preserving Transformer with Batch Rectifier-Power Max Function and Optimized Homomorphic Attention"
+  authors: ["Dongjin Park", "Eunsang Lee", "Joon-Woo Lee"]
+  year: 2024
+  venue: "Cryptology ePrint Archive 2024/1429"
+  url: https://eprint.iacr.org/2024/1429
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Replaces softmax with a ReLU-based function that needs fewer levels and one bootstrapping. BERT-tiny end to end on RNS-CKKS in 503 seconds on a single CPU thread."
+  edges:
+    - {rel: uses, to: ckks}
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: he-friendly-architecture}
+
+- id: 2025-moon-thor
+  title: "THOR: Secure Transformer Inference with Homomorphic Encryption"
+  authors: ["Jungho Moon", "Dongwoo Yoo", "Xiaoqian Jiang", "Miran Kim"]
+  year: 2025
+  venue: "ACM CCS 2025 (ePrint 2024/1881)"
+  url: https://eprint.iacr.org/2024/1881
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "HE-only BERT-base on 128 tokens in 10 minutes on one GPU, with new encrypted matrix multiplication up to 9.7x faster than Powerformer."
+  edges:
+    - {rel: uses, to: ckks}
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: gpu}
+    - {rel: improves, to: private-inference}
+
+- id: 2026-kei-sok-private-transformer
+  title: "SoK: Private Transformer Inference Across Systems, Models, and Cryptography"
+  authors: ["Andes Y. L. Kei", "Sherman S. M. Chow"]
+  year: 2026
+  venue: "Cryptology ePrint Archive 2026/2005"
+  url: https://eprint.iacr.org/2026/2005
+  area: private-inference
+  tier: survey
+  grounding: abstract
+  summary: "Systematises 58 private transformer frameworks from 2022 to 2026. Finds security concerns in 5, reliance on empirically tuned mechanisms in 16, and a need for extra training in 21. Lists 12 open problems."
+  edges:
+    - {rel: surveys, to: private-inference}
+    - {rel: surveys, to: transformer}
+
+- id: 2026-xiao-bootstrapping-all-you-need
+  title: "Bootstrapping is All You Need: Secure Transformer Inference via Improved CKKS Functional Bootstrapping"
+  authors: ["Pan Xiao", "Rending Ouyang", "Heng Zhang", "Jiawen Zhang", "Jian Liu"]
+  year: 2026
+  venue: "Cryptology ePrint Archive 2026/1255"
+  url: https://eprint.iacr.org/2026/1255
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Folds many operations into each CKKS bootstrap so the transformer needs less depth. 349.5 s against 662.3 s for the prior best, and a third of the communication."
+  edges:
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: ckks-bootstrapping}
+    - {rel: applies_to, to: transformer}
+    - {rel: improves, to: private-inference}
+
+- id: 2018-bourse-fhe-dinn
+  title: "Fast Homomorphic Evaluation of Deep Discretized Neural Networks"
+  authors: ["Florian Bourse", "Michele Minelli", "Matthias Minihold", "Pascal Paillier"]
+  year: 2018
+  venue: "CRYPTO 2018"
+  url: https://eprint.iacr.org/2017/1114
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "FHE-DiNN. Applies the activation function during TFHE bootstrapping, so cost grows only linearly with depth. Over 96% on encrypted handwritten digits in under 1.7 seconds."
+  edges:
+    - {rel: uses, to: tfhe}
+    - {rel: uses, to: programmable-bootstrapping}
+    - {rel: improves, to: private-inference}
+
+- id: 2017-chabanne-deep-classification
+  title: "Privacy-Preserving Classification on Deep Neural Network"
+  authors: ["Hervé Chabanne", "Amaury de Wargny", "Jonathan Milgram", "Constance Morel", "Emmanuel Prouff"]
+  year: 2017
+  venue: "Cryptology ePrint Archive 2017/035"
+  url: https://eprint.iacr.org/2017/035
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Extends CryptoNets from 2 to 6 non-linear layers by adding batch normalisation so polynomial activations stay stable."
+  edges:
+    - {rel: builds_on, to: 2016-giladbachrach-cryptonets, basis: abstract}
+    - {rel: uses, to: polynomial-approximation}
+
+- id: 2021-lee-resnet20-ckks
+  title: "Privacy-Preserving Machine Learning with Fully Homomorphic Encryption for Deep Neural Network"
+  authors: ["Joon-Woo Lee", "HyungChul Kang", "Yongwoo Lee", "Woosuk Choi", "Jieun Eom", "Maxim Deryabin", "Eunsang Lee", "Junghyun Lee", "Donghoon Yoo", "Young-Sik Kim", "Jong-Seon No"]
+  year: 2021
+  venue: "Cryptology ePrint Archive 2021/783"
+  url: https://eprint.iacr.org/2021/783
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "The first standard deep network (ResNet-20) run on bootstrapped RNS-CKKS without changing the architecture. 98.43% agreement with the unencrypted model; about 3 hours per image."
+  edges:
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: ckks-bootstrapping}
+    - {rel: uses, to: polynomial-approximation}
+    - {rel: improves, to: private-inference}
+
+- id: 2022-lee-multiplexed-convolutions
+  title: "Low-Complexity Deep Convolutional Neural Networks on Fully Homomorphic Encryption Using Multiplexed Parallel Convolutions"
+  authors: ["Eunsang Lee", "Joon-Woo Lee", "Junghyun Lee", "Young-Sik Kim", "Yongjune Kim", "Jong-Seon No", "Woosuk Choi"]
+  year: 2022
+  venue: "ICML 2022"
+  url: https://eprint.iacr.org/2021/1688
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Packs convolution data more tightly into ciphertexts. 4.67x lower latency than the previous ResNet-20 result and the first ResNet-110 on RNS-CKKS."
+  edges:
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: batching}
+    - {rel: builds_on, to: 2021-lee-resnet20-ckks, basis: abstract}
+
+- id: 2020-lee-minimax-sign
+  title: "Minimax Approximation of Sign Function by Composite Polynomial for Homomorphic Comparison"
+  authors: ["Eunsang Lee", "Joon-Woo Lee", "Jong-Seon No", "Young-Sik Kim"]
+  year: 2020
+  venue: "Cryptology ePrint Archive 2020/834"
+  url: https://eprint.iacr.org/2020/834
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Finds the best chain of small polynomials for approximating \"is this positive or negative?\", the core of comparison and ReLU under CKKS. About 45% faster and 41% shallower than before."
+  edges:
+    - {rel: improves, to: polynomial-approximation}
+    - {rel: uses, to: ckks}
+    - {rel: builds_on, to: 2020-cheon-comparison, basis: ours}
+
+- id: 2020-cheon-comparison
+  title: "Efficient Homomorphic Comparison Methods with Optimal Complexity"
+  authors: ["Jung Hee Cheon", "Dongwoo Kim", "Duhyeong Kim"]
+  year: 2020
+  venue: "ASIACRYPT 2020"
+  url: https://eprint.iacr.org/2019/1234
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Compares two encrypted numbers by repeatedly applying a small polynomial that pushes values towards +1 or -1. About 30x faster than the earlier method."
+  edges:
+    - {rel: introduces, to: polynomial-approximation}
+    - {rel: uses, to: ckks}
+
+- id: 2012-graepel-ml-confidential
+  title: "ML Confidential: Machine Learning on Encrypted Data"
+  authors: ["Thore Graepel", "Kristin Lauter", "Michael Naehrig"]
+  year: 2012
+  venue: "Cryptology ePrint Archive 2012/323"
+  url: https://eprint.iacr.org/2012/323
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "The first proposal to delegate machine learning to a service on encrypted data, by restricting to learning algorithms that are low-degree polynomials."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: applies_to, to: private-inference}
+
+- id: 2018-kim-secure-logistic-regression
+  title: "Secure Logistic Regression Based on Homomorphic Encryption: Design and Evaluation"
+  authors: ["Miran Kim", "Yongsoo Song", "Shuang Wang", "Yuhou Xia", "Xiaoqian Jiang"]
+  year: 2018
+  venue: "JMIR Medical Informatics"
+  url: https://eprint.iacr.org/2018/074
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "Trains logistic regression on encrypted real numbers with a polynomial stand-in for the logistic function. About 116 minutes for one medical dataset."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: polynomial-approximation}
+
+- id: 2018-kim-logistic-regression-idash
+  title: "Logistic Regression Model Training based on the Approximate Homomorphic Encryption"
+  authors: ["Andrey Kim", "Yongsoo Song", "Miran Kim", "Keewoo Lee", "Jung Hee Cheon"]
+  year: 2018
+  venue: "Cryptology ePrint Archive 2018/254"
+  url: https://eprint.iacr.org/2018/254
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "Winner of the iDASH 2017 encrypted-training track. About six minutes to train on 1579 samples with 18 features."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: ckks}
+
+- id: 2018-han-logistic-regression-large
+  title: "Efficient Logistic Regression on Large Encrypted Data"
+  authors: ["Kyoohyung Han", "Seungwan Hong", "Jung Hee Cheon", "Daejun Park"]
+  year: 2018
+  venue: "Cryptology ePrint Archive 2018/662"
+  url: https://eprint.iacr.org/2018/662
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "Encrypted training at realistic size using CKKS bootstrapping. 422,108 samples with 200 features in 17 hours on one machine."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: ckks-bootstrapping}
+
+- id: 2018-crawford-real-work-fhe
+  title: "Doing Real Work with FHE: The Case of Logistic Regression"
+  authors: ["Jack L. H. Crawford", "Craig Gentry", "Shai Halevi", "Daniel Platt", "Victor Shoup"]
+  year: 2018
+  venue: "Cryptology ePrint Archive 2018/202"
+  url: https://eprint.iacr.org/2018/202
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "Encrypted logistic-regression training on genomic data with BGV in HElib, thousands of records in a few hours, by keeping bootstrapping and data movement to a minimum."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: bgv}
+    - {rel: implemented_in, to: helib}
+
+- id: 2017-phong-additive-he-deep-learning
+  title: "Privacy-Preserving Deep Learning via Additively Homomorphic Encryption"
+  authors: ["Le Trieu Phong", "Yoshinori Aono", "Takuya Hayashi", "Lihua Wang", "Shiho Moriai"]
+  year: 2017
+  venue: "IEEE Transactions on Information Forensics and Security"
+  url: https://eprint.iacr.org/2017/715
+  area: pets-fl
+  tier: landmark
+  grounding: abstract
+  summary: "Shows that shared gradients leak local data to the server in collaborative training, and fixes it by encrypting the gradients with additively homomorphic encryption so the server only ever adds ciphertexts."
+  edges:
+    - {rel: combines, to: federated-learning}
+    - {rel: uses, to: additive-he}
+    - {rel: applies_to, to: private-training}
+
+- id: 2017-bonawitz-secure-aggregation
+  title: "Practical Secure Aggregation for Privacy Preserving Machine Learning"
+  authors: ["Keith Bonawitz", "Vladimir Ivanov", "Ben Kreuter", "Antonio Marcedone", "H. Brendan McMahan", "Sarvar Patel", "Daniel Ramage", "Aaron Segal", "Karn Seth"]
+  year: 2017
+  venue: "Cryptology ePrint Archive 2017/281"
+  url: https://eprint.iacr.org/2017/281
+  area: pets-fl
+  tier: landmark
+  grounding: abstract
+  summary: "Secure aggregation. A server learns the sum of many users' model updates and nothing about any single one, even when users drop out. Under 2x communication overhead. Uses masking, not homomorphic encryption."
+  edges:
+    - {rel: introduces, to: secure-aggregation}
+    - {rel: combines, to: federated-learning}
+    - {rel: uses, to: mpc}
+
+- id: 2017-chen-psi-he
+  title: "Fast Private Set Intersection from Homomorphic Encryption"
+  authors: ["Hao Chen", "Kim Laine", "Peter Rindal"]
+  year: 2017
+  venue: "Cryptology ePrint Archive 2017/299"
+  url: https://eprint.iacr.org/2017/299
+  area: applications
+  tier: landmark
+  grounding: abstract
+  summary: "Two parties find the items they have in common without revealing the rest, with communication that grows with the smaller set. 5,000 items against 16 million in 36 seconds online."
+  edges:
+    - {rel: applies_to, to: psi}
+    - {rel: uses, to: bfv}
+
+- id: 2018-angel-sealpir
+  title: "PIR with compressed queries and amortized query processing"
+  authors: ["Sebastian Angel", "Hao Chen", "Kim Laine", "Srinath Setty"]
+  year: 2018
+  venue: "IEEE S&P 2018"
+  url: https://eprint.iacr.org/2017/1142
+  area: applications
+  tier: landmark
+  grounding: abstract
+  summary: "SealPIR. Fetching a record from a database without the database learning which one, with the query compressed by up to 274x."
+  edges:
+    - {rel: applies_to, to: pir}
+    - {rel: uses, to: bfv}
+
+- id: 2022-menon-spiral
+  title: "Spiral: Fast, High-Rate Single-Server PIR via FHE Composition"
+  authors: ["Samir Jordan Menon", "David J. Wu"]
+  year: 2022
+  venue: "IEEE S&P 2022"
+  url: https://eprint.iacr.org/2022/368
+  area: applications
+  tier: recent
+  grounding: abstract
+  summary: "Private retrieval built by composing two homomorphic schemes (Regev and GSW). Up to 1.9 GB/s server throughput."
+  edges:
+    - {rel: applies_to, to: pir}
+    - {rel: uses, to: gsw}
+
+- id: 2023-henzinger-simplepir
+  title: "One Server for the Price of Two: Simple and Fast Single-Server Private Information Retrieval"
+  authors: ["Alexandra Henzinger", "Matthew M. Hong", "Henry Corrigan-Gibbs", "Sarah Meiklejohn", "Vinod Vaikuntanathan"]
+  year: 2023
+  venue: "USENIX Security 2023"
+  url: https://eprint.iacr.org/2022/949
+  area: applications
+  tier: recent
+  grounding: abstract
+  summary: "SimplePIR. Private retrieval from plain LWE at about 10 GB/s per core, after a one-time 121 MB download for a 1 GB database."
+  edges:
+    - {rel: applies_to, to: pir}
+    - {rel: uses, to: lwe}
+
+- id: 2016-groth-snark
+  title: "On the Size of Pairing-based Non-interactive Arguments"
+  authors: ["Jens Groth"]
+  year: 2016
+  venue: "EUROCRYPT 2016"
+  url: https://eprint.iacr.org/2016/260
+  area: pets-zk
+  tier: landmark
+  grounding: abstract
+  summary: "\"Groth16\". A proof that a computation was done correctly that is only 3 group elements long and checked with 3 pairings. The reference point for succinct proofs."
+  edges:
+    - {rel: introduces, to: snark}
+    - {rel: uses, to: zk}
+
+- id: 2021-liu-zkcnn
+  title: "zkCNN: Zero Knowledge Proofs for Convolutional Neural Network Predictions and Accuracy"
+  authors: ["Tianyi Liu", "Xiang Xie", "Yupeng Zhang"]
+  year: 2021
+  venue: "ACM CCS 2021"
+  url: https://eprint.iacr.org/2021/673
+  area: pets-zk
+  tier: landmark
+  grounding: abstract
+  summary: "A model owner proves a prediction came from its committed model without revealing the model. VGG16 proof in 88.3 seconds, 341 KB, verified in 59.3 ms."
+  edges:
+    - {rel: applies_to, to: verifiable-inference}
+    - {rel: uses, to: zk}
+
+- id: 2024-atapoor-verifiable-fhe-snarks
+  title: "Verifiable FHE via Lattice-based SNARKs"
+  authors: ["Shahla Atapoor", "Karim Baghery", "Hilder V. L. Pereira", "Jannik Spiessens"]
+  year: 2024
+  venue: "IACR Communications in Cryptology 2024"
+  url: https://eprint.iacr.org/2024/032
+  area: pets-zk
+  tier: recent
+  grounding: abstract
+  summary: "Proves that a homomorphic computation was carried out correctly, including the maintenance steps, using lattice-based proofs. Verifies a three-layer approximate network over 100 ciphertexts in under a second."
+  edges:
+    - {rel: introduces, to: verifiable-fhe}
+    - {rel: combines, to: zk}
+    - {rel: uses, to: snark}
+
+- id: 2024-thibault-verifiable-tfhe-bootstrapping
+  title: "Towards Verifiable FHE in Practice: Proving Correct Execution of TFHE's Bootstrapping using plonky2"
+  authors: ["Louis Tremblay Thibault", "Michael Walter"]
+  year: 2024
+  venue: "ACM CCS 2025 (ePrint 2024/451)"
+  url: https://eprint.iacr.org/2024/451
+  area: pets-zk
+  tier: recent
+  grounding: abstract
+  summary: "A proof that one TFHE bootstrap was executed correctly. Under 20 minutes to prove on a large cloud machine, 200 kB proof, under 10 ms to verify."
+  edges:
+    - {rel: improves, to: verifiable-fhe}
+    - {rel: combines, to: zk}
+    - {rel: uses, to: tfhe}
+    - {rel: uses, to: snark}
+
+- id: 2020-fiore-verifiable-computation-encrypted
+  title: "Boosting Verifiable Computation on Encrypted Data"
+  authors: ["Dario Fiore", "Anca Nitulescu", "David Pointcheval"]
+  year: 2020
+  venue: "PKC 2020"
+  url: https://eprint.iacr.org/2020/132
+  area: pets-zk
+  tier: landmark
+  grounding: abstract
+  summary: "Efficient proofs of correct computation over encrypted data beyond degree 2, checkable by anyone."
+  edges:
+    - {rel: improves, to: verifiable-fhe}
+    - {rel: combines, to: zk}
+
+- id: 2021-natarajan-chex-mix
+  title: "CHEX-MIX: Combining Homomorphic Encryption with Trusted Execution Environments for Two-party Oblivious Inference in the Cloud"
+  authors: ["Deepika Natarajan", "Andrew Loveless", "Wei Dai", "Ronald Dreslinski"]
+  year: 2021
+  venue: "IEEE EuroS&P 2023 (ePrint 2021/1603)"
+  url: https://eprint.iacr.org/2021/1603
+  area: pets-tee
+  tier: recent
+  grounding: abstract
+  summary: "Combines the two so that the client's data is protected by encryption and the model owner's weights by the enclave, on an untrusted cloud. 3x less communication and 3x faster than a multi-key HE approach."
+  edges:
+    - {rel: combines, to: tee}
+    - {rel: applies_to, to: private-inference}
+    - {rel: applies_to, to: private-model}
+
+- id: 2018-mohassel-aby3
+  title: "ABY3: A Mixed Protocol Framework for Machine Learning"
+  authors: ["Payman Mohassel", "Peter Rindal"]
+  year: 2018
+  venue: "ACM CCS 2018"
+  url: https://eprint.iacr.org/2018/403
+  area: pets-mpc
+  tier: landmark
+  grounding: abstract
+  summary: "Three-server computation for training linear models and neural networks, up to four orders of magnitude faster than prior work. The basis of many later three-party systems."
+  edges:
+    - {rel: uses, to: mpc}
+    - {rel: applies_to, to: private-training}
+
+- id: 2021-chillotti-pbs
+  title: "Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks"
+  authors: ["Ilaria Chillotti", "Marc Joye", "Pascal Paillier"]
+  year: 2021
+  venue: "CSCML 2021"
+  url: https://eprint.iacr.org/2021/091
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: "Names and develops programmable bootstrapping: the refresh step applies any lookup table at no extra cost. Runs deep networks under TFHE without retraining."
+  edges:
+    - {rel: introduces, to: programmable-bootstrapping}
+    - {rel: uses, to: tfhe}
+    - {rel: applies_to, to: private-inference}
+
+- id: 2014-halevi-algorithms-helib
+  title: "Algorithms in HElib"
+  authors: ["Shai Halevi", "Victor Shoup"]
+  year: 2014
+  venue: "Cryptology ePrint Archive 2014/106"
+  url: https://eprint.iacr.org/2014/106
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: "Describes HElib's implementation of BGV and treats a ciphertext as a small parallel computer with slots, covering how to move data between slots and do linear algebra."
+  edges:
+    - {rel: implemented_in, to: helib}
+    - {rel: uses, to: bgv}
+    - {rel: uses, to: batching}
+
+- id: 2020-han-better-bootstrapping
+  title: "Better Bootstrapping for Approximate Homomorphic Encryption"
+  authors: ["Kyoohyung Han", "Dohyeong Ki"]
+  year: 2020
+  venue: "CT-RSA 2020"
+  url: https://eprint.iacr.org/2019/688
+  area: bootstrapping
+  tier: landmark
+  grounding: abstract
+  summary: "Generalises key switching in RNS-CKKS (the \"hybrid\" method) so more depth is left after a refresh, and halves the cost of the sine approximation. 52 seconds for 16384 numbers."
+  edges:
+    - {rel: improves, to: ckks-bootstrapping}
+    - {rel: improves, to: key-switching}
+
+- id: 2017-acar-he-survey
+  title: "A Survey on Homomorphic Encryption Schemes: Theory and Implementation"
+  authors: ["Abbas Acar", "Hidayet Aksu", "A. Selcuk Uluagac", "Mauro Conti"]
+  year: 2017
+  venue: "arXiv:1704.03578"
+  url: https://arxiv.org/abs/1704.03578
+  area: orientation
+  tier: survey
+  grounding: note
+  summary: "Survey of homomorphic encryption from the partially homomorphic schemes of the 30 years before Gentry through to FHE and its implementations."
+  edges:
+    - {rel: surveys, to: fhe}
+    - {rel: surveys, to: additive-he}
+
+- id: 2021-viand-sok-fhe-compilers
+  title: "SoK: Fully Homomorphic Encryption Compilers"
+  authors: ["Alexander Viand", "Patrick Jattke", "Anwar Hithnawi"]
+  year: 2021
+  venue: "IEEE S&P 2021 (arXiv:2101.07078)"
+  url: https://arxiv.org/abs/2101.07078
+  area: software
+  tier: survey
+  grounding: note
+  summary: "Surveys and experimentally evaluates the FHE tools and compilers, and gives recommendations for developers."
+  edges:
+    - {rel: surveys, to: fhe-compiler}
+    - {rel: surveys, to: fhe-library}
+
+- id: 2022-zhang-sok-fhe-accelerators
+  title: "SoK: Fully Homomorphic Encryption Accelerators"
+  authors: ["Junxue Zhang", "Xiaodian Cheng", "Liu Yang", "Jinbin Hu", "Ximeng Liu", "Kai Chen"]
+  year: 2022
+  venue: "arXiv:2212.01713 (DOI 10.1145/3676955)"
+  url: https://arxiv.org/abs/2212.01713
+  area: hardware
+  tier: survey
+  grounding: note
+  summary: "Studies 14 FHE accelerators (among them HEAX, F1, CraterLake, BTS, ARK, TensorFHE) and benchmarks the open-source ones. Locates the slowness in polynomial arithmetic and ciphertext maintenance."
+  edges:
+    - {rel: surveys, to: hardware-acceleration}
+
+- id: 2019-riazi-heax
+  title: "HEAX: An Architecture for Computing on Encrypted Data"
+  authors: ["M. Sadegh Riazi", "Kim Laine", "Blake Pelton", "Wei Dai"]
+  year: 2019
+  venue: "ASPLOS 2020 (arXiv:1909.09731)"
+  url: https://arxiv.org/abs/1909.09731
+  area: hardware
+  tier: landmark
+  grounding: abstract
+  summary: "An early FPGA architecture for homomorphic encryption. 164x to 268x faster than software."
+  edges:
+    - {rel: accelerates, to: ckks}
+    - {rel: uses, to: fpga}
+
+- id: 2021-feldmann-f1
+  title: "F1: A Fast and Programmable Accelerator for Fully Homomorphic Encryption"
+  authors: ["Axel Feldmann", "Nikola Samardzic", "Aleksandar Krastev", "Srini Devadas", "Ron Dreslinski", "Karim Eldefrawy", "Nicholas Genise", "Chris Peikert", "Daniel Sanchez"]
+  year: 2021
+  venue: "arXiv:2109.05371 (extended version)"
+  url: https://arxiv.org/abs/2109.05371
+  area: hardware
+  tier: landmark
+  grounding: abstract
+  summary: "The first programmable FHE chip design. States that FHE in software is 4 to 5 orders of magnitude slower than plain computing, and claims a 5,400x average speed-up in simulation."
+  edges:
+    - {rel: accelerates, to: fhe}
+    - {rel: uses, to: asic}
+
+- id: 2021-kim-bts
+  title: "BTS: An Accelerator for Bootstrappable Fully Homomorphic Encryption"
+  authors: ["Sangpyo Kim", "Jongmin Kim", "Michael Jaemin Kim", "Wonkyung Jung", "Minsoo Rhu", "John Kim", "Jung Ho Ahn"]
+  year: 2021
+  venue: "arXiv:2112.15479 (DOI 10.1145/3470496.3527415)"
+  url: https://arxiv.org/abs/2112.15479
+  area: hardware
+  tier: landmark
+  grounding: abstract
+  summary: "A chip design that treats bootstrapping as the main job. 5,556x faster than a CPU on encrypted ResNet-20, in simulation."
+  edges:
+    - {rel: accelerates, to: ckks-bootstrapping}
+    - {rel: uses, to: asic}
+
+- id: 2022-kim-ark
+  title: "ARK: Fully Homomorphic Encryption Accelerator with Runtime Data Generation and Inter-Operation Key Reuse"
+  authors: ["Jongmin Kim", "Gwangho Lee", "Sangpyo Kim", "Gina Sohn", "John Kim", "Minsoo Rhu", "Jung Ho Ahn"]
+  year: 2022
+  venue: "MICRO 2022 (arXiv:2205.00922)"
+  url: https://arxiv.org/abs/2205.00922
+  area: hardware
+  tier: landmark
+  grounding: abstract
+  summary: "Identifies memory traffic for keys as the bottleneck in bootstrapping and removes it by generating data on the chip and reusing keys."
+  edges:
+    - {rel: accelerates, to: ckks-bootstrapping}
+    - {rel: uses, to: asic}
+    - {rel: builds_on, to: 2021-kim-bts, basis: ours}
+
+- id: 2022-agrawal-fab
+  title: "FAB: An FPGA-based Accelerator for Bootstrappable Fully Homomorphic Encryption"
+  authors: ["Rashmi Agrawal", "Leo de Castro", "Guowei Yang", "Chiraag Juvekar", "Rabia Yazicigil", "Anantha Chandrakasan", "Vinod Vaikuntanathan", "Ajay Joshi"]
+  year: 2022
+  venue: "arXiv:2207.11872"
+  url: https://arxiv.org/abs/2207.11872
+  area: hardware
+  tier: landmark
+  grounding: abstract
+  summary: "Bootstrapping on an FPGA that exists today instead of a simulated chip. 213x faster than CPU and 1.5x faster than GPU for a fully packed ciphertext."
+  edges:
+    - {rel: accelerates, to: ckks-bootstrapping}
+    - {rel: uses, to: fpga}
+
+- id: 2021-boemer-hexl
+  title: "Intel HEXL: Accelerating Homomorphic Encryption with Intel AVX512-IFMA52"
+  authors: ["Fabian Boemer", "Sejun Kim", "Gelila Seifu", "Fillipe D. M. de Souza", "Vinodh Gopal"]
+  year: 2021
+  venue: "arXiv:2103.16400"
+  url: https://arxiv.org/abs/2103.16400
+  area: hardware
+  tier: landmark
+  grounding: abstract
+  summary: "A library that speeds up the core polynomial arithmetic on ordinary Intel CPUs by up to 7.2x using wide vector instructions. Used by Microsoft SEAL and PALISADE."
+  edges:
+    - {rel: accelerates, to: ntt}
+    - {rel: uses, to: cpu-vector}
+
+- id: 2022-jiang-matcha
+  title: "MATCHA: A Fast and Energy-Efficient Accelerator for Fully Homomorphic Encryption over the Torus"
+  authors: ["Lei Jiang", "Qian Lou", "Nrushad Joshi"]
+  year: 2022
+  venue: "arXiv:2202.08814"
+  url: https://arxiv.org/abs/2202.08814
+  area: hardware
+  tier: recent
+  grounding: abstract
+  summary: "A hardware accelerator for TFHE gates. 2.3x the gate throughput of earlier accelerators."
+  edges:
+    - {rel: accelerates, to: tfhe}
+    - {rel: uses, to: asic}
+
+- id: 2024-choi-cheddar
+  title: "Cheddar: A Swift Fully Homomorphic Encryption Library Designed for GPU Architectures"
+  authors: ["Wonseok Choi", "Jongmin Kim", "Jung Ho Ahn"]
+  year: 2024
+  venue: "arXiv:2407.13055 (DOI 10.1145/3760250.3762223)"
+  url: https://arxiv.org/abs/2407.13055
+  area: software
+  tier: recent
+  grounding: abstract
+  summary: "A GPU library built around 32-bit arithmetic to match what GPUs do natively. 2.18x to 4.45x faster than earlier GPU implementations."
+  edges:
+    - {rel: accelerates, to: ckks}
+    - {rel: uses, to: gpu}
+    - {rel: introduces, to: cheddar}
+
+- id: 2019-dathathri-eva
+  title: "EVA: An Encrypted Vector Arithmetic Language and Compiler for Efficient Homomorphic Computation"
+  authors: ["Roshan Dathathri", "Blagovesta Kostova", "Olli Saarikivi", "Wei Dai", "Kim Laine", "Madanlal Musuvathi"]
+  year: 2019
+  venue: "arXiv:1912.11951 (DOI 10.1145/3385412.3386023)"
+  url: https://arxiv.org/abs/1912.11951
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: "A small language and compiler that picks parameters and inserts the maintenance steps automatically. Output averages 5.3x faster than the earlier CHET compiler."
+  edges:
+    - {rel: introduces, to: fhe-compiler}
+    - {rel: uses, to: ckks}
+
+- id: 2018-boemer-ngraph-he
+  title: "nGraph-HE: A Graph Compiler for Deep Learning on Homomorphically Encrypted Data"
+  authors: ["Fabian Boemer", "Yixing Lao", "Rosario Cammarota", "Casimir Wierzynski"]
+  year: 2018
+  venue: "arXiv:1810.10121"
+  url: https://arxiv.org/abs/1810.10121
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: "Treats homomorphic encryption as just another hardware target for a deep-learning compiler, so a model trained in TensorFlow can run on encrypted data."
+  edges:
+    - {rel: uses, to: fhe-compiler}
+    - {rel: applies_to, to: private-inference}
+
+- id: 2023-ebel-orion
+  title: "Orion: A Fully Homomorphic Encryption Framework for Deep Learning"
+  authors: ["Austin Ebel", "Karthik Garimella", "Brandon Reagen"]
+  year: 2023
+  venue: "arXiv:2311.03470"
+  url: https://arxiv.org/abs/2311.03470
+  area: software
+  tier: recent
+  grounding: note
+  summary: "Turns PyTorch networks into FHE programs automatically. 2.38x faster than prior work on ResNet-20; runs ResNet-50 on ImageNet and a 139-million-parameter object detector."
+  edges:
+    - {rel: uses, to: fhe-compiler}
+    - {rel: uses, to: ckks}
+    - {rel: applies_to, to: private-inference}
+    - {rel: introduces, to: orion}
+
+- id: 2022-viand-heco
+  title: "HECO: Fully Homomorphic Encryption Compiler"
+  authors: ["Alexander Viand", "Patrick Jattke", "Miro Haller", "Anwar Hithnawi"]
+  year: 2022
+  venue: "arXiv:2202.01649"
+  url: https://arxiv.org/abs/2202.01649
+  area: software
+  tier: recent
+  grounding: abstract
+  summary: "An end-to-end compiler from ordinary imperative code to efficient FHE. Argues developer effort, not speed, now limits adoption."
+  edges:
+    - {rel: uses, to: fhe-compiler}
+
+- id: 2021-gorantala-transpiler
+  title: "A General Purpose Transpiler for Fully Homomorphic Encryption"
+  authors: ["Shruthi Gorantala", "Rob Springer", "Sean Purser-Haskell", "William Lam", "Royce Wilson", "Asra Ali", "Eric P. Astor", "Itai Zukerman", "Sam Ruth", "Christoph Dibak", "Phillipp Schoppmann", "Sasha Kulankhina", "Alain Forget", "David Marn", "Cameron Tew", "Rafael Misoczki", "Bernat Guillen", "Xinyu Ye", "Dennis Kraft", "Damien Desfontaines", "Aishe Krishnamurthy", "Miguel Guevara", "Irippuge Milinda Perera", "Yurii Sushko", "Bryant Gipson"]
+  year: 2021
+  venue: "arXiv:2106.07893 (white paper)"
+  url: https://arxiv.org/abs/2106.07893
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: "A transpiler from ordinary C++ to code that computes on encrypted data, built on the TFHE library."
+  edges:
+    - {rel: uses, to: fhe-compiler}
+    - {rel: uses, to: tfhe}
+
+- id: 2020-aharoni-helayers
+  title: "HeLayers: A Tile Tensors Framework for Large Neural Networks on Encrypted Data"
+  authors: ["Ehud Aharoni", "Allon Adir", "Moran Baruch", "Nir Drucker", "Gilad Ezov", "Ariel Farkash", "Lev Greenberg", "Ramy Masalha", "Guy Moshkowich", "Dov Murik", "Hayim Shaul", "Omri Soceanu"]
+  year: 2020
+  venue: "PoPETs 2023 (arXiv:2011.01805)"
+  url: https://arxiv.org/abs/2011.01805
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: "IBM's framework. Hides the choice of how to pack data into ciphertexts (\"tile tensors\"), which drives speed and memory. An HE-friendly AlexNet in about three minutes."
+  edges:
+    - {rel: uses, to: batching}
+    - {rel: applies_to, to: private-inference}
+
+- id: 2023-ao-autofhe
+  title: "AutoFHE: Automated Adaption of CNNs for Efficient Evaluation over FHE"
+  authors: ["Wei Ao", "Vishnu Naresh Boddeti"]
+  year: 2023
+  venue: "USENIX Security 2024"
+  url: https://arxiv.org/abs/2310.08012
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Searches automatically for the polynomial degree of each activation together with where to bootstrap. 1.32x to 1.8x faster than high-degree approaches."
+  edges:
+    - {rel: uses, to: polynomial-approximation}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: ckks-bootstrapping}
+
+- id: 2018-brutzkus-lola
+  title: "Low Latency Privacy Preserving Inference"
+  authors: ["Alon Brutzkus", "Oren Elisha", "Ran Gilad-Bachrach"]
+  year: 2018
+  venue: "arXiv:1812.10659"
+  url: https://arxiv.org/abs/1812.10659
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "LoLa. Changes how data is packed into ciphertexts to cut CryptoNets latency by more than 10x, and uses transfer learning to reach about 0.16 seconds for deep features."
+  edges:
+    - {rel: builds_on, to: 2016-giladbachrach-cryptonets, basis: ours}
+    - {rel: uses, to: batching}
+
+- id: 2022-li-mpcformer
+  title: "MPCFormer: fast, performant and private Transformer inference with MPC"
+  authors: ["Dacheng Li", "Rulin Shao", "Hongyi Wang", "Han Guo", "Eric P. Xing", "Hao Zhang"]
+  year: 2022
+  venue: "arXiv:2211.01452"
+  url: https://arxiv.org/abs/2211.01452
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Replaces the expensive transformer pieces with MPC-friendly ones and recovers the lost quality with knowledge distillation. Keeps 97% of BERT-base quality at 2.2x the speed."
+  edges:
+    - {rel: uses, to: mpc}
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: he-friendly-architecture}
+
+- id: 2023-dong-puma
+  title: "PUMA: Secure Inference of LLaMA-7B in Five Minutes"
+  authors: ["Ye Dong", "Wen-jie Lu", "Yancheng Zheng", "Haoqi Wu", "Derun Zhao", "Jin Tan", "Zhicong Huang", "Cheng Hong", "Tao Wei", "Wenguang Chen"]
+  year: 2023
+  venue: "arXiv:2307.12533"
+  url: https://arxiv.org/abs/2307.12533
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Three-party MPC inference without fine-tuning. One LLaMA-7B token in about 5 minutes."
+  edges:
+    - {rel: uses, to: mpc}
+    - {rel: applies_to, to: transformer}
+    - {rel: applies_to, to: generative-model}
+
+- id: 2021-knott-crypten
+  title: "CrypTen: Secure Multi-Party Computation Meets Machine Learning"
+  authors: ["Brian Knott", "Shobha Venkataraman", "Awni Hannun", "Shubho Sengupta", "Mark Ibrahim", "Laurens van der Maaten"]
+  year: 2021
+  venue: "arXiv:2109.00984"
+  url: https://arxiv.org/abs/2109.00984
+  area: pets-mpc
+  tier: landmark
+  grounding: abstract
+  summary: "An MPC framework that looks like PyTorch: tensors, automatic differentiation, neural-network modules."
+  edges:
+    - {rel: uses, to: mpc}
+    - {rel: applies_to, to: private-inference}
+    - {rel: applies_to, to: private-training}
+
+- id: 2018-tramer-slalom
+  title: "Slalom: Fast, Verifiable and Private Execution of Neural Networks in Trusted Hardware"
+  authors: ["Florian Tramèr", "Dan Boneh"]
+  year: 2018
+  venue: "arXiv:1806.03287"
+  url: https://arxiv.org/abs/1806.03287
+  area: pets-tee
+  tier: landmark
+  grounding: abstract
+  summary: "Runs a network inside an enclave but hands the heavy linear layers to an untrusted GPU and checks the results. 4x to 11x throughput gain for verifiable and private inference."
+  edges:
+    - {rel: uses, to: tee}
+    - {rel: applies_to, to: private-inference}
+    - {rel: applies_to, to: verifiable-inference}
+
+- id: 2023-viand-verifiable-fhe
+  title: "Verifiable Fully Homomorphic Encryption"
+  authors: ["Alexander Viand", "Christian Knabenhans", "Anwar Hithnawi"]
+  year: 2023
+  venue: "arXiv:2301.07041"
+  url: https://arxiv.org/abs/2301.07041
+  area: pets-zk
+  tier: landmark
+  grounding: note
+  summary: "Points out that FHE has no integrity check, so a malicious server can mount key-recovery attacks, while most FHE work assumes an honest-but-curious one. Attacks earlier integrity schemes and defines maliciously secure verifiable FHE."
+  edges:
+    - {rel: introduces, to: verifiable-fhe}
+    - {rel: combines, to: zk}
+    - {rel: critiques, to: honest-but-curious}
+
+- id: 2022-kang-zkml
+  title: "Scaling up Trustless DNN Inference with Zero-Knowledge Proofs"
+  authors: ["Daniel Kang", "Tatsunori Hashimoto", "Ion Stoica", "Yi Sun"]
+  year: 2022
+  venue: "arXiv:2210.08674"
+  url: https://arxiv.org/abs/2210.08674
+  area: pets-zk
+  tier: landmark
+  grounding: abstract
+  summary: "The first proof of correct inference for a full-resolution ImageNet model."
+  edges:
+    - {rel: applies_to, to: verifiable-inference}
+    - {rel: uses, to: zk}
+    - {rel: uses, to: snark}
+
+- id: 2024-sun-zkllm
+  title: "zkLLM: Zero Knowledge Proofs for Large Language Models"
+  authors: ["Haochen Sun", "Jason Li", "Hongyang Zhang"]
+  year: 2024
+  venue: "ACM CCS 2024"
+  url: https://arxiv.org/abs/2404.16109
+  area: pets-zk
+  tier: recent
+  grounding: abstract
+  summary: "A proof that a 13-billion-parameter language model produced a given output, generated in under 15 minutes, under 200 kB, with the weights kept private."
+  edges:
+    - {rel: applies_to, to: verifiable-inference}
+    - {rel: uses, to: zk}
+    - {rel: applies_to, to: generative-model}
+
+- id: 2020-sav-poseidon
+  title: "POSEIDON: Privacy-Preserving Federated Neural Network Learning"
+  authors: ["Sinem Sav", "Apostolos Pyrgelis", "Juan R. Troncoso-Pastoriza", "David Froelicher", "Jean-Philippe Bossuat", "Joao Sa Sousa", "Jean-Pierre Hubaux"]
+  year: 2020
+  venue: "arXiv:2009.00349"
+  url: https://arxiv.org/abs/2009.00349
+  area: private-training
+  tier: landmark
+  grounding: note
+  summary: "Several data owners train a neural network together under multiparty homomorphic encryption. Training data, model and evaluation data all stay hidden even if all but one party collude. A 3-layer network on handwritten digits with 10 parties in under 2 hours."
+  edges:
+    - {rel: uses, to: threshold-he}
+    - {rel: combines, to: federated-learning}
+    - {rel: applies_to, to: private-training}
+    - {rel: applies_to, to: private-model}
+    - {rel: builds_on, to: 2020-mouchet-multiparty-he, basis: ours}
+
+- id: 2020-froelicher-spindle
+  title: "Scalable Privacy-Preserving Distributed Learning"
+  authors: ["David Froelicher", "Juan R. Troncoso-Pastoriza", "Apostolos Pyrgelis", "Sinem Sav", "Joao Sa Sousa", "Jean-Philippe Bossuat", "Jean-Pierre Hubaux"]
+  year: 2020
+  venue: "arXiv:2005.09532"
+  url: https://arxiv.org/abs/2005.09532
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "SPINDLE. Cooperative gradient descent under multiparty homomorphic encryption. Logistic regression on one million samples across 160 data providers in under three minutes."
+  edges:
+    - {rel: uses, to: threshold-he}
+    - {rel: combines, to: federated-learning}
+    - {rel: applies_to, to: private-training}
+
+- id: 2023-jin-fedml-he
+  title: "FedML-HE: An Efficient Homomorphic-Encryption-Based Privacy-Preserving Federated Learning System"
+  authors: ["Weizhao Jin", "Yuhang Yao", "Shanshan Han", "Jiajun Gu", "Carlee Joe-Wong", "Srivatsan Ravi", "Salman Avestimehr", "Chaoyang He"]
+  year: 2023
+  venue: "arXiv:2303.10837"
+  url: https://arxiv.org/abs/2303.10837
+  area: pets-fl
+  tier: recent
+  grounding: abstract
+  summary: "Federated learning where the server adds encrypted model updates. Encrypts only the most sensitive parameters to cut overhead by about 10x for ResNet-50 and up to 40x for BERT."
+  edges:
+    - {rel: combines, to: federated-learning}
+    - {rel: applies_to, to: private-training}
+
+- id: 2019-zhu-deep-leakage
+  title: "Deep Leakage from Gradients"
+  authors: ["Ligeng Zhu", "Zhijian Liu", "Song Han"]
+  year: 2019
+  venue: "arXiv:1906.08935"
+  url: https://arxiv.org/abs/1906.08935
+  area: pets-fl
+  tier: landmark
+  grounding: abstract
+  summary: "Shows that the gradients shared in federated learning are enough to reconstruct the private training data, pixel for pixel. The reason federated learning needs something else on top."
+  edges:
+    - {rel: attacks, to: federated-learning}
+
+- id: 2018-truex-hybrid-fl
+  title: "A Hybrid Approach to Privacy-Preserving Federated Learning"
+  authors: ["Stacey Truex", "Nathalie Baracaldo", "Ali Anwar", "Thomas Steinke", "Heiko Ludwig", "Rui Zhang", "Yi Zhou"]
+  year: 2018
+  venue: "arXiv:1812.03224"
+  url: https://arxiv.org/abs/1812.03224
+  area: pets-fl
+  tier: landmark
+  grounding: abstract
+  summary: "Combines differential privacy with secure multi-party computation in federated learning so that less noise is needed as more parties join."
+  edges:
+    - {rel: combines, to: federated-learning}
+    - {rel: combines, to: differential-privacy}
+    - {rel: uses, to: mpc}
+
+- id: 2024-asi-wally
+  title: "Wally: Batched Private Nearest Neighbor Search at Scale"
+  authors: ["Hilal Asi", "Fabian Boemer", "Nicholas Genise", "Muhammad Haris Mughees", "Tabitha Ogilvie", "Rehan Rishi", "Kunal Talwar", "Karl Tarbe", "Akshay Wadia", "Ruiyu Zhu", "Marco Zuliani"]
+  year: 2024
+  venue: "arXiv:2406.06761"
+  url: https://arxiv.org/abs/2406.06761
+  area: applications
+  tier: recent
+  grounding: note
+  summary: "A private search system from authors at Apple (the paper does not name a shipped feature). Combines BFV homomorphic encryption with differential privacy across many clients to avoid scanning the whole database per query, and releases an open-source BFV library in Swift."
+  edges:
+    - {rel: combines, to: differential-privacy}
+    - {rel: uses, to: bfv}
+    - {rel: applies_to, to: pir}
+
+- id: 2019-lou-glyph
+  title: "Glyph: Fast and Accurately Training Deep Neural Networks on Encrypted Data"
+  authors: ["Qian Lou", "Bo Feng", "Geoffrey C. Fox", "Lei Jiang"]
+  year: 2019
+  venue: "NeurIPS 2020 (arXiv:1911.07101)"
+  url: https://arxiv.org/abs/1911.07101
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "Trains deep networks on encrypted data by switching between TFHE for activations and BGV for the multiply-and-add work. 99% lower training latency than the earlier FHE technique."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: scheme-switching}
+    - {rel: uses, to: tfhe}
+    - {rel: uses, to: bgv}
+
+- id: 2025-frery-private-lora
+  title: "Private LoRA Fine-tuning of Open-Source LLMs with Homomorphic Encryption"
+  authors: ["Jordan Frery", "Roman Bredehoft", "Jakub Klemsa", "Arthur Meyre", "Andrei Stoian"]
+  year: 2025
+  venue: "arXiv:2505.07329"
+  url: https://arxiv.org/abs/2505.07329
+  area: private-training
+  tier: recent
+  grounding: abstract
+  summary: "An interactive protocol for fine-tuning a language model where the training data and gradients stay encrypted on the remote worker. Demonstrated on Llama-3.2-1B."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: lora}
+
+- id: 2023-zimerman-polynomial-transformers
+  title: "Converting Transformers to Polynomial Form for Secure Inference Over Homomorphic Encryption"
+  authors: ["Itamar Zimerman", "Moran Baruch", "Nir Drucker", "Gilad Ezov", "Omri Soceanu", "Lior Wolf"]
+  year: 2023
+  venue: "arXiv:2311.08610"
+  url: https://arxiv.org/abs/2311.08610
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Claims the first fully polynomial transformer, so that it runs under HE with no interaction, for language modelling and image classification."
+  edges:
+    - {rel: uses, to: he-friendly-architecture}
+    - {rel: uses, to: polynomial-approximation}
+    - {rel: applies_to, to: transformer}
+
+- id: 2017-hesamifard-cryptodl
+  title: "CryptoDL: Deep Neural Networks over Encrypted Data"
+  authors: ["Ehsan Hesamifard", "Hassan Takabi", "Mehdi Ghasemi"]
+  year: 2017
+  venue: "arXiv:1711.05189"
+  url: https://arxiv.org/abs/1711.05189
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "Replaces ReLU, sigmoid and tanh with low-degree polynomials fitted to them. 99.52% on handwritten digits against 99.77% unencrypted."
+  edges:
+    - {rel: uses, to: polynomial-approximation}
+    - {rel: builds_on, to: 2016-giladbachrach-cryptonets, basis: ours}
+
+- id: 2024-montero-tfhe-training
+  title: "Neural Network Training on Encrypted Data with TFHE"
+  authors: ["Luis Montero", "Jordan Frery", "Celia Kherfallah", "Roman Bredehoft", "Andrei Stoian"]
+  year: 2024
+  venue: "arXiv:2401.16136"
+  url: https://arxiv.org/abs/2401.16136
+  area: private-training
+  tier: recent
+  grounding: abstract
+  summary: "Trains quantised logistic regression and small multi-layer networks entirely under TFHE."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: tfhe}
+    - {rel: uses, to: quantisation}
+
+- id: 2021-kairouz-distributed-discrete-gaussian
+  title: "The Distributed Discrete Gaussian Mechanism for Federated Learning with Secure Aggregation"
+  authors: ["Peter Kairouz", "Ziyu Liu", "Thomas Steinke"]
+  year: 2021
+  venue: "arXiv:2102.06387"
+  url: https://arxiv.org/abs/2102.06387
+  area: pets-dp
+  tier: landmark
+  grounding: abstract
+  summary: "Each device adds a little whole-number noise and secure aggregation hides everything but the noisy sum, giving accuracy close to having a trusted server add the noise."
+  edges:
+    - {rel: combines, to: differential-privacy}
+    - {rel: uses, to: secure-aggregation}
+    - {rel: combines, to: federated-learning}
+
+- id: 2016-giladbachrach-cryptonets
+  title: "CryptoNets: Applying Neural Networks to Encrypted Data with High Throughput and Accuracy"
+  authors: ["Ran Gilad-Bachrach", "Nathan Dowlin", "Kim Laine", "Kristin Lauter", "Michael Naehrig", "John Wernsing"]
+  year: 2016
+  venue: "ICML 2016"
+  url: https://proceedings.mlr.press/v48/gilad-bachrach16.html
+  area: private-inference
+  tier: landmark
+  grounding: note
+  summary: "The first neural network run on encrypted data. Replaces the activation with squaring so everything is additions and multiplications. 99% on handwritten digits, 250 seconds per batch of 4,096."
+  edges:
+    - {rel: introduces, to: private-inference}
+    - {rel: introduces, to: he-friendly-architecture}
+    - {rel: uses, to: batching}
+
+- id: 2017-cheon-ckks
+  title: "Homomorphic Encryption for Arithmetic of Approximate Numbers"
+  authors: ["Jung Hee Cheon", "Andrey Kim", "Miran Kim", "Yongsoo Song"]
+  year: 2017
+  venue: "ASIACRYPT 2017"
+  url: https://eprint.iacr.org/2016/421
+  area: schemes
+  tier: landmark
+  grounding: note
+  summary: "CKKS. Encrypts lists of real numbers and treats the encryption noise as part of ordinary rounding error. Introduces rescaling. The scheme behind almost every encrypted transformer."
+  edges:
+    - {rel: introduces, to: ckks}
+    - {rel: introduces, to: rescaling}
+    - {rel: uses, to: batching}
+    - {rel: uses, to: rlwe}
+
+- id: 2017-vaswani-attention
+  title: "Attention Is All You Need"
+  authors: ["Ashish Vaswani", "Noam Shazeer", "Niki Parmar", "Jakob Uszkoreit", "Llion Jones", "Aidan N. Gomez", "Łukasz Kaiser", "Illia Polosukhin"]
+  year: 2017
+  venue: "arXiv:1706.03762 (NeurIPS 2017 per the note, from general knowledge)"
+  url: https://arxiv.org/abs/1706.03762
+  area: models
+  tier: landmark
+  grounding: note
+  summary: "The transformer. Every word looks at every other word through attention."
+  edges:
+    - {rel: introduces, to: transformer}
+
+- id: 2018-chillotti-tfhe
+  title: "TFHE: Fast Fully Homomorphic Encryption over the Torus"
+  authors: ["Ilaria Chillotti", "Nicolas Gama", "Mariya Georgieva", "Malika Izabachène"]
+  year: 2018
+  venue: "Journal of Cryptology 2019 (ePrint 2018/421)"
+  url: https://eprint.iacr.org/2018/421
+  area: schemes
+  tier: landmark
+  grounding: note
+  summary: "The full TFHE paper. Bootstrapping a single bit in 13 milliseconds."
+  edges:
+    - {rel: introduces, to: tfhe}
+    - {rel: builds_on, to: 2016-chillotti-tfhe-asiacrypt, basis: abstract}
+
+- id: 2021-benaissa-tenseal
+  title: "TenSEAL: A Library for Encrypted Tensor Operations Using Homomorphic Encryption"
+  authors: ["Ayoub Benaissa", "Bilal Retiat", "Bogdan Cebere", "Alaa Eddine Belfedhal"]
+  year: 2021
+  venue: "arXiv:2104.03152"
+  url: https://arxiv.org/abs/2104.03152
+  area: software
+  tier: landmark
+  grounding: note
+  summary: "A Python library for encrypted tensors on top of Microsoft SEAL. One encrypted image through a small network in under 1.5 seconds on 8 CPU cores."
+  edges:
+    - {rel: introduces, to: tenseal}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: seal}
+
+- id: 2021-li-ckks-passive-security
+  title: "On the Security of Homomorphic Encryption on Approximate Numbers"
+  authors: ["Baiyu Li", "Daniele Micciancio"]
+  year: 2021
+  venue: "EUROCRYPT 2021"
+  url: https://eprint.iacr.org/2020/1533
+  area: security
+  tier: landmark
+  grounding: note
+  summary: "If decrypted CKKS results are shown to others, the secret key can be recovered. Defines the security notion IND-CPA-D that covers this."
+  edges:
+    - {rel: introduces, to: ind-cpa-d}
+    - {rel: attacks, to: ckks}
+
+- id: 2022-chen-thex
+  title: "THE-X: Privacy-Preserving Transformer Inference with Homomorphic Encryption"
+  authors: ["Tianyu Chen", "Hangbo Bao", "Shaohan Huang", "Li Dong", "Binxing Jiao", "Daxin Jiang", "Haoyi Zhou", "Jianxin Li", "Furu Wei"]
+  year: 2022
+  venue: "Findings of ACL 2022"
+  url: https://arxiv.org/abs/2206.00216
+  area: private-inference
+  tier: landmark
+  grounding: note
+  summary: "The first encrypted transformer. Changes the model so its pieces are encryption-friendly, but needs the Querier's help mid-computation."
+  edges:
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: he-friendly-architecture}
+    - {rel: uses, to: ckks}
+
+- id: 2023-stoian-tfhe-dnn
+  title: "Deep Neural Networks for Encrypted Inference with TFHE"
+  authors: ["Andrei Stoian", "Jordan Frery", "Roman Bredehoft", "Luis Montero", "Celia Kherfallah", "Benoit Chevallier-Mames"]
+  year: 2023
+  venue: "arXiv:2302.10906"
+  url: https://arxiv.org/abs/2302.10906
+  area: private-inference
+  tier: landmark
+  grounding: note
+  summary: "Neural networks under TFHE with small whole numbers and a table lookup per activation. The basis of Concrete ML."
+  edges:
+    - {rel: uses, to: tfhe}
+    - {rel: uses, to: programmable-bootstrapping}
+    - {rel: uses, to: quantisation}
+
+- id: 2024-rovida-fhe-bert-tiny
+  title: "Transformer-based Language Models and Homomorphic Encryption: An Intersection with BERT-tiny"
+  authors: ["Lorenzo Rovida", "Alberto Leporati"]
+  year: 2024
+  venue: "IWSPA 2024"
+  url: https://doi.org/10.1145/3643651.3659893
+  area: private-inference
+  tier: recent
+  grounding: note
+  summary: "A two-layer encrypted transformer on a laptop CPU with OpenFHE. Nearest published neighbour to the Capstone. 83.7% accuracy in the clear became 79.0% encrypted."
+  edges:
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: ckks-bootstrapping}
+    - {rel: implemented_in, to: openfhe}
+
+- id: 2025-rho-encryption-friendly-llm
+  title: "Encryption-Friendly LLM Architecture"
+  authors: ["Donghwan Rho", "Taeseong Kim", "Minje Park", "Jung Woo Kim", "Hyunsik Chae", "Ernest K. Ryu", "Jung Hee Cheon"]
+  year: 2025
+  venue: "ICLR 2025"
+  url: https://arxiv.org/abs/2410.02486
+  area: private-training
+  tier: recent
+  grounding: note
+  summary: "Redesigns the transformer for encryption (attention without division) and fine-tunes it on encrypted data with LoRA."
+  edges:
+    - {rel: uses, to: he-friendly-architecture}
+    - {rel: applies_to, to: transformer}
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: lora}
+    - {rel: uses, to: ckks}
+
+- id: 2025-stepanov-gliclass
+  title: "GLiClass: Generalist Lightweight Model for Sequence Classification Tasks"
+  authors: ["Ihor Stepanov", "Mykhailo Shtopko", "Dmytro Vodianytskyi", "Oleksandr Lukashov", "Alexander Yavorskyi", "Mykyta Yaroshenko"]
+  year: 2025
+  venue: "arXiv:2508.07662"
+  url: https://arxiv.org/abs/2508.07662
+  area: models
+  tier: recent
+  grounding: note
+  summary: "Text plus a list of candidate labels in, a score per label out, in one pass."
+  edges:
+    - {rel: applies_to, to: decision-model}
+
+- id: 2025-zhang-nexus
+  title: "Secure Transformer Inference Made Non-interactive"
+  authors: ["Jiawen Zhang", "Xinpeng Yang", "Lipeng He", "Kejia Chen", "Wen-jie Lu", "Yinghao Wang", "Xiaoyang Hou", "Jian Liu", "Kui Ren", "Xiaohu Yang"]
+  year: 2025
+  venue: "NDSS 2025"
+  url: https://eprint.iacr.org/2024/136
+  area: private-inference
+  tier: recent
+  grounding: note
+  summary: "NEXUS. The first fully non-interactive encrypted BERT-base, approximating each awkward piece. 857 seconds on CPU for 128 tokens."
+  edges:
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: ckks-bootstrapping}
+    - {rel: uses, to: polynomial-approximation}
+
+- id: 2026-chen-sok-private-transformer-inference
+  title: "SoK: Private Transformer-Based Model Inference"
+  authors: ["Yuntian Chen", "Tianpei Lu", "Zhanyong Tang", "Bingsheng Zhang", "Zhiying Shi", "Yuxiang Luan", "Zhuzhu Wang"]
+  year: 2026
+  venue: "USENIX Security 2026"
+  url: https://www.usenix.org/system/files/usenixsecurity26-chen-yuntian.pdf
+  area: private-inference
+  tier: survey
+  grounding: note
+  summary: "The map of private transformer inference, sorted into HE-only, MPC and hybrid."
+  edges:
+    - {rel: surveys, to: private-inference}
+    - {rel: surveys, to: transformer}
+    - {rel: surveys, to: hybrid-inference}
+
+- id: 2026-roitman-system1-guide
+  title: "The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMs"
+  authors: ["Haggai Roitman"]
+  year: 2026
+  venue: "arXiv:2610.33775"
+  url: https://arxiv.org/abs/2610.33775
+  area: models
+  tier: survey
+  grounding: note
+  summary: "Survey of single-pass decision models. Single-author preprint, not peer reviewed."
+  edges:
+    - {rel: surveys, to: decision-model}
+
+- id: 2026-typesafe-jev
+  title: "Introducing System One Models & Jev"
+  authors: ["Diogo Almeida"]
+  year: 2026
+  venue: "TypeSafe AI company blog (not a paper)"
+  url: https://typesafe.ai/blog/introducing-system-one-models-and-jev
+  area: models
+  tier: recent
+  grounding: note
+  summary: "The Jev announcement. The interface our Decision Model borrows. See the note for the exact link."
+  edges:
+    - {rel: applies_to, to: decision-model}
+
+- id: 2026-zhang-moai
+  title: "MOAI: Module-Optimizing Architecture for Non-Interactive Secure Transformer Inference"
+  authors: ["Linru Zhang", "Xiangning Wang", "Jun Jie Sim", "Zhicong Huang", "Jiahao Zhong", "Huaxiong Wang", "Pu Duan", "Kwok-Yan Lam"]
+  year: 2026
+  venue: "arXiv:2611.13641 (venue not confirmed)"
+  url: https://arxiv.org/abs/2611.13641
+  area: private-inference
+  tier: recent
+  grounding: note
+  summary: "The speed frontier for HE-only BERT-base when the Syllabus was written. 2.36 minutes amortised on one H200 GPU."
+  edges:
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: gpu}
+    - {rel: implemented_in, to: phantom}
+
+- id: 2025-ko-fhe-textbook
+  title: "The Beginner's Textbook for Fully Homomorphic Encryption"
+  authors: ["Ronny Ko"]
+  year: 2025
+  venue: "arXiv:2503.05136 (v26, 2026-06-02)"
+  url: https://arxiv.org/abs/2503.05136
+  area: orientation
+  tier: survey
+  grounding: abstract
+  summary: "A from-the-ground-up textbook, still being revised in 2026."
+  edges:
+    - {rel: surveys, to: fhe}
+
+- id: 2025-peng-zkml-survey
+  title: "A Survey of Zero-Knowledge Proof Based Verifiable Machine Learning"
+  authors: ["Zhizhi Peng", "Chonghe Zhao", "Taotao Wang", "Guofu Liao", "Zibin Lin", "Yifeng Liu", "Bin Cao", "Long Shi", "Qing Yang", "Shengli Zhang"]
+  year: 2025
+  venue: "arXiv:2502.18535 (DOI 10.1007/s10462-026-11557-y)"
+  url: https://arxiv.org/abs/2502.18535
+  area: pets-zk
+  tier: survey
+  grounding: abstract
+  summary: "Reviews zero-knowledge machine learning from 2017 to August 2025, sorted into verifiable training, testing and inference. Main obstacles: limited expressiveness and high proving cost."
+  edges:
+    - {rel: surveys, to: verifiable-inference}
+    - {rel: surveys, to: zk}
+
+- id: 2025-oualha-sok-pets-ai
+  title: "SoK: Privacy-Enhancing Technologies in Artificial Intelligence"
+  authors: ["Nouha Oualha"]
+  year: 2025
+  venue: "arXiv:2506.14576"
+  url: https://arxiv.org/abs/2506.14576
+  area: orientation
+  tier: survey
+  grounding: abstract
+  summary: "Surveys how the privacy-enhancing technologies are built into AI systems and what remains hard."
+  edges:
+    - {rel: surveys, to: pets}
+
+- id: 2025-zeng-ppml-review
+  title: "Towards Efficient Privacy-Preserving Machine Learning: A Systematic Review from Protocol, Model, and System Perspectives"
+  authors: ["Wenxuan Zeng", "Tianshi Xu", "Yi Chen", "Yifan Zhou", "Mingzhe Zhang", "Jin Tan", "Cheng Hong", "Meng Li"]
+  year: 2025
+  venue: "arXiv:2507.14519"
+  url: https://arxiv.org/abs/2507.14519
+  area: private-inference
+  tier: survey
+  grounding: abstract
+  summary: "Organises efficiency work on private machine learning into protocol, model and system levels and argues they must be optimised together."
+  edges:
+    - {rel: surveys, to: private-inference}
+
+- id: 2016-abadi-dp-sgd
+  title: "Deep Learning with Differential Privacy"
+  authors: ["Martín Abadi", "Andy Chu", "Ian Goodfellow", "H. Brendan McMahan", "Ilya Mironov", "Kunal Talwar", "Li Zhang"]
+  year: 2016
+  venue: "arXiv:1607.00133 (DOI 10.1145/2976749.2978318)"
+  url: https://arxiv.org/abs/1607.00133
+  area: pets-dp
+  tier: landmark
+  grounding: abstract
+  summary: "DP-SGD. The standard recipe for training a deep network so the result does not give away any one training record, with a refined accounting of the privacy cost."
+  edges:
+    - {rel: introduces, to: dp-sgd}
+    - {rel: uses, to: differential-privacy}
+    - {rel: applies_to, to: private-training}
+
+- id: 2017-mcmahan-fedavg
+  title: "Communication-Efficient Learning of Deep Networks from Decentralized Data"
+  authors: ["H. Brendan McMahan", "Eider Moore", "Daniel Ramage", "Seth Hampson", "Blaise Agüera y Arcas"]
+  year: 2017
+  venue: "AISTATS 2017"
+  url: https://arxiv.org/abs/1602.05629
+  area: pets-fl
+  tier: landmark
+  grounding: abstract
+  summary: "Federated learning. Training data stays on devices and only model updates are averaged. 10x to 100x fewer communication rounds than the naive approach."
+  edges:
+    - {rel: introduces, to: federated-learning}
+
+- id: 2019-kairouz-fl-open-problems
+  title: "Advances and Open Problems in Federated Learning"
+  authors: ["Peter Kairouz", "H. Brendan McMahan", "Brendan Avent", "et al."]
+  year: 2019
+  venue: "arXiv:1912.04977"
+  url: https://arxiv.org/abs/1912.04977
+  area: pets-fl
+  tier: survey
+  grounding: abstract
+  summary: "The field overview of federated learning and its open problems, privacy among them."
+  edges:
+    - {rel: surveys, to: federated-learning}
+
+- id: 2016-tramer-model-stealing
+  title: "Stealing Machine Learning Models via Prediction APIs"
+  authors: ["Florian Tramèr", "Fan Zhang", "Ari Juels", "Michael K. Reiter", "Thomas Ristenpart"]
+  year: 2016
+  venue: "arXiv:1609.02943"
+  url: https://arxiv.org/abs/1609.02943
+  area: security
+  tier: landmark
+  grounding: abstract
+  summary: "Copies models served behind pay-per-query interfaces using only queries. Removing confidence values does not fully stop it."
+  edges:
+    - {rel: introduces, to: model-extraction}
+
+- id: 2024-carlini-stealing-production-lm
+  title: "Stealing Part of a Production Language Model"
+  authors: ["Nicholas Carlini", "Daniel Paleka", "Krishnamurthy Dj Dvijotham", "Thomas Steinke", "Jonathan Hayase", "A. Feder Cooper", "Katherine Lee", "Matthew Jagielski", "Milad Nasr", "Arthur Conmy", "Itay Yona", "Eric Wallace", "David Rolnick", "Florian Tramèr"]
+  year: 2024
+  venue: "arXiv:2403.06634"
+  url: https://arxiv.org/abs/2403.06634
+  area: security
+  tier: recent
+  grounding: abstract
+  summary: "Recovers the final layer of production language models through their API for under $20."
+  edges:
+    - {rel: improves, to: model-extraction}
+
+- id: 2016-costan-sgx-explained
+  title: "Intel SGX Explained"
+  authors: ["Victor Costan", "Srinivas Devadas"]
+  year: 2016
+  venue: "Cryptology ePrint Archive 2016/086"
+  url: https://eprint.iacr.org/2016/086
+  area: pets-tee
+  tier: survey
+  grounding: abstract
+  summary: "The standard deep description of Intel's enclave technology and an analysis of its security properties."
+  edges:
+    - {rel: surveys, to: tee}
+
+- id: 2018-devlin-bert
+  title: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+  authors: ["Jacob Devlin", "Ming-Wei Chang", "Kenton Lee", "Kristina Toutanova"]
+  year: 2018
+  venue: "arXiv:1810.04805"
+  url: https://arxiv.org/abs/1810.04805
+  area: models
+  tier: landmark
+  grounding: abstract
+  summary: "A transformer that reads text in both directions; one added output layer adapts it to a task. The shape of the Capstone's model."
+  edges:
+    - {rel: uses, to: transformer}
+    - {rel: introduces, to: encoder-model}
+
+- id: 2017-guo-calibration
+  title: "On Calibration of Modern Neural Networks"
+  authors: ["Chuan Guo", "Geoff Pleiss", "Yu Sun", "Kilian Q. Weinberger"]
+  year: 2017
+  venue: "ICML 2017"
+  url: https://arxiv.org/abs/1706.04599
+  area: models
+  tier: landmark
+  grounding: abstract
+  summary: "Modern networks are over-confident. Temperature scaling, a one-number fix, repairs most of it."
+  edges:
+    - {rel: introduces, to: calibration}
+
+- id: 2025-ali-heir
+  title: "HEIR: A Universal Compiler for Homomorphic Encryption"
+  authors: ["Asra Ali", "Jaeho Choi", "Bryant Gipson", "Shruthi Gorantala", "Jeremy Kun", "et al."]
+  year: 2025
+  venue: "arXiv:2508.11095"
+  url: https://arxiv.org/abs/2508.11095
+  area: software
+  tier: recent
+  grounding: note
+  summary: "A framework for building HE compilers that targets many libraries and schemes. Its authors argue it is becoming the default compiler for research and industry."
+  edges:
+    - {rel: uses, to: fhe-compiler}
+    - {rel: introduces, to: heir}
+
+- id: 2025-agullo-fideslib
+  title: "FIDESlib: A Fully-Fledged Open-Source FHE Library for Efficient CKKS on GPUs"
+  authors: ["Carlos Agulló-Domingo", "Óscar Vera-López", "Seyda Guzelhan", "Lohit Daksha", "Aymane El Jerari", "et al."]
+  year: 2025
+  venue: "arXiv:2507.04775"
+  url: https://arxiv.org/abs/2507.04775
+  area: software
+  tier: recent
+  grounding: abstract
+  summary: "An open-source GPU library for the server side of CKKS that interoperates with OpenFHE on the client side. At least 70x faster bootstrapping than OpenFHE on CPU."
+  edges:
+    - {rel: accelerates, to: ckks-bootstrapping}
+    - {rel: uses, to: gpu}
+    - {rel: introduces, to: fideslib}
+
+- id: 2026-agullo-ckks-functional-bootstrapping-gpu
+  title: "High Throughput Meets Low Latency: CKKS Functional Bootstrapping on GPUs"
+  authors: ["Carlos Agulló-Domingo", "Carlo Pascoe", "Óscar Vera-López", "Andreea Alexandru", "Ahmad Al Badawi", "et al."]
+  year: 2026
+  venue: "arXiv:2611.31335"
+  url: https://arxiv.org/abs/2611.31335
+  area: bootstrapping
+  tier: recent
+  grounding: abstract
+  summary: "CKKS can apply a lookup table while refreshing, like TFHE, with two to three orders of magnitude more throughput but worse latency on CPU. A GPU implementation closes the latency gap."
+  edges:
+    - {rel: improves, to: ckks-bootstrapping}
+    - {rel: uses, to: programmable-bootstrapping}
+    - {rel: uses, to: gpu}
+
+- id: 2026-gao-euston
+  title: "Euston: Efficient and User-Friendly Secure Transformer Inference with Non-Interactivity"
+  authors: ["Xinwen Gao", "Shaojing Fu", "Lin Liu", "Zhuotao Liu", "Yuchuan Luo", "Yongjun Wang"]
+  year: 2026
+  venue: "IEEE S&P 2026 (ePrint 2026/046)"
+  url: https://eprint.iacr.org/2026/046
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Non-interactive encrypted transformer inference that cuts the Querier's own preparation cost by up to 3100x against NEXUS and is 8.8x faster overall."
+  edges:
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: ckks}
+    - {rel: improves, to: private-inference}
+    - {rel: builds_on, to: 2025-zhang-nexus, basis: abstract}
+
+- id: 2026-seo-zephyr
+  title: "Zephyr: GPU-Efficient Homomorphic Encryption for Privacy-Preserving Transformer Inference"
+  authors: ["Sieun Seo", "Chohong Min"]
+  year: 2026
+  venue: "Cryptology ePrint Archive 2026/932"
+  url: https://eprint.iacr.org/2026/932
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "A CKKS variant shaped for GPUs (32-bit arithmetic) that speeds up encrypted attention."
+  edges:
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: gpu}
+
+- id: 2026-xie-atlas
+  title: "ATLAS: Automated Approximation of Transformers for Efficient Homomorphic Inference in One Hour"
+  authors: ["Jianhang Xie", "Sicheng Tan", "Vishnu Naresh Boddeti", "Zhichao Lu"]
+  year: 2026
+  venue: "Cryptology ePrint Archive 2026/1817"
+  url: https://eprint.iacr.org/2026/1817
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Searches, without retraining, for the best polynomial approximation per layer of a transformer. About 35% less depth and latency than an iterative-softmax baseline."
+  edges:
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: polynomial-approximation}
+    - {rel: builds_on, to: 2023-ao-autofhe, basis: ours}
+
+- id: 2025-decastro-encryptedllm
+  title: "EncryptedLLM: Privacy-Preserving Large Language Model Inference via GPU-Accelerated Fully Homomorphic Encryption"
+  authors: ["Leo De Castro", "Daniel Escudero", "Adya Agrawal", "Antigoni Polychroniadou", "Manuela Veloso"]
+  year: 2025
+  venue: "ICML 2025"
+  url: https://proceedings.mlr.press/v267/de-castro25a.html
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "An encrypted GPT-2 forward pass on GPU, over 200x faster than the CPU baseline."
+  edges:
+    - {rel: applies_to, to: generative-model}
+    - {rel: uses, to: gpu}
+    - {rel: uses, to: ckks}
+
+- id: 2026-park-llama3-fhe
+  title: "Scaling up FHE-based Privacy-Preserving ML: Higher Throughput, Longer Inputs for LLama-3-8B"
+  authors: ["Jaiyoung Park", "Sejin Park", "Jai Hyun Park", "Jung Ho Ahn", "Jung Hee Cheon", "et al."]
+  year: 2026
+  venue: "arXiv:2601.18511"
+  url: https://arxiv.org/abs/2601.18511
+  area: private-inference
+  tier: recent
+  grounding: note
+  summary: "CKKS inference for an 8-billion-parameter language model. 128 encrypted tokens in 20 seconds for summarisation and 18 seconds per generated token, on 8 GPUs."
+  edges:
+    - {rel: applies_to, to: generative-model}
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: gpu}
+
+- id: 2026-mihara-encrypted-training-gpu
+  title: "GPU-Accelerated Non-Interactive Encrypted Neural Network Training with Batched Diagonal Packing"
+  authors: ["Kentaro Mihara"]
+  year: 2026
+  venue: "arXiv:2611.12161"
+  url: https://arxiv.org/abs/2611.12161
+  area: private-training
+  tier: recent
+  grounding: abstract
+  summary: "Trains a small network on encrypted handwritten digits with no interaction. Ten passes over 4,800 images in about 49 minutes on GPU, reaching 90.35% against 90.41% in the clear."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: gpu}
+    - {rel: uses, to: ckks-bootstrapping}
+
+- id: 2026-ahmed-flora
+  title: "FLoRA: LoRA Fine-Tuning for Language Models under Fully Homomorphic Encryption"
+  authors: ["Omar Ahmed", "Nektarios Georgios Tsoutsos"]
+  year: 2026
+  venue: "Cryptology ePrint Archive 2026/3033"
+  url: https://eprint.iacr.org/2026/3033
+  area: private-training
+  tier: recent
+  grounding: abstract
+  summary: "Trains LoRA adapters for a 360-million-parameter language model on data that stays encrypted."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: lora}
+    - {rel: applies_to, to: transformer}
+
+- id: 2026-njungle-deep-encrypted-training
+  title: "Towards Deep Encrypted Training: Low-Latency, Memory-Efficient, and High-Throughput Inference for Privacy-Preserving Neural Networks"
+  authors: ["Nges Brian Njungle", "Eric Jahns", "Michel A. Kinsy"]
+  year: 2026
+  venue: "arXiv:2604.16834"
+  url: https://arxiv.org/abs/2604.16834
+  area: private-inference
+  tier: recent
+  grounding: abstract
+  summary: "Batched encrypted ResNet-20 at 8.86 seconds per image amortised over 512 images, using 98.96 GB of memory."
+  edges:
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: batching}
+    - {rel: improves, to: private-inference}
+
+- id: 2026-ma-prift
+  title: "PriFT: Private Fine-Tuning using off-the-shelf MPC and HE libraries"
+  authors: ["Qiuxuan Ma", "Eleftheria Makri", "Nusa Zisaric"]
+  year: 2026
+  venue: "Cryptology ePrint Archive 2026/1381"
+  url: https://eprint.iacr.org/2026/1381
+  area: private-training
+  tier: recent
+  grounding: abstract
+  summary: "Compares MPC and HE for private fine-tuning using standard libraries. MPC came out faster; both reached accuracy close to plaintext."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: mpc}
+
+- id: 2026-zhou-fhe-training-convergence
+  title: "Revisiting ML Training under Fully Homomorphic Encryption: Convergence Guarantees, Differential Privacy, and Efficient Algorithms"
+  authors: ["Yvonne Zhou", "Mingyu Liang", "Ivan Brugere", "Danial Dervovic", "Yue Guo", "Antigoni Polychroniadou", "Min Wu", "Dana Dachman-Soled"]
+  year: 2026
+  venue: "ICML 2026 (ePrint 2026/2073)"
+  url: https://eprint.iacr.org/2026/2073
+  area: private-training
+  tier: recent
+  grounding: note
+  summary: "The first theory of whether training still converges when activations and loss are replaced by polynomials, and a way to add differential privacy without per-sample clipping."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: combines, to: differential-privacy}
+    - {rel: uses, to: polynomial-approximation}
+
+- id: 2026-zhang-felid
+  title: "Felid: A Flexible and Efficient Design for Transformer Fine-Tuning over Encrypted Data"
+  authors: ["Linru Zhang", "Jun Jie Sim", "Xiangning Wang", "Jiahao Zhong", "Kaiyu Zhou", "et al."]
+  year: 2026
+  venue: "arXiv:2611.27175"
+  url: https://arxiv.org/abs/2611.27175
+  area: private-training
+  tier: recent
+  grounding: abstract
+  summary: "Fine-tunes a 2-layer BERT-style model on encrypted data, batch of 16 in 650 seconds, 8x faster than prior work."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: applies_to, to: transformer}
+    - {rel: uses, to: ckks-bootstrapping}
+
+- id: 2025-haeusler-tfhe-processor
+  title: "Towards a Functionally Complete and Parameterizable TFHE Processor"
+  authors: ["Valentin Reyes Häusler", "Gabriel Ott", "Aruna Jayasena", "Andreas Peter"]
+  year: 2025
+  venue: "arXiv:2510.23483"
+  url: https://arxiv.org/abs/2510.23483
+  area: hardware
+  tier: recent
+  grounding: abstract
+  summary: "An FPGA processor that runs whole TFHE programs on the device, with 240% to 480% more bootstraps per second than the previous best."
+  edges:
+    - {rel: accelerates, to: tfhe}
+    - {rel: uses, to: fpga}
+
+- id: 2022-hao-iron
+  title: "Iron: Private Inference on Transformers"
+  authors: ["Meng Hao", "Hongwei Li", "Hanxiao Chen", "Pengzhi Xing", "Guowen Xu", "Tianwei Zhang"]
+  year: 2022
+  venue: "NeurIPS 2022"
+  url: https://proceedings.neurips.cc/paper/2022/hash/64e2449d74f84e5b1a5c96ba7b3d308e-Abstract.html
+  area: private-inference
+  tier: landmark
+  grounding: abstract
+  summary: "The first hybrid HE plus MPC framework built for transformers, with protocols for softmax, GELU and layer normalisation. 3x to 14x less communication than prior art."
+  edges:
+    - {rel: uses, to: hybrid-inference}
+    - {rel: combines, to: mpc}
+    - {rel: applies_to, to: transformer}
+
+- id: 2023-lee-hetal
+  title: "HETAL: Efficient Privacy-preserving Transfer Learning with Homomorphic Encryption"
+  authors: ["Seewoo Lee", "Garam Lee", "Jung Woo Kim", "Junbum Shin", "Mun-Kyu Lee"]
+  year: 2023
+  venue: "ICML 2023"
+  url: https://proceedings.mlr.press/v202/lee23m.html
+  area: private-training
+  tier: landmark
+  grounding: abstract
+  summary: "Encrypted transfer learning: a public pre-trained model turns data into features, and only the last layer is trained under CKKS. Training in 567 to 3442 seconds with accuracy matching unencrypted training."
+  edges:
+    - {rel: applies_to, to: private-training}
+    - {rel: uses, to: ckks}
+    - {rel: uses, to: transfer-learning}
+
+- id: 2018-dathathri-chet
+  title: "CHET: Compiler and Runtime for Homomorphic Evaluation of Tensor Programs"
+  authors: ["Roshan Dathathri", "Olli Saarikivi", "Hao Chen", "Kim Laine", "Kristin Lauter", "Saeed Maleki", "Madanlal Musuvathi", "Todd Mytkowicz"]
+  year: 2018
+  venue: "PLDI 2019 (arXiv:1810.00845)"
+  url: https://arxiv.org/abs/1810.00845
+  area: software
+  tier: landmark
+  grounding: abstract
+  summary: "The first compiler for neural-network inference under FHE. Defines an instruction set that separates the compiler from the scheme underneath; its output beat hand-tuned code."
+  edges:
+    - {rel: introduces, to: fhe-compiler}
+    - {rel: applies_to, to: private-inference}
+
+- id: 2026-moore-intel-heracles
+  title: "Intel Demos Chip to Compute With Encrypted Data"
+  authors: ["Samuel K. Moore"]
+  year: 2026
+  venue: "IEEE Spectrum, 10 March 2026 (news article)"
+  url: https://spectrum.ieee.org/fhe-intel
+  area: hardware
+  tier: recent
+  grounding: secondary
+  summary: "Intel's Heracles, a fabricated 3-nanometre prototype FHE chip shown at ISSCC in February 2026. Up to 5,000x faster than a top Intel server CPU. Not a product; Intel stated no commercial plans. Names Niobium, Optalysys, Cornami and Fabric Cryptography as others building FHE hardware."
+  edges:
+    - {rel: accelerates, to: fhe}
+    - {rel: uses, to: asic}
+
+- id: 2026-iso-28033
+  title: "ISO/IEC 28033, Information security: Fully homomorphic encryption (Parts 1 to 4)"
+  authors: ["ISO/IEC JTC 1/SC 27"]
+  year: 2026
+  venue: "ISO/IEC international standard, in publication during 2026"
+  url: https://www.iso.org/standard/87638.html
+  area: standards
+  tier: recent
+  grounding: record
+  summary: "The first formal international standard for FHE. Part 1 (general) was a final draft in November 2026; Part 3 (arithmetic on approximate numbers) is listed as published by BSI from January 2026; Part 4 (look-up table evaluation) was under publication in December 2026. Part 2 covers exact arithmetic on modular integers. Catalogue pages read, not the standard text."
+  edges:
+    - {rel: standardises, to: fhe}
+    - {rel: standardises, to: ckks}
+    - {rel: standardises, to: programmable-bootstrapping}
+
+- id: 2026-nist-ir-8214c
+  title: "NIST First Call for Multi-Party Threshold Schemes (NIST IR 8214C)"
+  authors: ["NIST"]
+  year: 2026
+  venue: "NIST Internal Report, 20 January 2026"
+  url: https://csrc.nist.gov/news/2026/nist-and-multi-party-threshold-schemes
+  area: standards
+  tier: recent
+  grounding: secondary
+  summary: "NIST's call for submissions of threshold schemes, in three phases (previews, packages, analysis). Fully homomorphic encryption and zero-knowledge proofs are named as in scope. News page read, not the report."
+  edges:
+    - {rel: standardises, to: threshold-he}
+
+- id: 2024-nist-fips-203
+  title: "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard"
+  authors: ["NIST"]
+  year: 2024
+  venue: "US federal standard, August 2024"
+  url: https://csrc.nist.gov/pubs/fips/203/final
+  area: foundations
+  tier: landmark
+  grounding: record
+  summary: "The US post-quantum encryption standard. It rests on a lattice problem from the same family (learning with errors) as FHE. Listed here as the reason lattice cryptography is considered post-quantum; the standard itself was not read."
+  edges:
+    - {rel: uses, to: lwe}
+
+- id: 2024-apple-swift-he
+  title: "Announcing Swift Homomorphic Encryption"
+  authors: ["Fabian Boemer", "Karl Tarbe", "Rehan Rishi"]
+  year: 2024
+  venue: "swift.org blog, 30 July 2024"
+  url: https://swift.org/blog/announcing-swift-homomorphic-encryption/
+  area: applications
+  tier: recent
+  grounding: secondary
+  summary: "Apple open-sources a BFV library and states that Live Caller ID Lookup in iOS 18 uses it so the server never learns the phone number, with parameters at post-quantum 128-bit security. A deployed consumer use of homomorphic encryption."
+  edges:
+    - {rel: uses, to: bfv}
+    - {rel: applies_to, to: pir}
+
+- id: 2024-fhetch
+  title: "FHE Consortium Pushes for Quantum-Resilient Cryptography Standards"
+  authors: ["Dark Reading"]
+  year: 2024
+  venue: "Dark Reading, 15 October 2024 (news article)"
+  url: https://darkreading.com/data-privacy/fhe-consortium-quantum-resilient-cryptography-standards
+  area: standards
+  tier: recent
+  grounding: secondary
+  summary: "The FHE Technical Consortium for Hardware (FHETCH), founded by Niobium, Optalysys and Chain Reaction. First project: a common interface so any FHE accelerator works with any FHE library."
+  edges:
+    - {rel: standardises, to: hardware-acceleration}
+
+- id: 1978-rivest-privacy-homomorphisms
+  title: "On Data Banks and Privacy Homomorphisms"
+  authors: ["Ronald L. Rivest", "Len Adleman", "Michael L. Dertouzos"]
+  year: 1978
+  venue: "Foundations of Secure Computation, Academic Press, pp. 165-179"
+  url: https://people.csail.mit.edu/rivest/pubs/RAD78.pdf
+  area: foundations
+  tier: landmark
+  grounding: record
+  summary: "Where the question was first asked: can a data bank compute on encrypted data without decrypting it? Open for 31 years until Gentry."
+  edges:
+    - {rel: introduces, to: homomorphic-encryption}
+
+- id: 1999-paillier
+  title: "Public-Key Cryptosystems Based on Composite Degree Residuosity Classes"
+  authors: ["Pascal Paillier"]
+  year: 1999
+  venue: "EUROCRYPT 1999"
+  url: https://doi.org/10.1007/3-540-48910-X_16
+  area: foundations
+  tier: landmark
+  grounding: record
+  summary: "The best-known additively homomorphic scheme: ciphertexts can be added but not multiplied. Still used where only sums are needed."
+  edges:
+    - {rel: introduces, to: additive-he}
+
+- id: 2005-regev-lwe
+  title: "On lattices, learning with errors, random linear codes, and cryptography"
+  authors: ["Oded Regev"]
+  year: 2005
+  venue: "STOC 2005; Journal of the ACM 2009"
+  url: https://doi.org/10.1145/1060590.1060603
+  area: foundations
+  tier: landmark
+  grounding: record
+  summary: "Introduces the learning with errors (LWE) problem, the hard problem under every modern FHE scheme."
+  edges:
+    - {rel: introduces, to: lwe}
+
+- id: 2009-gentry-fhe
+  title: "Fully homomorphic encryption using ideal lattices"
+  authors: ["Craig Gentry"]
+  year: 2009
+  venue: "STOC 2009"
+  url: https://doi.org/10.1145/1536414.1536440
+  area: schemes
+  tier: landmark
+  grounding: record
+  summary: "The first fully homomorphic encryption scheme, solving the problem posed in 1978. Introduces bootstrapping: running the decryption procedure under encryption to reset the noise."
+  edges:
+    - {rel: introduces, to: fhe}
+    - {rel: introduces, to: bootstrapping}
+    - {rel: builds_on, to: 1978-rivest-privacy-homomorphisms, basis: secondary}
+
+- id: 2006-dwork-differential-privacy
+  title: "Calibrating Noise to Sensitivity in Private Data Analysis"
+  authors: ["Cynthia Dwork", "Frank McSherry", "Kobbi Nissim", "Adam Smith"]
+  year: 2006
+  venue: "TCC 2006"
+  url: https://doi.org/10.1007/11681878_14
+  area: pets-dp
+  tier: landmark
+  grounding: record
+  summary: "The paper that defined differential privacy."
+  edges:
+    - {rel: introduces, to: differential-privacy}
+
+- id: 2014-dwork-roth-dp-book
+  title: "The Algorithmic Foundations of Differential Privacy"
+  authors: ["Cynthia Dwork", "Aaron Roth"]
+  year: 2014
+  venue: "Foundations and Trends in Theoretical Computer Science"
+  url: https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf
+  area: pets-dp
+  tier: survey
+  grounding: record
+  summary: "The textbook of differential privacy."
+  edges:
+    - {rel: surveys, to: differential-privacy}
+
+- id: 2022-thaler-proofs-book
+  title: "Proofs, Arguments, and Zero-Knowledge"
+  authors: ["Justin Thaler"]
+  year: 2022
+  venue: "Foundations and Trends in Privacy and Security, vol. 4"
+  url: https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.html
+  area: pets-zk
+  tier: survey
+  grounding: record
+  summary: "The standard monograph on proof systems and zero-knowledge."
+  edges:
+    - {rel: surveys, to: zk}
+    - {rel: surveys, to: snark}
+
+- id: 2018-evans-mpc-book
+  title: "A Pragmatic Introduction to Secure Multi-Party Computation"
+  authors: ["David Evans", "Vladimir Kolesnikov", "Mike Rosulek"]
+  year: 2018
+  venue: "Foundations and Trends in Privacy and Security"
+  url: https://securecomputation.org/
+  area: pets-mpc
+  tier: survey
+  grounding: record
+  summary: "The standard introduction to multi-party computation."
+  edges:
+    - {rel: surveys, to: mpc}
+
+- id: 2023-ng-sok-crypto-nn
+  title: "SoK: Cryptographic Neural-Network Computation"
+  authors: ["Lucien K. L. Ng", "Sherman S. M. Chow"]
+  year: 2023
+  venue: "IEEE S&P 2023"
+  url: https://ieeexplore.ieee.org/document/10179483
+  area: private-inference
+  tier: survey
+  grounding: record
+  summary: "Systematisation of cryptographic neural-network computation before the transformer wave."
+  edges:
+    - {rel: surveys, to: private-inference}
+
+- id: 2022-samardzic-craterlake
+  title: "CraterLake: A Hardware Accelerator for Efficient Unbounded Computation on Encrypted Data"
+  authors: ["Nikola Samardzic", "Axel Feldmann", "Aleksandar Krastev", "Nathan Manohar", "Nicholas Genise", "Srinivas Devadas", "Karim Eldefrawy", "Chris Peikert", "Daniel Sanchez"]
+  year: 2022
+  venue: "ISCA 2022"
+  url: https://dspace.mit.edu/handle/1721.1/146459
+  area: hardware
+  tier: landmark
+  grounding: record
+  summary: "The successor to F1, designed for computations deep enough to need bootstrapping. Covered in the accelerator SoK."
+  edges:
+    - {rel: accelerates, to: ckks-bootstrapping}
+    - {rel: uses, to: asic}
+    - {rel: builds_on, to: 2021-feldmann-f1, basis: secondary}
+
+- id: 2023-kim-sharp
+  title: "SHARP: A Short-Word Hierarchical Accelerator for Robust and Practical Fully Homomorphic Encryption"
+  authors: ["Jongmin Kim", "Sangpyo Kim", "Jaewan Choi", "Jaiyoung Park", "Donghwan Kim", "Jung Ho Ahn"]
+  year: 2023
+  venue: "ISCA 2023 (DOI 10.1145/3579371.3589053)"
+  url: https://doi.org/10.1145/3579371.3589053
+  area: hardware
+  tier: recent
+  grounding: record
+  summary: "A later chip design from the BTS and ARK group built around shorter machine words. Title confirmed from a catalogue listing; not read."
+  edges:
+    - {rel: accelerates, to: ckks-bootstrapping}
+    - {rel: uses, to: asic}
+
+- id: 2020-mouchet-lattigo
+  title: "Lattigo: A Multiparty Homomorphic Encryption Library in Go"
+  authors: ["Christian Mouchet", "Jean-Philippe Bossuat", "Juan Troncoso-Pastoriza", "Jean-Pierre Hubaux"]
+  year: 2020
+  venue: "EPFL Infoscience record, 2020"
+  url: https://github.com/tuneinsight/lattigo
+  area: software
+  tier: landmark
+  grounding: record
+  summary: "The Go library with built-in multiparty (threshold) schemes."
+  edges:
+    - {rel: introduces, to: lattigo}
+    - {rel: uses, to: threshold-he}

@@ -1,0 +1,105 @@
+# Concept nodes. "plain" is the Lego-level explanation the Teacher starts from.
+# "source" lists the paper ids the explanation rests on; "basis" says how (see ontology.yaml edge_basis).
+# Fields: id, name, kind, plain, source, basis, and optional broader / related / implements / glossary / aka.
+
+# --- the idea itself
+- {id: homomorphic-encryption, name: Homomorphic encryption (HE), kind: scheme, plain: "Encryption that lets someone compute on data while it stays encrypted. Decrypting the result gives the same answer as computing on the original data.", source: [2025-ko-fhe-textbook, 1978-rivest-privacy-homomorphisms], basis: abstract}
+- {id: additive-he, name: Partially homomorphic encryption, kind: scheme, aka: [PHE, additively homomorphic encryption], plain: "Supports only one kind of operation (for example only adding), as many times as you like. Paillier is the usual example.", source: [2017-acar-he-survey], basis: note, broader: [homomorphic-encryption]}
+- {id: levelled-he, name: Levelled (somewhat) homomorphic encryption, kind: scheme, aka: [SHE, SWHE, LHE], plain: "Supports both adding and multiplying but only up to a depth chosen in advance, because every operation adds noise.", source: [2017-acar-he-survey, 2011-brakerski-bgv], basis: note, broader: [homomorphic-encryption]}
+- {id: fhe, name: Fully homomorphic encryption (FHE), kind: scheme, plain: "Supports any number of additions and multiplications, so any computation. Reached by adding bootstrapping to a levelled scheme.", source: [2017-acar-he-survey, 2009-gentry-fhe], basis: note, broader: [homomorphic-encryption], related: [bootstrapping]}
+
+# --- the hard problems underneath
+- {id: lwe, name: Learning with errors (LWE), kind: problem, plain: "The hard puzzle FHE rests on: recover a secret from many equations that have each had a little random noise added. Believed hard even for quantum computers.", source: [2015-peikert-decade-lattice, 2005-regev-lwe], basis: abstract}
+- {id: rlwe, name: Ring learning with errors (RLWE), kind: problem, plain: "The same puzzle with extra structure (polynomials instead of plain numbers), which makes keys and ciphertexts far smaller and faster.", source: [2010-lyubashevsky-rlwe], basis: abstract, broader: [lwe]}
+- {id: lattice-estimator, name: Lattice estimator, kind: security, plain: "The tool that says how many bits of security a given choice of parameters gives, by costing every known attack on LWE.", source: [2015-albrecht-lwe-hardness], basis: abstract, related: [parameter-selection]}
+- {id: parameter-selection, name: Parameter selection, kind: technique, plain: "Choosing the sizes (ring dimension, modulus, noise) so the scheme is secure, decrypts correctly and is as fast as possible. Hard because the right choice depends on the computation.", source: [2024-bossuat-security-guidelines, 2021-viand-sok-fhe-compilers], basis: note}
+
+# --- scheme families
+- {id: bgv, name: BGV, kind: scheme, plain: "Exact arithmetic on whole numbers modulo a small number, with many values packed per ciphertext. Noise is managed by stepping down through a chain of moduli.", source: [2011-brakerski-bgv, 2023-badawi-demystifying-bootstrapping], basis: abstract, broader: [fhe]}
+- {id: bfv, name: BFV, kind: scheme, aka: [FV, B/FV], plain: "Exact whole-number arithmetic like BGV, but scale-invariant: the message sits at the top of the number so no modulus stepping is needed.", source: [2012-fan-fv, 2012-brakerski-scale-invariant], basis: abstract, broader: [fhe], related: [bgv]}
+- {id: ckks, name: CKKS, kind: scheme, aka: [HEAAN, approximate homomorphic encryption], plain: "Arithmetic on lists of real numbers with slightly inexact answers, like a calculator that rounds. The family used by nearly every encrypted neural network.", source: [2017-cheon-ckks], basis: note, broader: [fhe]}
+- {id: gsw, name: GSW, kind: scheme, plain: "A scheme whose ciphertexts are matrices, so multiplying is matrix multiplication and noise grows slowly. The engine inside FHEW and TFHE bootstrapping.", source: [2013-gentry-gsw], basis: abstract, broader: [fhe]}
+- {id: fhew, name: FHEW, kind: scheme, aka: [DM], plain: "Encrypts single bits and refreshes the noise after every logic gate. The first sub-second bootstrapping.", source: [2014-ducas-fhew], basis: abstract, broader: [fhe], related: [gsw]}
+- {id: tfhe, name: TFHE, kind: scheme, aka: [CGGI], plain: "The faster successor to FHEW. Works on bits or small whole numbers and bootstraps after every operation, applying a lookup table as it does.", source: [2016-chillotti-tfhe-asiacrypt, 2018-chillotti-tfhe], basis: abstract, broader: [fhe], related: [fhew, programmable-bootstrapping]}
+- {id: rns, name: Residue number system (RNS) variants, kind: technique, plain: "Splitting each huge number into several machine-sized pieces so ordinary 64-bit (or 32-bit) arithmetic is enough. What every fast library does.", source: [2016-bajard-rns-bfv, 2018-cheon-rns-ckks], basis: abstract}
+- {id: scheme-switching, name: Scheme switching, kind: technique, plain: "Converting a ciphertext from one scheme to another mid-computation, for example CKKS for the arithmetic and TFHE for a comparison.", source: [2018-boura-chimera, 2020-lu-pegasus], basis: abstract}
+
+# --- operations inside a scheme
+- {id: batching, name: Batching (SIMD packing), kind: technique, aka: [packing, slots], plain: "Packing thousands of values into one ciphertext so one operation acts on all of them at once. Called potentially the most important optimisation.", source: [2011-smart-simd, 2021-viand-sok-fhe-compilers], basis: note}
+- {id: relinearisation, name: Relinearisation, kind: technique, plain: "A clean-up step after multiplying two ciphertexts that shrinks the result back to normal size, using an extra public key.", source: [2011-brakerski-fhe-from-lwe], basis: abstract, broader: [key-switching]}
+- {id: key-switching, name: Key switching, kind: technique, plain: "Re-encrypting a ciphertext under a different key without decrypting it. Used after multiplication and for rotating packed values; a main cost in practice.", source: [2020-han-better-bootstrapping, 2022-zhang-sok-fhe-accelerators], basis: note}
+- {id: modulus-switching, name: Modulus switching, kind: technique, plain: "Scaling a ciphertext down to a smaller modulus, which also scales its noise down.", source: [2011-brakerski-fhe-from-lwe, 2011-brakerski-bgv], basis: abstract}
+- {id: rescaling, name: Rescaling, kind: technique, plain: "The CKKS version of modulus switching: after each multiplication, divide the number down so it keeps the same scale. Each rescale uses up one level.", source: [2017-cheon-ckks], basis: note, related: [modulus-switching]}
+- {id: ntt, name: Number-theoretic transform (NTT), kind: technique, plain: "The fast way to multiply polynomials, and where most of the computing time goes (about 70% in some workloads).", source: [2022-zhang-sok-fhe-accelerators, 2021-boemer-hexl], basis: note}
+
+# --- bootstrapping
+- {id: bootstrapping, name: Bootstrapping, kind: technique, plain: "Resetting the noise in a ciphertext by running the decryption procedure on it while it is still encrypted. What turns a levelled scheme into a fully homomorphic one, and the slowest step.", source: [2009-gentry-fhe, 2023-badawi-demystifying-bootstrapping], basis: abstract}
+- {id: ckks-bootstrapping, name: CKKS bootstrapping, kind: technique, plain: "Bootstrapping for packed real numbers. High throughput because thousands of values are refreshed together, but each refresh is slow and loses some precision.", source: [2018-cheon-ckks-bootstrapping, 2023-badawi-demystifying-bootstrapping], basis: abstract, broader: [bootstrapping]}
+- {id: programmable-bootstrapping, name: Programmable (functional) bootstrapping, kind: technique, aka: [PBS, functional bootstrapping], plain: "A bootstrap that applies any lookup table to the value while refreshing it. This is how comparisons and activation functions are done exactly.", source: [2021-chillotti-pbs, 2021-joye-tfhe-guide], basis: abstract, broader: [bootstrapping]}
+
+# --- security
+- {id: ind-cpa-d, name: IND-CPA-D security, kind: security, aka: [CPAD], plain: "Security that still holds when the attacker gets to see decrypted results. Ordinary FHE security does not promise this, for CKKS or, in practice, for the exact schemes.", source: [2021-li-ckks-passive-security, 2024-cheon-indcpad-exact], basis: abstract}
+- {id: circuit-privacy, name: Circuit privacy, kind: security, aka: [function privacy], plain: "The result ciphertext reveals nothing about the function that was computed. For us: the Querier learns nothing about the weights beyond the Decision. Usually achieved by noise flooding.", source: [2016-bourse-circuit-privacy, 2021-viand-sok-fhe-compilers], basis: note, related: [private-model]}
+- {id: honest-but-curious, name: Honest-but-curious adversary, kind: security, aka: [semi-honest, passive], plain: "Follows the protocol but reads everything it can. The assumption behind most FHE work.", source: [2023-viand-verifiable-fhe], basis: note, glossary: Honest-but-Curious Host}
+- {id: model-extraction, name: Model extraction, kind: security, plain: "Copying a model by querying it. No encryption of the computation prevents it.", source: [2016-tramer-model-stealing], basis: abstract, glossary: Model Extraction}
+
+# --- several key holders
+- {id: threshold-he, name: Threshold (multiparty) HE, kind: scheme, plain: "One public key whose secret key is split among several parties, who must cooperate to decrypt.", source: [2011-asharov-threshold-fhe, 2020-mouchet-multiparty-he], basis: abstract}
+- {id: multi-key-he, name: Multi-key HE, kind: scheme, plain: "Computing on ciphertexts made under different, unrelated keys. All the key holders must cooperate to decrypt the result.", source: [2012-lopezalt-multikey-fhe, 2019-chen-multikey-packed], basis: abstract, related: [threshold-he]}
+
+# --- software
+- {id: fhe-library, name: FHE library, kind: software, plain: "Code that implements a scheme's operations. The developer still has to choose parameters and manage noise by hand.", source: [2021-viand-sok-fhe-compilers], basis: note}
+- {id: fhe-compiler, name: FHE compiler, kind: software, plain: "A tool on top of a library that takes an ordinary program or model and works out the encrypted version, including parameters and noise management.", source: [2021-viand-sok-fhe-compilers], basis: note}
+- {id: seal, name: Microsoft SEAL, kind: software, plain: "C++ library from Microsoft.", source: [2021-viand-sok-fhe-compilers], basis: note, broader: [fhe-library], implements: [bfv, ckks]}
+- {id: helib, name: HElib, kind: software, plain: "The first widely used FHE library (C++, IBM).", source: [2020-halevi-helib-design], basis: abstract, broader: [fhe-library], implements: [bgv, ckks]}
+- {id: openfhe, name: OpenFHE, kind: software, plain: "Open-source C++ library, successor to PALISADE, covering all the scheme families with bootstrapping and scheme switching.", source: [2022-badawi-openfhe], basis: abstract, broader: [fhe-library], implements: [bgv, bfv, ckks, fhew, tfhe]}
+- {id: lattigo, name: Lattigo, kind: software, plain: "Go library with multiparty schemes built in.", source: [2020-mouchet-multiparty-he, 2021-viand-sok-fhe-compilers], basis: note, broader: [fhe-library], implements: [bfv, ckks, threshold-he]}
+- {id: tfhe-rs, name: TFHE-rs and Concrete, kind: software, plain: "Zama's Rust library for TFHE, and its predecessor Concrete. HEIR lists TFHE-rs as a target.", source: [2025-ali-heir, 2021-viand-sok-fhe-compilers], basis: note, broader: [fhe-library], implements: [tfhe]}
+- {id: tenseal, name: TenSEAL, kind: software, plain: "Python library for encrypted tensors, built on SEAL.", source: [2021-benaissa-tenseal], basis: note, broader: [fhe-library], implements: [ckks, bfv]}
+- {id: phantom, name: Phantom, kind: software, plain: "Open-source GPU library for BGV, BFV and CKKS.", source: [2023-yang-phantom], basis: abstract, broader: [fhe-library], implements: [bgv, bfv, ckks]}
+- {id: cheddar, name: Cheddar, kind: software, plain: "GPU library built on 32-bit arithmetic.", source: [2024-choi-cheddar], basis: abstract, broader: [fhe-library], implements: [ckks]}
+- {id: fideslib, name: FIDESlib, kind: software, plain: "Open-source GPU library for CKKS that pairs with OpenFHE on the client.", source: [2025-agullo-fideslib], basis: abstract, broader: [fhe-library], implements: [ckks]}
+- {id: heir, name: HEIR, kind: software, plain: "Compiler framework built on MLIR, mainly from Google, that emits code for OpenFHE, Lattigo, TFHE-rs and several hardware accelerators.", source: [2025-ali-heir], basis: note, broader: [fhe-compiler]}
+- {id: orion, name: Orion, kind: software, plain: "Framework that turns a PyTorch network into a CKKS program, placing bootstraps automatically.", source: [2023-ebel-orion], basis: note, broader: [fhe-compiler]}
+
+# --- hardware
+- {id: hardware-acceleration, name: Hardware acceleration, kind: hardware, plain: "Making FHE faster with special hardware. The slowness comes from polynomial arithmetic and from moving large keys through memory.", source: [2022-zhang-sok-fhe-accelerators], basis: note}
+- {id: cpu-vector, name: CPU vector instructions, kind: hardware, plain: "Wide instructions on ordinary processors (Intel AVX-512).", source: [2021-boemer-hexl], basis: abstract, broader: [hardware-acceleration]}
+- {id: gpu, name: GPU, kind: hardware, plain: "Graphics processors. Available today and the platform of the current encrypted-transformer records.", source: [2022-zhang-sok-fhe-accelerators, 2021-jung-100x-gpu-bootstrapping], basis: note, broader: [hardware-acceleration]}
+- {id: fpga, name: FPGA, kind: hardware, plain: "Reconfigurable chips. Real hardware you can buy, between GPU and custom chip.", source: [2022-zhang-sok-fhe-accelerators], basis: note, broader: [hardware-acceleration]}
+- {id: asic, name: Custom chip (ASIC), kind: hardware, plain: "A chip designed only for FHE. Best performance on paper; costly and mostly closed. Intel's Heracles (2026) is a fabricated prototype; for the earlier designs we have not confirmed fabrication.", source: [2022-zhang-sok-fhe-accelerators, 2026-moore-intel-heracles], basis: note, broader: [hardware-acceleration]}
+
+# --- the other privacy technologies
+- {id: pets, name: Privacy-enhancing technologies (PETs), kind: pet, plain: "The family of techniques for computing on data while limiting who learns what.", source: [2025-oualha-sok-pets-ai], basis: abstract}
+- {id: mpc, name: Multi-party computation (MPC), kind: pet, plain: "Several parties compute a result together while each keeps its input secret, by exchanging many messages.", source: [2018-evans-mpc-book, 2026-chen-sok-private-transformer-inference], basis: note, broader: [pets]}
+- {id: secure-aggregation, name: Secure aggregation, kind: technique, plain: "A server learns only the sum of many users' values.", source: [2017-bonawitz-secure-aggregation], basis: abstract, broader: [mpc]}
+- {id: zk, name: Zero-knowledge proofs (ZK), kind: pet, plain: "Proving a statement is true, for example that a computation was done correctly, without revealing anything else.", source: [2025-peng-zkml-survey], basis: abstract, broader: [pets]}
+- {id: snark, name: SNARK, kind: technique, plain: "A proof of correct computation that is tiny and quick to check, however large the computation.", source: [2016-groth-snark], basis: abstract, broader: [zk]}
+- {id: verifiable-fhe, name: Verifiable FHE, kind: technique, plain: "FHE plus a proof that the Host really ran the agreed computation. What removes the word honest from honest-but-curious.", source: [2023-viand-verifiable-fhe], basis: note, related: [zk, honest-but-curious]}
+- {id: verifiable-inference, name: Verifiable inference, kind: task, aka: [zkML], plain: "Proving a prediction really came from a particular model, without revealing the model.", source: [2021-liu-zkcnn, 2025-peng-zkml-survey], basis: abstract, related: [zk]}
+- {id: tee, name: Trusted execution environment (TEE), kind: pet, aka: [enclave, confidential computing], plain: "A sealed area of a processor that the rest of the machine cannot read. Fast; the cost is trusting the chip maker and the physical machine.", source: [2016-costan-sgx-explained], basis: abstract, broader: [pets]}
+- {id: differential-privacy, name: Differential privacy (DP), kind: pet, plain: "Adding calibrated noise so that no single person's record noticeably changes the output.", source: [2006-dwork-differential-privacy, 2016-abadi-dp-sgd], basis: abstract, broader: [pets]}
+- {id: dp-sgd, name: DP-SGD, kind: technique, plain: "The standard way to train a network with differential privacy: clip each example's influence, then add noise.", source: [2016-abadi-dp-sgd], basis: abstract, broader: [differential-privacy]}
+- {id: federated-learning, name: Federated learning (FL), kind: pet, plain: "Training where data stays on each owner's device and only model updates are shared. The updates can still leak, so it is combined with the others.", source: [2017-mcmahan-fedavg, 2019-zhu-deep-leakage], basis: abstract, broader: [pets]}
+
+# --- tasks
+- {id: private-inference, name: Private inference, kind: task, plain: "Running a model on an input the Host cannot see.", source: [2016-giladbachrach-cryptonets, 2023-mann-secure-nn-inference-survey], basis: note, glossary: Encrypted Decision Inference}
+- {id: hybrid-inference, name: Hybrid HE plus MPC inference, kind: technique, plain: "HE for the linear layers and MPC for the non-linear ones. Fast, but both parties must stay online and exchange a lot of data.", source: [2018-juvekar-gazelle, 2026-chen-sok-private-transformer-inference], basis: note, broader: [private-inference], related: [mpc]}
+- {id: private-training, name: Private training, kind: task, plain: "Training a model on data the trainer cannot see.", source: [2012-graepel-ml-confidential, 2020-sav-poseidon], basis: note, glossary: Private Training}
+- {id: private-model, name: Private model, kind: task, plain: "Keeping the weights hidden from the Host and from Queriers.", source: [2020-sav-poseidon, 2021-natarajan-chex-mix], basis: note, glossary: Private Model}
+- {id: pir, name: Private information retrieval (PIR), kind: task, plain: "Fetching a record from a database without the database learning which one.", source: [2018-angel-sealpir], basis: abstract}
+- {id: psi, name: Private set intersection (PSI), kind: task, plain: "Two parties find the items they have in common and nothing else.", source: [2017-chen-psi-he], basis: abstract}
+
+# --- making models fit
+- {id: polynomial-approximation, name: Polynomial approximation, kind: technique, plain: "Replacing a function encryption cannot do (compare, divide, exponential) with a polynomial that is close to it over a known range.", source: [2020-cheon-comparison, 2020-lee-minimax-sign], basis: abstract}
+- {id: he-friendly-architecture, name: Encryption-friendly architecture, kind: technique, plain: "Changing the model itself so its pieces are cheap under encryption, usually at the price of retraining.", source: [2016-giladbachrach-cryptonets, 2025-rho-encryption-friendly-llm], basis: note}
+- {id: quantisation, name: Quantisation, kind: technique, plain: "Squeezing a model's numbers into a few bits so they fit the small whole numbers TFHE works on.", source: [2023-stoian-tfhe-dnn], basis: note}
+- {id: lora, name: LoRA, kind: technique, plain: "Fine-tuning by training a small add-on instead of the whole model, which keeps the encrypted part of training small.", source: [2025-rho-encryption-friendly-llm], basis: note}
+- {id: transfer-learning, name: Transfer learning, kind: technique, plain: "Reusing a public pre-trained model for most of the work and training only a small last part on the private data.", source: [2023-lee-hetal], basis: abstract}
+
+# --- models
+- {id: transformer, name: Transformer, kind: model, plain: "The model family where every token looks at every other token through attention.", source: [2017-vaswani-attention], basis: note}
+- {id: encoder-model, name: Encoder-only model, kind: model, plain: "A transformer that reads the whole input once and gives one answer (BERT-style).", source: [2018-devlin-bert], basis: abstract, broader: [transformer]}
+- {id: generative-model, name: Generative model, kind: model, plain: "A model that produces output one token at a time, paying the encrypted cost again for each token.", source: [2025-zhang-nexus, 2026-park-llama3-fhe], basis: note, broader: [transformer]}
+- {id: decision-model, name: Decision model, kind: model, plain: "State and Question in, typed Decision out, in one pass.", source: [2026-roitman-system1-guide, 2025-stepanov-gliclass], basis: note, glossary: Decision Model}
+- {id: calibration, name: Calibration, kind: technique, plain: "Making a model's stated probability match how often it is right.", source: [2017-guo-calibration], basis: abstract}

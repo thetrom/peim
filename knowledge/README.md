@@ -6,12 +6,34 @@ The grounding for the Teacher and for every technical decision. Hand-built first
 
 | Document | What it covers |
 | --- | --- |
-| [SYLLABUS.md](SYLLABUS.md) | The map of the territory, the reading list in rung order, and the Capstone. Written 2026-12-13. |
+| [FIELD-MAP.md](FIELD-MAP.md) | The whole field in layers, from the 1978 question to late 2026: history, schemes, bootstrapping, security, software, hardware, standards, how homomorphic encryption combines with the other privacy technologies, private inference and private training. Ends with what it means for building a privacy-enhanced model. **Start here.** Written 2026-12-13. |
+| [SYLLABUS.md](SYLLABUS.md) | The route through that field to the Capstone: the reading list in rung order. Written 2026-12-13, before the field map; to be revisited. |
+| [INDEX.md](INDEX.md) | Every source in the knowledge base, by layer: surveys first, then landmarks, then recent work. Generated. |
+| [CONCEPTS.md](CONCEPTS.md) | Every concept, in plain language, with the sources linked to it. Generated. |
+| [graph/](graph/) | The knowledge graph the two generated files come from: `ontology.yaml`, `concepts.yaml`, `papers.yaml`. This is the source of truth. See [ADR 0001](../docs/adr/0001-knowledge-graph-and-ontology.md). |
 | [notes/_TEMPLATE.md](notes/_TEMPLATE.md) | The shape of a paper note. |
+
+## How well is it grounded
+
+Every source has one of four grounding levels. 190 sources as of 2026-12-13: 26 with a note, 146 abstract only, 4 second-hand, 14 catalogue record only.
+
+| Level | Meaning |
+| --- | --- |
+| note | Read beyond the abstract; the note says how much. |
+| abstract | Only the source's own abstract page was read. |
+| secondary | Known from a news article, blog or announcement. |
+| record | Only a catalogue listing was checked. Nothing of the content was read. |
+
+## Keeping it up to date
+
+1. Read the source's own page. Add an entry to `graph/papers.yaml` with the grounding level that matches what was read.
+2. If it was read beyond the abstract, write a note in `notes/` named with the entry's id, and set the level to `note`.
+3. Run `python tools/build_knowledge.py` (needs PyYAML). It checks everything against the ontology and rewrites `INDEX.md` and `CONCEPTS.md`.
+4. `python tools/build_knowledge.py about ckks` prints what the graph holds on one concept or paper.
 
 ## Paper notes
 
-Each paper read gets one file in `notes/`, named `year-firstauthor-shorttitle.md`, and one line here. "Depth" says how much of the paper the note rests on.
+Each source read beyond its abstract gets one file in `notes/`, named `year-firstauthor-shorttitle.md`. The table below is the original sixteen from the Syllabus; the full list of 26 notes, with links, is in [INDEX.md](INDEX.md) (look for "note" in the last column). "Depth" says how much of the paper the note rests on. Three of these sixteen (CKKS, TFHE, Li and Micciancio) are notes built from an abstract; they predate the rule that a note means "read beyond the abstract" and are due to be filled in during Rung 1.
 
 | Note | What it is | Rung | Depth |
 | --- | --- | --- | --- |

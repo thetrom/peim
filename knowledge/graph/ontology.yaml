@@ -1,0 +1,68 @@
+# The ontology: what kinds of thing the knowledge graph holds and how they may be linked.
+# Decision record: docs/adr/0001-knowledge-graph-and-ontology.md
+# The build script (tools/build_knowledge.py) refuses anything not declared here.
+
+node_types:
+  paper: A published source. One entry in papers.yaml. Usually a paper; sometimes a standard, book or news article, which its venue field says.
+  concept: An idea, scheme, technique, tool or task that papers are about. One entry in concepts.yaml.
+
+# How well a paper entry is grounded. The Teacher must say which level a claim rests on.
+grounding:
+  note: Read beyond the abstract, and there is a note in knowledge/notes/ saying exactly how much was read.
+  abstract: Only the source's own abstract page was read. Enough to say what it claims, not to rely on its details.
+  secondary: Known through a news article, blog or official announcement about the work, which is what the url points to.
+  record: Only a catalogue or search listing was checked (title, venue, and authors where shown). Nothing of the content was read. Where the listing did not show the authors, they come from general knowledge.
+
+# Where an edge between two papers comes from. Edges to concepts take the paper's own grounding.
+edge_basis:
+  abstract: The source's abstract says so.
+  secondary: A survey or other source we read says so.
+  ours: Our own reading of how the papers relate. Not checked against the full text.
+
+areas:
+  orientation: {layer: 0, title: "Orientation: surveys and textbooks of the whole field"}
+  foundations: {layer: 1, title: "Foundations: the hard problems and the pre-history"}
+  schemes: {layer: 2, title: "Schemes: the families of FHE"}
+  bootstrapping: {layer: 3, title: "Bootstrapping: resetting the noise"}
+  security: {layer: 4, title: "Security: what FHE does and does not protect"}
+  multiparty-he: {layer: 5, title: "More than one key holder: threshold and multi-key"}
+  software: {layer: 6, title: "Software: libraries and compilers"}
+  hardware: {layer: 7, title: "Hardware acceleration"}
+  standards: {layer: 8, title: "Standards and industry bodies"}
+  applications: {layer: 9, title: "Deployed and classic applications outside machine learning"}
+  pets-mpc: {layer: 10, title: "HE with multi-party computation"}
+  pets-zk: {layer: 11, title: "HE with zero-knowledge proofs: verifiable computation"}
+  pets-tee: {layer: 12, title: "HE with trusted hardware"}
+  pets-dp: {layer: 13, title: "HE with differential privacy"}
+  pets-fl: {layer: 14, title: "HE with federated learning"}
+  private-inference: {layer: 15, title: "Private inference: running a model on encrypted input"}
+  private-training: {layer: 16, title: "Private training: learning from encrypted data"}
+  models: {layer: 17, title: "The model side: transformers and decision models"}
+
+tiers:
+  survey: Maps part of the field. Read these first.
+  landmark: Did something first, or is what later work builds on.
+  recent: Work from roughly 2022 to 2026 that shows where the field is now.
+
+concept_kinds: [problem, scheme, technique, security, software, hardware, pet, task, model]
+
+relations:
+  # paper -> concept
+  introduces: {from: paper, to: concept, meaning: "is where the concept first appears"}
+  uses: {from: paper, to: concept, meaning: "relies on the concept"}
+  improves: {from: paper, to: concept, meaning: "makes the concept faster, smaller or more precise"}
+  surveys: {from: paper, to: concept, meaning: "maps the literature on the concept"}
+  attacks: {from: paper, to: concept, meaning: "shows a weakness in the concept"}
+  critiques: {from: paper, to: [concept, paper], meaning: "disputes or corrects"}
+  combines: {from: paper, to: concept, meaning: "joins homomorphic encryption with this other privacy technology"}
+  applies_to: {from: paper, to: concept, meaning: "applies encryption techniques to this task or kind of model"}
+  accelerates: {from: paper, to: concept, meaning: "speeds the concept up with hardware"}
+  implemented_in: {from: paper, to: concept, meaning: "is implemented in this library"}
+  standardises: {from: paper, to: concept, meaning: "sets a standard for the concept"}
+  # paper -> paper
+  builds_on: {from: paper, to: paper, meaning: "extends the earlier paper", needs_basis: true}
+  # concept -> concept (written inside concepts.yaml)
+  broader: {from: concept, to: concept, meaning: "is a kind of, or a part of (as in SKOS skos:broader)"}
+  related: {from: concept, to: concept, meaning: "is closely connected to"}
+  implements: {from: concept, to: concept, meaning: "a library implements a scheme"}
+  glossary: {from: concept, to: glossary-term, meaning: "is the same thing as this GLOSSARY.md term"}
