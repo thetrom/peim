@@ -55,3 +55,24 @@ Training in which the party doing the training never sees the training data in t
 **Model Extraction**:
 Reconstructing a model, or the data it was trained on, by asking it many questions and studying the answers. Encrypting weights does not prevent it.
 _Avoid_: Distillation risk
+
+### Learning
+
+**Teacher**:
+The field-wide expert Hector consults in a dedicated conversation, grounded in the **Knowledge Base** and bound by the Teacher charter.
+_Avoid_: Advisor, tutor, SME
+
+**Knowledge Base**:
+The cited notes on published work, kept in the repository, that ground the **Teacher** and every technical decision.
+_Avoid_: Corpus, index
+
+**Syllabus**:
+The diagram-level map of the whole field and its reading list, ending in the **Capstone**.
+_Avoid_: Map of the territory
+
+**Rung**:
+One step of a phase, worked by seeing a finished example run, taking it apart, then rebuilding it.
+_Avoid_: Milestone, stage
+
+**Capstone**:
+The final **Rung** of Phase 1: a small **Decision Model** performing **Encrypted Decision Inference** with the **Question** itself encrypted.
