@@ -95,3 +95,30 @@ All figures below were read from the linked pages on 2026-12-14 through a fetch 
 - No cited benchmark is specific to cryptography papers.
 - Graphics memory needs for PaddleOCR-VL-1.6 and Granite Docling V2 were not stated on the pages read. The MinerU page states 8 GB or more for its GPU setup.
 - Granite Docling V2's scores (formula 94.6) come from IBM's own report on re-annotated ground truth, which its authors say is not comparable with other published results (arXiv:2611.37727).
+
+## Amendment 1 (2026-12-14): bake-off results
+
+The two-stage bake-off was run on RunPod on 2026-12-14. Method, scores and limits are in [docs/research/bakeoff-2026-12/](../research/bakeoff-2026-12/README.md). One scorer, ten pages, 25 questions, one run: small, and enough to choose between options this far apart. This amendment is Proposed with the rest of the ADR.
+
+**A1. The parsing model is MinerU2.5-Pro.** It carried 172 of 182 hand-checked equations and table cells correctly (95%), against 160 for PaddleOCR-VL 1.8, 154 for PaddleOCR-VL 1.6, 150 for a general vision model (Qwen3-VL-8B), 129 for Docling with Granite Docling V2, 79 for Marker and 58 for `pdftotext` [ours]. It parsed all 1,319 pages in under eight minutes on one rented GPU with no failed page. The parsed pages are in project files at `bakeoff/stage2/parsed/` and can serve as the first evidence layer.
+
+**A2. The text layer stays beside it, and rule 3 stands.** Every vision reader, MinerU included, changed the CKKS rounding bracket ⌊·⌉ on 2016/421 p. 11; only the reader that uses the PDF text layer kept it. In stage 2 that reader error reached the answers: three candidates gave the rescaling formula with a plain floor. One item in twenty wrong, and not visibly wrong, is the case rules 1 and 3 exist for.
+
+**A3. Rule 4 stands: no automatic graph extraction.** LightRAG scored 12 of 25 with 11 unsupported statements, the most of any candidate, including invented formulas. RAG-Anything, run with its table pass on the same index, did not change that picture (see the research note for its numbers and for what was not run). Building the index took about two GPU-hours for 45 papers. Keyword search with the model reading pages scored 16 with 5 unsupported statements and needed no index.
+
+**A4. Rule 5 is revised.** Its trigger was "revisit when keyword search misses a passage that reading later finds". That happened in the test: searches using embeddings found four answers that the keyword agent missed (questions T5, W2, W3, E3), while scoring lower overall (vector alone 10, keyword and vector combined 12.5, PaperQA2 13.5). Proposed wording:
+
+> 5. **Keyword search and reading first; an embedding index only as a second finder.** The Teacher searches the evidence layer by keyword and reads the pages. An embedding index over the same per-page files may be kept to find passages that keyword search misses. What it finds is a pointer: the page is still read, checked against the image and cited under rules 1 and 2. No answer is taken from retrieved snippets alone.
+
+The embedding index took minutes to build and no generative model. Whether to build it now or wait is Hector's call; nothing else in this ADR depends on it.
+
+**A5. The hand-kept graph is a map, as designed.** Asked these questions alone it scored 7.5 of 25, right where a checked reading note existed and "not found" elsewhere. This is the case for the evidence layer, and it is no case against the graph.
+
+**A6. PaperQA2 is not adopted.** It was second on correctness (13.5) and wrote the most text, with 9 unsupported statements inside it. Its model-written evidence summaries are where the errors entered.
+
+**Still not verified after the bake-off**
+
+- Every stage 2 answer came from a 14B local model, the same for all candidates. The Teacher is a stronger model. Method ranking is the finding; absolute scores are not.
+- RAG-Anything's equation and image passes were not run (cost).
+- No second scorer.
+- MinerU's ten misses on ten pages say nothing certain about the other 1,309 pages. Rule 1 does that work.
