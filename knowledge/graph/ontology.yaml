@@ -15,6 +15,7 @@ grounding:
 
 # Where an edge between two papers comes from. Edges to concepts take the paper's own grounding.
 edge_basis:
+  note: The source's full text says so, as recorded in its note.
   abstract: The source's abstract says so.
   secondary: A survey or other source we read says so.
   ours: Our own reading of how the papers relate. Not checked against the full text.

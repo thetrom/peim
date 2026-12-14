@@ -33,13 +33,13 @@ Every source has one of four grounding levels. 190 sources as of 2026-12-13: 26 
 
 ## Paper notes
 
-Each source read beyond its abstract gets one file in `notes/`, named `year-firstauthor-shorttitle.md`. The table below is the original sixteen from the Syllabus; the full list of 26 notes, with links, is in [INDEX.md](INDEX.md) (look for "note" in the last column). "Depth" says how much of the paper the note rests on. Three of these sixteen (CKKS, TFHE, Li and Micciancio) are notes built from an abstract; they predate the rule that a note means "read beyond the abstract" and are due to be filled in during Rung 1.
+Each source read beyond its abstract gets one file in `notes/`, named `year-firstauthor-shorttitle.md`. The table below is the original sixteen from the Syllabus; the full list of 26 notes, with links, is in [INDEX.md](INDEX.md) (look for "note" in the last column). "Depth" says how much of the paper the note rests on. Three of these sixteen (CKKS, TFHE, Li and Micciancio) began as notes built from an abstract; they were rewritten from the PDFs on 2026-12-14. Downloaded PDFs and their extracted text live in the project files under `papers/`, not in this repository; [TO-DOWNLOAD.md](TO-DOWNLOAD.md) says which are on file.
 
 | Note | What it is | Rung | Depth |
 | --- | --- | --- | --- |
-| [2017-cheon-ckks](notes/2017-cheon-ckks.md) | CKKS, the approximate-number scheme | 1 | Abstract only |
-| [2018-chillotti-tfhe](notes/2018-chillotti-tfhe.md) | TFHE, the small-exact-number scheme with fast bootstrapping | 1 | Abstract only |
-| [2021-li-ckks-passive-security](notes/2021-li-ckks-passive-security.md) | Key recovery from CKKS when decrypted results are shared | 1 | Abstract only |
+| [2017-cheon-ckks](notes/2017-cheon-ckks.md) | CKKS, the approximate-number scheme | 1 | Full text (PDF) |
+| [2018-chillotti-tfhe](notes/2018-chillotti-tfhe.md) | TFHE, the small-exact-number scheme with fast bootstrapping | 1 | Part of the full text (PDF) |
+| [2021-li-ckks-passive-security](notes/2021-li-ckks-passive-security.md) | Key recovery from CKKS when decrypted results are shared | 1 | Full text (PDF) |
 | [2016-giladbachrach-cryptonets](notes/2016-giladbachrach-cryptonets.md) | CryptoNets, the first encrypted neural network | 2 | Full text |
 | [2021-benaissa-tenseal](notes/2021-benaissa-tenseal.md) | TenSEAL, a Python library for encrypted tensors | 1, 2 | Full text |
 | [2023-stoian-tfhe-dnn](notes/2023-stoian-tfhe-dnn.md) | Neural networks under TFHE | 2 | Full text |

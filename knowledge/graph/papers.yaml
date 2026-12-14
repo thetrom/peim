@@ -1859,6 +1859,7 @@
     - {rel: introduces, to: rescaling}
     - {rel: uses, to: batching}
     - {rel: uses, to: rlwe}
+    - {rel: builds_on, to: 2011-brakerski-bgv, basis: note}
 
 - id: 2017-vaswani-attention
   title: "Attention Is All You Need"
@@ -1882,10 +1883,12 @@
   area: schemes
   tier: landmark
   grounding: note
-  summary: "The full TFHE paper. Bootstrapping a single bit in 13 milliseconds."
+  summary: "The full TFHE paper. One logic gate with its noise reset in 13 milliseconds on one core, by spinning an encrypted dial (blind rotation). Read in part from the PDF."
   edges:
     - {rel: introduces, to: tfhe}
-    - {rel: builds_on, to: 2016-chillotti-tfhe-asiacrypt, basis: abstract}
+    - {rel: builds_on, to: 2016-chillotti-tfhe-asiacrypt, basis: note}
+    - {rel: builds_on, to: 2014-ducas-fhew, basis: note}
+    - {rel: builds_on, to: 2013-gentry-gsw, basis: note}
 
 - id: 2021-benaissa-tenseal
   title: "TenSEAL: A Library for Encrypted Tensor Operations Using Homomorphic Encryption"
@@ -1915,6 +1918,7 @@
   edges:
     - {rel: introduces, to: ind-cpa-d}
     - {rel: attacks, to: ckks}
+    - {rel: builds_on, to: 2017-cheon-ckks, basis: note}
 
 - id: 2022-chen-thex
   title: "THE-X: Privacy-Preserving Transformer Inference with Homomorphic Encryption"

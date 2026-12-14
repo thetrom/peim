@@ -109,7 +109,7 @@ There are three working families. This table is the single most useful thing to 
 | Family | Works on | Strength | Weakness | First papers |
 | --- | --- | --- | --- | --- |
 | **BGV, BFV** | Exact whole numbers, thousands packed per ciphertext | Exact arithmetic in bulk | No lookup tables during bootstrapping | BGV 2011; Brakerski 2012; Fan and Vercauteren 2012 **[abstract]** |
-| **CKKS** | Real numbers, approximately, thousands packed per ciphertext | Highest throughput; natural for machine learning | Answers are slightly inexact; sharing decrypted results needs care | Cheon, Kim, Kim, Song 2017 **[note](notes/2017-cheon-ckks.md)** (abstract only) |
+| **CKKS** | Real numbers, approximately, thousands packed per ciphertext | Highest throughput; natural for machine learning | Answers are slightly inexact; sharing decrypted results needs care | Cheon, Kim, Kim, Song 2017 **[note](notes/2017-cheon-ckks.md)** (full text) |
 | **FHEW, TFHE** | Bits or small whole numbers, one at a time | Fastest single bootstrap; applies any lookup table while refreshing | Low throughput; numbers must be squeezed into a few bits | Ducas and Micciancio 2014; Chillotti et al. 2016 **[abstract]** |
 
 The comparison in the Strength and Weakness columns is from Al Badawi and Polyakov 2023. **[abstract]**
@@ -130,7 +130,7 @@ Start with Al Badawi and Polyakov 2023. **[abstract]**
 
 What FHE promises is narrower than it sounds. Four limits, each with its source:
 
-1. **Do not share decrypted results carelessly.** For CKKS, seeing decrypted results lets an attacker recover the key (Li and Micciancio 2021 **[note](notes/2021-li-ckks-passive-security.md)**, abstract only). The fix is to add noise after decrypting (Li et al. 2022 **[abstract]**). In 2024 two groups showed the exact schemes, as implemented, have the same weakness (Cheon et al. 2024; Checri et al. 2024 **[abstract]**).
+1. **Do not share decrypted results carelessly.** For CKKS, seeing decrypted results lets an attacker recover the key (Li and Micciancio 2021 **[note](notes/2021-li-ckks-passive-security.md)**, full text). The fix is to add noise after decrypting (Li et al. 2022 **[abstract]**). In 2024 two groups showed the exact schemes, as implemented, have the same weakness (Cheon et al. 2024; Checri et al. 2024 **[abstract]**).
 2. **FHE does not check the Host's work.** A cheating Host can do more than return wrong answers; it can use the Querier's reactions to recover the key. **[note](notes/2023-viand-verifiable-fhe.md)**
 3. **FHE does not by default hide the function from the key holder.** Hiding the weights from the Querier needs circuit privacy, usually by flooding the result with extra noise. **[note](notes/2021-viand-sok-fhe-compilers.md)**; Bourse et al. 2016 **[abstract]**
 4. **No encryption stops model extraction through answers.** Tramèr et al. 2016; Carlini et al. 2024 **[abstract]**
@@ -254,7 +254,7 @@ Everything in this part is **[ours]**: advice reasoned from the sources above, t
 
 ## Part 4. What this map does not stand on
 
-- **146 of 190 sources are abstract-only.** The foundational scheme papers (BGV, BFV, GSW, CKKS, TFHE, FHEW) are all among them, because the IACR archive does not allow automated reading of its PDFs. Reading them is Rung 1's job.
+- **146 of 190 sources are abstract-only.** The IACR archive does not allow automated reading of its PDFs, so those papers have to be downloaded by hand. As of 2026-12-14, 45 are on file and three have been read from the PDF: CKKS and Li and Micciancio in full, TFHE in part. BGV, BFV, GSW and FHEW are on file but not yet read. [TO-DOWNLOAD.md](TO-DOWNLOAD.md) has the status of each.
 - **14 sources are record-only**: Gentry 2009, Regev 2005, Rivest-Adleman-Dertouzos 1978, Paillier 1999, the differential-privacy, zero-knowledge and MPC textbooks, CraterLake, SHARP, Lattigo, Ng and Chow's SoK, FIPS 203 and ISO/IEC 28033. Their one-line descriptions are common knowledge of the field, not something read here.
 - **Every note built in this pass is partial.** The reader stops at 100,000 characters, so most notes cover introductions, designs and definitions but not evaluations or conclusions. Each note says where it stopped.
 - **Venues.** Where the page read did not state a venue, the index gives the archive number only, even where the venue is well known.
