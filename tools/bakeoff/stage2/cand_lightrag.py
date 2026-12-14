@@ -77,6 +77,16 @@ async def raganything(op):
     lr = await make("/tmp/s2/raganything")
     rag = RAGAnything(config=cfg, lightrag=lr, llm_model_func=llm, embedding_func=EMB)
     type(rag.doc_parser).check_installation = lambda self: True
+    # RAG-Anything 1.4.4's last-resort JSON parser uses a regex that can backtrack without end on a model reply
+    # (it hung the table pass at 100% CPU). Same fields, linear-time pattern.
+    import re, raganything.modalprocessors as MP
+    def safe_fields(self, response):
+        def f(key):
+            m = re.search(r'"%s":\s*"((?:[^"\\]|\\.)*)"' % key, response, re.DOTALL); return m.group(1) if m else ""
+        d = f("detailed_description") or response[:3000]
+        return {"detailed_description": d, "entity_info": {"entity_name": f("entity_name") or f"entity_{MP.compute_mdhash_id(response)}",
+                "entity_type": f("entity_type") or "unknown", "summary": f("summary") or d[:100]}}
+    MP.BaseModalProcessor._extract_fields_with_regex = safe_fields
     if op == "index":
         papers = sorted(os.path.basename(d) for d in glob.glob(C.PARSED + "/*"))
         sem = asyncio.Semaphore(int(os.environ.get("RA_PAR", "6")))

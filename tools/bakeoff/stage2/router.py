@@ -28,7 +28,7 @@ async def fwd(req, kind, path):
         if body.get("max_tokens") is None and body.get("max_completion_tokens") is None: body["max_tokens"] = 3000
     else:
         body["model"] = "embed"; body.pop("dimensions", None)
-        if isinstance(body.get("input"), list): body["input"] = [(x if isinstance(x, str) else str(x))[:12000] for x in body["input"]]
+        if isinstance(body.get("input"), list): body["input"] = [(x if isinstance(x, str) else str(x))[:6000] for x in body["input"]]
     for attempt in range(6):
         pod = await acquire() if kind == "chat" else None
         url = (f"https://{pod}-8000.proxy.runpod.net/v1" if pod else EMB) + path

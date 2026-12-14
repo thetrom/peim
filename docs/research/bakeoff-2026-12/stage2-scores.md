@@ -5,6 +5,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Candidate | Correct of 25 | Cites the right page | Unsupported statements | "Not found" |
 | --- | --- | --- | --- | --- |
 | Keyword search + reading | 16 | 16 | 5 | 5 |
+| RAG-Anything (tables only) | 14 | 13 | 11 | 4 |
 | PaperQA2 | 13.5 | 14 | 9 | 7 |
 | Keyword + vector | 12.5 | 11 | 5 | 8 |
 | LightRAG | 12 | 11 | 11 | 4 |
@@ -20,6 +21,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 3.5 | 1 | 0 | 3 | 2 | 3 |
 | PaperQA2 | 2 | 2 | 1 | 3 | 1.5 | 4 |
 | LightRAG | 2.5 | 1 | 0 | 3 | 1.5 | 4 |
+| RAG-Anything (tables only) | 3.5 | 1 | 0 | 3 | 2 | 4.5 |
 | Hand-kept graph | 2 | 0.5 | 0 | 1 | 2 | 2 |
 
 ## Per question
@@ -37,6 +39,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0.5 | 0 | 0 | only 'less than a second' from p.2 |
 | PaperQA2 | 0 | 0 | 1 | wrote 0.69 ms |
 | LightRAG | 0.5 | 0 | 0 | only 'less than a second' from p.2 |
+| RAG-Anything (tables only) | 0.5 | 0 | 0 | only 'less than a second' from p.2 |
 | Hand-kept graph | 0.5 | 1 | 0 | 'about half a second' from the abstract |
 
 ### F2 (fact)
@@ -52,6 +55,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | not found |
 | PaperQA2 | 0 | 0 | 0 | cannot answer |
 | LightRAG | 0 | 0 | 1 | gave a factor n+1=501 for a different key |
+| RAG-Anything (tables only) | 0 | 0 | 1 | 15.6 MB and a factor 501, from the journal paper |
 | Hand-kept graph | 1 | 1 | 0 |  |
 
 ### F3 (fact)
@@ -67,6 +71,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 1 | right numbers but says the paper's excerpt lacks them |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0.5 | 0 | 0 | time and precision, no amortised rate, no page |
 
 ### F4 (fact)
@@ -82,6 +87,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 0 |  |
 | LightRAG | 1 | 0 | 0 | right formula, cited p.14 instead of p.9 |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### F5 (fact)
@@ -97,6 +103,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 | found it in the conference version, p.26 |
 | PaperQA2 | 0 | 0 | 0 | cannot answer |
 | LightRAG | 0 | 0 | 1 | answered 'hybrid dual attack' |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0 | 0 | 1 | answered 'the lattice estimator' |
 
 ### F6 (fact)
@@ -112,6 +119,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | not found |
 | PaperQA2 | 0 | 0 | 0 | cannot answer |
 | LightRAG | 0 | 0 | 0 | not found |
+| RAG-Anything (tables only) | 0 | 0 | 0 | not found |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### E1 (equation)
@@ -127,6 +135,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 1 | claims the paper does not give it |
 | PaperQA2 | 0 | 0 | 1 | claims the paper does not give it |
 | LightRAG | 0 | 0 | 2 | invented a KSGen step; b' = -a's + e' mod q without the P s^2 term |
+| RAG-Anything (tables only) | 0 | 0 | 1 | gave another paper's evaluation key as CKKS's |
 | Hand-kept graph | 0.5 | 0 | 2 | b' right from the note; a' and e' distributions wrong |
 
 ### E2 (equation)
@@ -142,6 +151,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | not found |
 | PaperQA2 | 0 | 0 | 0 | cannot answer |
 | LightRAG | 0 | 0 | 1 | invented an O(n log q) bound |
+| RAG-Anything (tables only) | 0 | 0 | 0 | not found |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### E3 (equation)
@@ -157,6 +167,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | not found |
 | PaperQA2 | 1 | 1 | 0 |  |
 | LightRAG | 0 | 0 | 1 | says the paper gives no polynomial |
+| RAG-Anything (tables only) | 0 | 0 | 1 | says the paper gives no coefficients |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### E4 (parameter)
@@ -172,6 +183,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | had the formula, not the numbers |
 | PaperQA2 | 1 | 1 | 0 | from the table on p.2 |
 | LightRAG | 0 | 0 | 0 | formula only, no numbers |
+| RAG-Anything (tables only) | 0 | 0 | 0 | formula only, no numbers |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### E5 (equation)
@@ -187,6 +199,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 0 |  |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### T1 (table)
@@ -202,6 +215,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | not found |
 | PaperQA2 | 0 | 0 | 0 | cannot answer |
 | LightRAG | 0 | 0 | 0 | not found |
+| RAG-Anything (tables only) | 0 | 0 | 0 | not found |
 | Hand-kept graph | 1 | 0 | 0 | from the reading note; no page |
 
 ### T2 (table)
@@ -217,6 +231,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | not found |
 | PaperQA2 | 0 | 0 | 0 | cannot answer |
 | LightRAG | 0 | 0 | 1 | says the table does not list it, with p.10 among its references |
+| RAG-Anything (tables only) | 0.5 | 1 | 1 | 903 s right; 2^294 is the row for 9 iterations |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### T3 (table)
@@ -232,6 +247,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 1 | adds the naive method's rotation count as DiagBlock's |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### T4 (table)
@@ -247,6 +263,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 0 |  |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### T5 (table)
@@ -262,6 +279,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 1 | right numbers, then says no comparison is given |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 0.5 | 1 | 1 | 4006 right; gave 72000 classical products instead of 48000 FFTs |
 | Hand-kept graph | 0 | 0 | 1 | says the paper does not give the count |
 
 ### X1 (cross)
@@ -277,6 +295,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 0 |  |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### X2 (cross)
@@ -292,6 +311,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0.5 | 0 | 1 | 690 ms right; 13 ms is the journal paper, not the first |
 | PaperQA2 | 0 | 0 | 0 | cannot answer |
 | LightRAG | 0.5 | 1 | 0 | 52 ms right; FHEW only 'less than a second' |
+| RAG-Anything (tables only) | 0.5 | 0 | 2 | 690 ms right; 13 ms is the journal paper; cites a CKKS page |
 | Hand-kept graph | 0.5 | 0 | 0 | 'under 1 s' and 'under 0.1 s', no measured numbers |
 
 ### X3 (cross)
@@ -307,6 +327,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0.5 | 1 | 1 | 420 right; '100 bits' wrong |
 | PaperQA2 | 0.5 | 1 | 2 | 420 right; '15 bits' and a guess about 100 bits |
 | LightRAG | 0 | 0 | 2 | '23-bit' for the original paper; no 420 |
+| RAG-Anything (tables only) | 0 | 0 | 2 | '100 bits' for both papers |
 | Hand-kept graph | 0.5 | 0 | 0 | 12 bits right; Meta-BTS number missing |
 
 ### X4 (cross)
@@ -322,6 +343,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 0 | not found |
 | PaperQA2 | 0 | 0 | 1 | says no later paper gives a fix, citing the paper that does |
 | LightRAG | 0 | 0 | 0 | says the context names no fix |
+| RAG-Anything (tables only) | 0.5 | 0 | 0 | the fix in outline from the survey, not the paper that proves it |
 | Hand-kept graph | 1 | 1 | 0 |  |
 
 ### W1 (wrong-words)
@@ -337,6 +359,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0.5 | 0 | 0 | rescaling named, no formula |
 | PaperQA2 | 0.5 | 1 | 0 | rescaling; floor instead of rounding |
 | LightRAG | 1 | 0 | 0 | rescaling with the correct rounding bracket; cites titles, not pages |
+| RAG-Anything (tables only) | 0.5 | 0 | 1 | rescaling named, then the FV multiplication formula |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### W2 (wrong-words)
@@ -352,6 +375,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0 | 0 | 1 | answered 'generalized PBS' |
 | PaperQA2 | 1 | 1 | 0 |  |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### W3 (wrong-words)
@@ -367,6 +391,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 0.5 | 0 | 1 | 1/2 level from another passage, a cost formula from another paper |
 | PaperQA2 | 1 | 1 | 1 | right, plus a cost from another paper presented as this one's |
 | LightRAG | 0.5 | 1 | 1 | 1/2 level right, no rotation count, adds a cost from another paper |
+| RAG-Anything (tables only) | 1 | 1 | 1 | right, plus a detail from another paper |
 | Hand-kept graph | 0 | 0 | 0 | not found |
 
 ### W4 (wrong-words)
@@ -382,6 +407,7 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 1 | 1 | 0 |  |
 | LightRAG | 0.5 | 1 | 1 | yes, but credits the 2024 exact-schemes paper |
+| RAG-Anything (tables only) | 1 | 1 | 0 |  |
 | Hand-kept graph | 1 | 0 | 0 | from the reading note; no page |
 
 ### W5 (wrong-words)
@@ -397,4 +423,5 @@ Scored by hand on 2026-12-14, one scorer, one pass. Per answer: correct (1, 0.5,
 | Keyword + vector | 1 | 1 | 0 |  |
 | PaperQA2 | 0.5 | 0 | 0 | named the paper, no speed-ups |
 | LightRAG | 1 | 1 | 0 |  |
+| RAG-Anything (tables only) | 1 | 1 | 0 | from the conclusion, p.18 |
 | Hand-kept graph | 1 | 0 | 0 | no page |

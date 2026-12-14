@@ -5,9 +5,9 @@ Run on 2026-12-14 for ADR 0002. Everything here was measured in this run unless 
 ## The short version
 
 1. **Reading.** MinerU2.5-Pro copied 172 of 182 equations and table cells correctly from ten hard pages (95%). The text files the Teacher reads today (`pdftotext`) got 58 (32%). No reader was perfect, and the mistakes look plausible.
-2. **Searching.** On 25 questions with answers checked on the page, plain keyword search with a model reading the pages scored highest (16 of 25) and made few unsupported statements. The two methods that build a graph automatically (LightRAG, RAG-Anything) scored lower, made the most unsupported statements, and took about two GPU-hours to index what MinerU parsed in eight minutes.
+2. **Searching.** On 25 questions with answers checked on the page, plain keyword search with a model reading the pages scored highest (16 of 25) and made few unsupported statements. The two methods that build a graph automatically (LightRAG, RAG-Anything) scored 12 and 14, made the most unsupported statements (11 each, against 5), and took about two GPU-hours to index what MinerU parsed in eight minutes.
 3. **The hand-kept graph** answered few of these questions (7.5 of 25). It holds 26 reading notes and a graph of sources, not the contents of 45 papers. Where it had a note, it was right. It is a map, and it cannot replace reading the pages.
-4. **What it means for ADR 0002.** Parse with MinerU2.5-Pro. Keep the text layer beside it. Keep rules 4 and 5 (no automatic graph, no vector index for now). One thing changes: the searches that use embeddings found four answers the keyword agent missed (T5, W2, W3, E3), which is the trigger rule 5 set for revisiting. The amendment proposes a small embedding index as a second finder, never as a source. The amendment is at the end of the ADR.
+4. **What it means for ADR 0002.** Parse with MinerU2.5-Pro. Keep the text layer beside it. Keep rule 4 (no automatic graph). Rule 5 changes: the searches that use embeddings found four answers the keyword agent missed (T5, W2, W3, E3), which is the trigger rule 5 set for revisiting. The amendment proposes a small embedding index as a second finder, never as a source. The amendment is at the end of the ADR.
 
 All answers came from a small local model (Qwen3-14B), the same one for every candidate, as the ADR required. The real Teacher is a much stronger model. The ranking between methods is the result; the absolute scores are not.
 
@@ -50,7 +50,17 @@ These are the plausible-but-wrong errors the ADR warned about. A 95% reader stil
 
 ### Result
 
-@@TABLE@@
+| Candidate | Correct of 25 | Cites the right page | Unsupported statements | "Not found" |
+| --- | --- | --- | --- | --- |
+| Keyword search + reading | 16 | 16 | 5 | 5 |
+| RAG-Anything (tables only) | 14 | 13 | 11 | 4 |
+| PaperQA2 | 13.5 | 14 | 9 | 7 |
+| Keyword + vector | 12.5 | 11 | 5 | 8 |
+| LightRAG | 12 | 11 | 11 | 4 |
+| Vector search | 10 | 10 | 4 | 11 |
+| Hand-kept graph | 7.5 | 3 | 4 | 13 |
+
+By question type, and every answer's score with the reason, are in [stage2-scores.md](stage2-scores.md).
 
 ### What each one did
 
@@ -59,7 +69,7 @@ These are the plausible-but-wrong errors the ADR warned about. A 95% reader stil
 - **Keyword and vector combined.** Better than either alone on retrieval. It found the SIS-distinguisher sentence, the FFT counts and the naive recryption cost, all of which the keyword agent or the vector search missed.
 - **PaperQA2.** Second-best score, and the only one to get the logistic-function polynomial. It also wrote the most padding, and inside the padding the most errors of the non-graph methods: "0.69 ms" for 0.69 s; "no later paper gives a fix", citing the paper that gives the fix.
 - **LightRAG.** Twelve of 25, and the most unsupported statements. When it lacked the passage it made one up: an "O(n log q)" bound for the FV lemma, "hybrid dual attack" for the SIS-distinguisher, an evaluation-key formula without the P·s² term. It ignored the instruction to be brief. Building its index took about two hours of wall time and over three million generated tokens for 45 papers, and produced 20,504 entities and 27,920 relations.
-- **RAG-Anything.** @@RA@@
+- **RAG-Anything.** Fourteen of 25, second on correctness, with as many unsupported statements as LightRAG (11). It ran on a copy of the LightRAG index plus its own pass over the 190 tables; its pass over the 1,857 equations was not run, because at the measured rate it needed about 2.5 more GPU-hours. The table pass did not show on the table questions (3 of 5, the same as LightRAG). Its two extra points came on other questions, and the likeliest cause is that it was given the answer rules inside the question, which made it shorter and made it cite pages. Its errors are the confident kind: 2^294 for 2^444 (the row above in the table), "72000 classical products" for 48000 FFTs, "100 bits" as the maximum for both bootstrapping papers. Version 1.4.4 also froze once in its own reply parser and had to be patched.
 - **Hand-kept graph.** 7.5 of 25. It answered from reading notes where a note existed (the CKKS x^1024 table row, the 1 GB to 24 MB key size, the differential-privacy fix) and said "not found" otherwise. It usually has no page number to cite. This is the expected result for a curated map, and it is the reason the evidence layer exists.
 
 ### Three findings that cut across candidates
@@ -70,7 +80,7 @@ These are the plausible-but-wrong errors the ADR warned about. A 95% reader stil
 
 ## Cost and time
 
-- RunPod spend: stage 1 $1.27; stage 2 @@COST@@. Ceiling was $10.
+- RunPod spend: stage 1 $1.27; stage 2 $6.49; total $7.76 (balance $24.61 before, $16.85 after). Ceiling was $10.
 - Parsing all 45 papers: 8 minutes of one GPU. Building the LightRAG index: about 2 hours of wall time, most of it on one GPU. Two extra pods were added for 67 minutes to speed it up and did not help, because LightRAG's own bookkeeping was the limit.
 - Keyword, vector, hybrid and PaperQA2 needed no index beyond embeddings (a few minutes).
 
