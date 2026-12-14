@@ -1,0 +1,97 @@
+# ADR 0002: Add a page-anchored evidence layer under the knowledge graph
+
+- **Status:** Proposed 2026-12-14. Not in force until Hector accepts it. Extends ADR 0001 and supersedes none of it.
+- **Decided by:** Claude, at Hector's request ("I'd like to keep a high-fidelity approach, but I don't know what that means").
+- **Plain-language report:** https://claude.ai/artifact/GdwjmJLWsh8Pj7NCSwsTFc
+
+## Context
+
+ADR 0001 left open how papers are read and whether to add embedding search. Since then 45 ePrint PDFs (1,319 pages) have been put on file with `pdftotext` output, and the Teacher reads those text files.
+
+The text files are wrong where the papers matter most. Checked against rendered page images [ours]:
+
+| Paper, page | Page image | `pdftotext` |
+| --- | --- | --- |
+| CKKS 2016/421, p. 18, Fig. 4 caption | N = 2^13, f(x) = x^16 | `213`, `x16` |
+| CKKS 2016/421, p. 11 | s′, e′; b′ = −a′s + e′ + P·s² | `s0`, `e0`; `b0 ← −a0 s + e0 + P s2` |
+| CKKS 2016/421, p. 11 | the rounding symbol ⌊·⌉ | `b·e` |
+| TFHE 2018/421, p. 49, Table 1 | R²ϑ + n log(1/α) Cst | `R2 ϑ + n log α1 CstKS` |
+| TFHE 2018/421, p. 49, Table 1 | C1 ⊡ c2 | `C1 c2` |
+
+Prose on the same pages came through intact. The working agreement says no guessing, so a reading that silently turns 2^13 into 213 cannot be the basis for a note.
+
+Hector also asked whether a different kind of knowledge store (vector RAG, GraphRAG and its variants) would serve better than the hand-kept graph.
+
+## Decision
+
+Keep the graph of ADR 0001 as the knowledge layer. Put two layers under it.
+
+| Layer | Holds | Trust |
+| --- | --- | --- |
+| Source | The PDF and a rendered image of each page | The authority |
+| Evidence | Per paper, split by page: (a) the PDF text layer, (b) a structured transcription from a document-parsing model, with equations as LaTeX and tables as tables | For finding and reading. Not trusted alone. |
+| Knowledge | `knowledge/graph/*.yaml` and `knowledge/notes/` | What the Teacher has read and recorded |
+
+Rules that follow:
+
+1. **Check before recording.** An equation, parameter or table value enters a note or the graph only after it has been compared with the page image.
+2. **Cite the page.** Anything taken from a paper on file carries the archive number and page.
+3. **Disagreement means look.** Where the text layer and the structured transcription differ on something being used, the page image decides.
+4. **No automatic graph extraction.** Unchanged from ADR 0001.
+5. **No vector index for now.** Search is keyword search and the Teacher reading files. Revisit when keyword search misses a passage that reading later finds.
+
+The parsing model is not chosen here. It is chosen by a bake-off (see Consequences).
+
+This ADR does not edit `knowledge/graph/` or `tools/build_knowledge.py`. Applying rules 1 and 2 to the ontology and the note template is the Teacher thread's work once the ADR is accepted.
+
+## Why this shape
+
+All figures below were read from the linked pages on 2026-12-14 through a fetch tool that summarises; none was recomputed.
+
+- **Small specialised vision models lead on formulas and tables.** On the OmniDocBench leaderboard (stored copy of 2026-11-27; first 100,000 of 111,201 characters read), PaddleOCR-VL-1.6 (0.9B) scores 96.34 overall with formula 97.53 and table 94.76; MinerU2.5-Pro (1.2B) 95.75, 97.45, 93.42. Pipeline tools trail: MinerU pipeline 86.47 (formula 83.07), Marker 78.44 (table 65.77). General models: Gemini 3 Pro 92.91, GPT-5.2 86.59. https://github.com/opendatalab/OmniDocBench
+- **A high score still leaves plausible, wrong output.** PureDocBench tested 58 parsers; the best three-track average was 79.69, and its case studies include a subscript turned into a division, 426,370.00 read as 420,370.00, and "+11%" read as "112%". It also found general vision models ahead of specialised ones on formulas by 7.39 points on average, the reverse of OmniDocBench (Li et al., arXiv:2605.07492v2; first 100,000 characters read). The benchmarks disagree, which is why the model is chosen by our own test.
+- **Vision models can rewrite; the text layer cannot.** Lee et al. report that vision models sometimes replace printed text with a more plausible version, and that traditional OCR did so 0% of the time. Numbers and formulas were excluded from that study (arXiv:2607.21617v2). This is the reason for keeping the text layer beside the transcription.
+- **GraphRAG answers a different question.** It was designed for whole-corpus questions such as "what are the main themes?" on datasets of about one million tokens (Edge et al., arXiv:2404.16130; abstract read).
+- **GraphRAG loses on fact lookup.** GraphRAG-Bench reports plain retrieval with reranking at 60.92 on fact retrieval against 49.29 for MS-GraphRAG; graph methods lead on complex reasoning (HippoRAG 2 53.38 against 42.93) (Xiang et al., arXiv:2506.05690v3; first 100,000 characters read). The hand-kept graph already supplies typed links for multi-step questions.
+- **At this size an index buys little.** At 1,144 documents (1.7M tokens), a file-searching agent with no index scored 77.4 and BM25 74.7, a statistical tie; building graph indexes for that tier took about 7.5M generated tokens for HippoRAG 2 and about 35M for MS-GraphRAG (Wang et al., arXiv:2607.26497v1). Our 45 text files total about 5.5 MB, roughly 1.4M tokens at four characters per token [ours, estimate].
+- **Keyword tools hold up for agents.** Subramanian et al. report over 90% of classic RAG performance from keyword tools alone (arXiv:2602.23368; abstract read). Sen et al. report grep generally more accurate than vector retrieval in their first experiment, with strong dependence on the agent harness (arXiv:2605.15184; abstract read).
+
+## Alternatives considered
+
+| Alternative | Why not now |
+| --- | --- |
+| Keep reading `pdftotext` output only | Shown above to corrupt exponents, primes, fractions and operators. |
+| Have a general vision model read page images on demand and keep nothing | Works for one page and is how the checks above were done. Leaves no stored, reviewable transcription, and costs a model call per page per reading. Kept as the checking step, not the ingestion step. |
+| Trust one parser's output as the paper | No parser is error-free, and the errors are plausible ones. |
+| Vector RAG over the papers | Not shown to beat keyword search or direct reading at this corpus size. Deferred with a trigger, not rejected. |
+| RAG-Anything (raised by Hector) | It parses with MinerU, Docling or PaddleOCR, which agrees with the evidence layer here. It then has a model write descriptions of each equation, table and figure and extract a graph automatically, on top of LightRAG. Its paper reports 63.4% on DocBench against 60.0% for its own chunk-only variant, compares against no plain vector, keyword or agentic baseline, does not evaluate equation-heavy papers, and does not measure whether the generated descriptions are faithful (Guo et al., arXiv:2510.12323v1, self-reported; first 100,000 characters read). MIT licence, version 1.4.4 (https://pypi.org/project/raganything/). It can be run later over the same parsed files as a question-answering aid without changing this design. |
+| PaperQA2 (from the search answer Hector shared) | An agent that searches papers, summarises evidence and answers with page citations; supports Docling as a parser and local models; Apache 2.0 (https://github.com/Future-House/paper-qa README, stored copy of 2026-12-01). It keeps a vector index, not a graph, and its evidence summaries are model-written. Not rejected: it is a stage 2 candidate. |
+| GraphRAG, LightRAG, HippoRAG 2 | Microsoft's GraphRAG README says the project "is largely in maintenance mode" (https://github.com/microsoft/graphrag, stored copy of 2026-10-28), so it is not tested. LightRAG is a stage 2 candidate. A model writes the graph. ADR 0001 already rules that out, and the benchmarks above show a cost with no gain on fact lookup. |
+| Nougat | Released 2023; absent from the leaderboard read. Not evaluated further. |
+| Marker | Lowest of the tools cited above on that leaderboard. Its vendor reports higher scores for newer modes on its own benchmark, and its weights carry a licence limiting commercial use (https://pypi.org/project/marker-pdf/, 2.2.1). Could join the bake-off. |
+
+## Consequences
+
+- **A two-stage bake-off comes first** (widened 2026-12-14 at Hector's request to cover every option that meets the requirements).
+  - *Stage 1, reading.* About ten hard pages from papers on file (dense equations, a table, a figure, an algorithm box). Candidates: `pdftotext` as the baseline, PaddleOCR-VL-1.6, MinerU2.5-Pro, Docling with Granite Docling V2, Marker, and a general vision model reading the page image. Each equation and table cell is scored by hand against the page.
+  - *Stage 2, searching.* One question set of about 25 questions whose answers are first verified on the page: fact lookup, an equation or parameter, a table value, a link across papers, and a question asked in the wrong words. Candidates, all over the same parsed files: keyword search with the Teacher reading files (today's method), vector search with a local embedding model, keyword and vector combined, PaperQA2, RAG-Anything, LightRAG, and the hand-kept graph. Scored on: answer correct, cites the right page, and number of statements the page does not support.
+  - It needs a machine that can download model weights: RunPod or Hector's 8 GB card. The cloud container used for this ADR cannot reach Hugging Face.
+  - Rules 4 and 5 above are the expected outcome, not a fixed one. If stage 2 shows an indexed or automatic method doing better on these papers without unsupported statements, this ADR is amended.
+- Parsing is a one-off job per paper. Nothing has to stay running.
+- Reading a paper gains a step: checking what is copied against the page. That is the cost of the no-guessing rule.
+- Existing notes written from the text files (CKKS, TFHE, Li-Micciancio) carry unchecked equations and should be rechecked first.
+- Two-way door. The evidence layer is files; it can be re-parsed with a better model, or indexed with embeddings later, without touching the graph.
+
+## Not decided here
+
+- Which parsing model. Decided by the bake-off and recorded as an amendment.
+- Whether the evidence layer lives in the repo or in project files beside the PDFs, which are not in the repo today.
+- Whether any paper on file has author LaTeX source on arXiv, which would be an exact reading. Not checked.
+- The exact ontology change for page citations. Left to the Teacher thread.
+
+## Not verified
+
+- No parsing model was run. The choice of candidates rests on published and vendor-reported benchmarks.
+- No cited benchmark is specific to cryptography papers.
+- Graphics memory needs for PaddleOCR-VL-1.6 and Granite Docling V2 were not stated on the pages read. The MinerU page states 8 GB or more for its GPU setup.
+- Granite Docling V2's scores (formula 94.6) come from IBM's own report on re-annotated ground truth, which its authors say is not comparable with other published results (arXiv:2611.37727).
