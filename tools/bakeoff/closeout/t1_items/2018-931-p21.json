@@ -1,0 +1,100 @@
+{
+ "page": "2018-931-p21",
+ "items": [
+  {
+   "n": 1,
+   "where": "1st paragraph, line 1",
+   "truth": "that the integral polynomial $\\tilde{d}_2$ behaves like the sum of $(\\ell + 1)$ independent and"
+  },
+  {
+   "n": 2,
+   "where": "1st paragraph, line 2",
+   "truth": "uniform random variables over $R_{Q_\\ell}$, so its variance is $V = \\frac{1}{2}(\\ell + 1) \\cdot (Q_\\ell^2 \\cdot N/12)$."
+  },
+  {
+   "n": 3,
+   "where": "2nd paragraph, lines 1-2",
+   "truth": "Since the first $(k + \\ell + 1)$ components of the evaluation key $\\mathsf{evk}$ can be viewed as an encryption of $P \\cdot s^2$ modulo $P \\cdot Q_\\ell$, the output $\\tilde{\\mathsf{ct}}$ of the third step is"
+  },
+  {
+   "n": 4,
+   "where": "2nd paragraph, line 3",
+   "truth": "P \\cdot \\tilde{d}_2 \\cdot s^2 \\equiv P \\cdot d_2 \\cdot s^2 \\pmod{P \\cdot Q_\\ell}"
+  },
+  {
+   "n": 5,
+   "where": "2nd paragraph, line 4 (error bound)",
+   "truth": "16 \\cdot \\sqrt{V} \\cdot \\sqrt{N\\sigma^2} = 8\\sqrt{(\\ell + 1)/6} \\cdot Q_\\ell \\cdot \\sigma N = \\sqrt{(\\ell + 1)/2} \\cdot B_{\\mathsf{ks}} \\cdot Q_\\ell."
+  },
+  {
+   "n": 6,
+   "where": "3rd paragraph, line 2",
+   "truth": "It returns a ciphertext $\\hat{\\mathsf{ct}} \\in R_{Q_\\ell}^2$ such that $P \\cdot \\hat{\\mathsf{ct}} \\approx \\tilde{\\mathsf{ct}}$. The error $P \\cdot \\hat{\\mathsf{ct}} - \\tilde{\\mathsf{ct}}$"
+  },
+  {
+   "n": 7,
+   "where": "3rd paragraph, lines 3-4",
+   "truth": "behaves as if it is a sum of $k$ independent and uniform random variables on $R_P$, so its variance is $k \\cdot V_P = k \\cdot P^2 N/12$."
+  },
+  {
+   "n": 8,
+   "where": "3rd paragraph, lines 5-6 (final error bound)",
+   "truth": "Therefore, $\\hat{\\mathsf{ct}}$ is an encryption of $d_2 \\cdot s^2$ with an error bounded by $\\sqrt{(\\ell + 1)/2} \\cdot P^{-1} \\cdot B_{\\mathsf{ks}} \\cdot Q_\\ell + \\sqrt{k} \\cdot B_{\\mathsf{rs}}$."
+  },
+  {
+   "n": 9,
+   "where": "Section heading",
+   "truth": "B List of Primes"
+  },
+  {
+   "n": 10,
+   "where": "Displayed cases (conditions on primes), Appendix B",
+   "truth": "\\begin{cases} |2^{-\\kappa} \\cdot q_j - 1| < 2^{-\\eta}, \\\\ q_j \\equiv 1 \\pmod{2N}, \\end{cases}"
+  },
+  {
+   "n": 11,
+   "where": "Paragraph after the cases display, lines 1-2",
+   "truth": "for some integers $\\kappa$, $\\eta$, and $N$. In other words, $q_j$ is an approximation of $2^{\\kappa}$ with $\\eta$-bit precision, and there is a $(2N)$-th primitive root of unity modulo $q_j$."
+  },
+  {
+   "n": 12,
+   "where": "Paragraph 'There are 22 primes', lines 1-2",
+   "truth": "There are 22 primes including $q_0 = \\mathtt{0x20000000000b0001}$ satisfying these conditions for $\\kappa = 61$, $\\eta = 37$, and $N = 2^{15}$."
+  },
+  {
+   "n": 13,
+   "where": "Paragraph 'There are 22 primes', lines 2-3",
+   "truth": "We have 33 primes when $(\\kappa, \\eta, N) = (55, 31, 2^{15})$, and 26 prime numbers when $(\\kappa, \\eta, N) = (49, 25, 2^{15})$."
+  },
+  {
+   "n": 14,
+   "where": "Paragraph 'There are 22 primes', lines 3-5",
+   "truth": "The following is a list of 15 primes (among 33 primes for the second parameter) that were used in the implementation described in Table 1."
+  },
+  {
+   "n": 15,
+   "where": "Prime list, row 1",
+   "truth": "[\\mathtt{80000000080001}, \\mathtt{80000000130001}, \\mathtt{7fffffffe90001},"
+  },
+  {
+   "n": 16,
+   "where": "Prime list, row 2",
+   "truth": "\\mathtt{80000000190001}, \\mathtt{800000001d0001}, \\mathtt{7fffffffbf0001},"
+  },
+  {
+   "n": 17,
+   "where": "Prime list, row 3",
+   "truth": "\\mathtt{7fffffffbd0001}, \\mathtt{80000000440001}, \\mathtt{7fffffffba0001},"
+  },
+  {
+   "n": 18,
+   "where": "Prime list, row 4",
+   "truth": "\\mathtt{80000000490001}, \\mathtt{80000000500001}, \\mathtt{7fffffffaa0001},"
+  },
+  {
+   "n": 19,
+   "where": "Prime list, row 5",
+   "truth": "\\mathtt{7fffffffa50001}, \\mathtt{800000005e0001}, \\mathtt{7fffffff9f0001}]"
+  }
+ ]
+}

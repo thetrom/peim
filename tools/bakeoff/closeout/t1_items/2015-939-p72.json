@@ -1,0 +1,105 @@
+{
+ "page": "2015-939-p72",
+ "items": [
+  {
+   "n": 1,
+   "where": "1st bullet, first line (attribute vector)",
+   "truth": "\\vec{h} = (\\mathbf{H}_1, \\ldots, \\mathbf{H}_\\ell) \\in \\mathcal{H}^\\ell"
+  },
+  {
+   "n": 2,
+   "where": "1st bullet, first line (definition of G_h)",
+   "truth": "\\mathbf{G}_{\\vec{h}} = [\\mathbf{H}_1 \\mathbf{G} \\mid \\cdots \\mid \\mathbf{H}_\\ell \\mathbf{G}]"
+  },
+  {
+   "n": 3,
+   "where": "1st bullet, first displayed equation",
+   "truth": "\\mathbf{A}_{\\vec{h}} = \\mathbf{A} + \\mathbf{G}_{\\vec{h}}."
+  },
+  {
+   "n": 4,
+   "where": "1st bullet, sentence 'To encrypt a bit ...' (the key)",
+   "truth": "[\\bar{\\mathbf{A}} \\mid \\mathbf{A}_{\\vec{h}} \\mid \\mathbf{u}]"
+  },
+  {
+   "n": 5,
+   "where": "Eq. (6.2.1)",
+   "truth": "[\\bar{\\mathbf{c}}^t \\mid \\mathbf{c}_{\\vec{h}}^t \\mid c] \\approx \\mathbf{s}^t \\cdot [\\bar{\\mathbf{A}} \\mid \\mathbf{A}_{\\vec{h}} \\mid \\mathbf{u}] + (\\mathbf{0}, \\mu \\cdot \\lfloor \\frac{q}{2} \\rceil)^t,"
+  },
+  {
+   "n": 6,
+   "where": "1st bullet, text after Eq. (6.2.1)",
+   "truth": "components $\\bar{\\mathbf{c}}, \\mathbf{c}_{\\vec{h}}, c$ correspond to $\\bar{\\mathbf{A}}, \\mathbf{A}_{\\vec{h}}, \\mathbf{u}$ as expected."
+  },
+  {
+   "n": 7,
+   "where": "2nd bullet, first line",
+   "truth": "To generate a secret key $\\mathbf{x}_{\\vec{p}}$ for a predicate vector $\\vec{p} = (\\mathbf{P}_1, \\ldots, \\mathbf{P}_\\ell) \\in \\mathcal{H}^\\ell$ using the trapdoor for $\\bar{\\mathbf{A}}$,"
+  },
+  {
+   "n": 8,
+   "where": "2nd bullet, displayed matrix definition of S_p",
+   "truth": "\\mathbf{S}_{\\vec{p}} = \\begin{bmatrix} \\mathbf{G}^{-1}(\\mathbf{P}_1 \\mathbf{G}) \\\\ \\vdots \\\\ \\mathbf{G}^{-1}(\\mathbf{P}_\\ell \\mathbf{G}) \\end{bmatrix},"
+  },
+  {
+   "n": 9,
+   "where": "2nd bullet, line after the matrix",
+   "truth": "define $\\mathbf{B}_{\\vec{p}} = \\mathbf{A} \\cdot \\mathbf{S}_{\\vec{p}}$, and generate a Gaussian-distributed solution $\\mathbf{x}_{\\vec{p}}$ to"
+  },
+  {
+   "n": 10,
+   "where": "2nd bullet, last displayed equation",
+   "truth": "[\\bar{\\mathbf{A}} \\mid \\mathbf{B}_{\\vec{p}}] \\cdot \\mathbf{x}_{\\vec{p}} = \\mathbf{u}."
+  },
+  {
+   "n": 11,
+   "where": "3rd bullet, first line",
+   "truth": "For decryption, observe that for any $\\vec{h}, \\vec{p} \\in \\mathcal{H}^\\ell$, we have"
+  },
+  {
+   "n": 12,
+   "where": "3rd bullet, first displayed equation",
+   "truth": "\\mathbf{A}_{\\vec{h}} \\cdot \\mathbf{S}_{\\vec{p}} = (\\mathbf{A} + \\mathbf{G}_{\\vec{h}}) \\cdot \\mathbf{S}_{\\vec{p}} = \\mathbf{B}_{\\vec{p}} + \\langle \\vec{h}, \\vec{p} \\rangle \\cdot \\mathbf{G}."
+  },
+  {
+   "n": 13,
+   "where": "3rd bullet, sentence 'Therefore, to decrypt ...'",
+   "truth": "a ciphertext $(\\bar{\\mathbf{c}}, \\mathbf{c}_{\\vec{h}}, c)$ having attribute vector $\\vec{h}$ using a secret key $\\mathbf{x}_{\\vec{p}}$ for some predicate vector $\\vec{p}$ such that $\\langle \\vec{h}, \\vec{p} \\rangle = \\mathbf{0}$, we compute"
+  },
+  {
+   "n": 14,
+   "where": "3rd bullet, second displayed equation (decryption)",
+   "truth": "[\\bar{\\mathbf{c}}^t \\mid \\mathbf{c}_{\\vec{h}}^t \\cdot \\mathbf{S}_{\\vec{p}}] \\cdot \\mathbf{x}_{\\vec{p}} \\approx \\mathbf{s}^t \\cdot [\\bar{\\mathbf{A}} \\mid \\mathbf{B}_{\\vec{p}}] \\cdot \\mathbf{x}_{\\vec{p}} = \\mathbf{s}^t \\cdot \\mathbf{u} \\approx c - \\mu \\cdot \\lfloor \\frac{q}{2} \\rceil"
+  },
+  {
+   "n": 15,
+   "where": "3rd bullet, parenthetical 'Notice also ...'",
+   "truth": "(Notice also that if $\\langle \\vec{h}, \\vec{p} \\rangle \\neq 0$, then $\\mathbf{A}_{\\vec{h}} \\cdot \\mathbf{S}_{\\vec{p}}$ includes a nonzero multiple of $\\mathbf{G}$ with $\\mathbf{B}_{\\vec{p}}$, which prevents decryption using $\\mathbf{x}_{\\vec{p}}$.)"
+  },
+  {
+   "n": 16,
+   "where": "Paragraph 'Under an appropriate LWE assumption', lines 2-3",
+   "truth": "target attribute vector $\\vec{h}^* \\in \\mathcal{H}^\\ell$ ... any predicate vector $\\vec{p} \\in \\mathcal{H}^\\ell$ such that $\\langle \\vec{h}^*, \\vec{p} \\rangle \\neq \\mathbf{0}$"
+  },
+  {
+   "n": 17,
+   "where": "Same paragraph, line 5 (master public key matrices)",
+   "truth": "\\mathbf{A}_i = -\\mathbf{H}_i^* \\mathbf{G} - \\bar{\\mathbf{A}} \\mathbf{R}_i"
+  },
+  {
+   "n": 18,
+   "where": "Same paragraph, last line",
+   "truth": "predicate query $\\vec{p} \\in \\mathbb{F}^\\ell$ (for which $\\langle \\vec{h}^*, \\vec{p} \\rangle \\neq \\mathbf{0}$), the reduction knows a short trapdoor"
+  },
+  {
+   "n": 19,
+   "where": "Displayed equation for R_p (short trapdoor)",
+   "truth": "\\mathbf{R}_{\\vec{p}} = \\sum_i \\mathbf{R}_i \\cdot \\mathbf{G}^{-1}(\\mathbf{P}_i \\mathbf{G}) \\quad \\text{for} \\quad [\\bar{\\mathbf{A}} \\mid \\mathbf{B}_{\\vec{p}}] = [\\bar{\\mathbf{A}} \\mid -\\langle \\vec{h}^*, \\vec{p} \\rangle \\mathbf{G} - \\bar{\\mathbf{A}} \\mathbf{R}_{\\vec{p}}],"
+  },
+  {
+   "n": 20,
+   "where": "Final paragraph, third line",
+   "truth": "[\\bar{\\mathbf{A}} \\mid \\mathbf{A}_{\\vec{h}} \\mid \\mathbf{u}] = [\\bar{\\mathbf{A}} \\mid -\\bar{\\mathbf{A}} \\mathbf{R}_1 \\mid \\cdots \\mid -\\bar{\\mathbf{A}} \\mathbf{R}_\\ell \\mid \\mathbf{u}]"
+  }
+ ]
+}

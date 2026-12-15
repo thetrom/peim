@@ -1,0 +1,105 @@
+{
+ "page": "2018-758-p23",
+ "items": [
+  {
+   "n": 1,
+   "where": "1st paragraph, lines 1-2 (top of page)",
+   "truth": "Then all we need is to multiply the input ciphertext by $d(x)$ and shift the result by $\\tau$ bits. The level decreases by $\\rho$ bits, where $2^{\\rho}$ is the norm of $d$."
+  },
+  {
+   "n": 2,
+   "where": "Displayed cases expression after 1st paragraph",
+   "truth": "d(X) \\in \\mathcal{R}_{\\mathbb{Z}}(\\|d\\|_{\\infty} \\le 2^{\\rho}), (\\mathbf{c}, \\tau, L) : \\begin{cases} d(X) \\cdot \\mathbf{c} \\mod \\mathbb{Z}, \\\\ \\tau' = \\tau + \\rho + t, \\\\ L' = L - \\rho. \\end{cases}"
+  },
+  {
+   "n": 3,
+   "where": "Proof paragraph, line 1 (inline chain starting 'It follows from (8) that')",
+   "truth": "z'_k = 2^{\\tau'+L'} \\mu(\\zeta_k) d(\\zeta_k) = 2^{\\tau+L} \\mu(\\zeta_k) d(\\zeta_k) 2^{t} = z_k \\cdot (u_k + \\varepsilon_k)"
+  },
+  {
+   "n": 4,
+   "where": "Proof paragraph, line 2 (after 'where')",
+   "truth": "|z_k \\varepsilon_k| \\le 2^{\\tau'-\\rho}"
+  },
+  {
+   "n": 5,
+   "where": "Proof paragraph, line 3",
+   "truth": "||\\mu'(X)||_{\\infty} \\le 2^{-L+\\rho} = 2^{-L'}"
+  },
+  {
+   "n": 6,
+   "where": "Item 'Slot-wise precomputed secret multiplication', line 2",
+   "truth": "\\mathtt{HeaanPrivSlotMult}(\\mathsf{TRGSW}(D), (\\mathbf{c}, \\tau, L))"
+  },
+  {
+   "n": 7,
+   "where": "Item 'General multiplication', line 1",
+   "truth": "\\mathtt{HeaanMult}((\\mathbf{c}_1, \\tau_1, L'), (\\mathbf{c}_2, \\tau_2, L'))"
+  },
+  {
+   "n": 8,
+   "where": "Algorithm 3 caption",
+   "truth": "\\textbf{Algorithm 3} HEAAN homomorphic product on $\\mathbb{T}_{\\mathcal{R}}$"
+  },
+  {
+   "n": 9,
+   "where": "Algorithm 3, Input, line 1",
+   "truth": "(a_1, b_1, \\tau_1, L_1), (a_2, b_2, \\tau_2, L_2) \\in \\mathbb{T}^2 \\times \\mathbb{Z} \\times \\mathbb{N}"
+  },
+  {
+   "n": 10,
+   "where": "Algorithm 3, Input, lines 2-3 (slots and precision)",
+   "truth": "(z_1^{(1)}, \\dots, z_{N/2}^{(1)}) and (z_1^{(2)}, \\dots, z_{N/2}^{(2)}) under the same key $s$ and precision $\\rho > \\log_2 N$."
+  },
+  {
+   "n": 11,
+   "where": "Algorithm 3, Output",
+   "truth": "a HEAAN ciphertext $(a, b, \\tau, L)$ whose slots are $z_j = z_j^{(1)} z_j^{(2)}$ for $j \\in [1, N/2]$ with the same key $s$"
+  },
+  {
+   "n": 12,
+   "where": "Algorithm 3, line 1",
+   "truth": "Set $\\tau = \\tau_1 + \\tau_2$ (slot exponent)"
+  },
+  {
+   "n": 13,
+   "where": "Algorithm 3, line 2",
+   "truth": "Set $L' = \\min(L_1, L_2)$ and use $\\mathtt{HeaanRS}_{\\mathtt{L_i} \\to \\mathtt{L'}}$ to decrease both ciphertexts to level $L'$"
+  },
+  {
+   "n": 14,
+   "where": "Algorithm 3, line 3",
+   "truth": "Let $q = 2^{L'+\\rho}$, $\\alpha = q^{-1}$, and $L = L' - \\rho$"
+  },
+  {
+   "n": 15,
+   "where": "Algorithm 3, line 4",
+   "truth": "Round $(a_i, b_i)$ to the nearest multiple of $\\alpha = q^{-1}$."
+  },
+  {
+   "n": 16,
+   "where": "Algorithm 3, line 5",
+   "truth": "Let $(a, b) = (a_1, b_1) \\boxtimes_{q,\\alpha} (a_2, b_2)$ (with $\\boxtimes_{q,\\alpha}$ the internal homomorphic product defined in the Definition 3)"
+  },
+  {
+   "n": 17,
+   "where": "Proposition 3, line 1",
+   "truth": "(a_1, b_1, \\tau_1, L_1), (a_2, b_2, \\tau_2, L_2) \\in \\mathbb{T}_{\\mathcal{R}}^2 \\times \\mathbb{Z} \\times \\mathbb{N}"
+  },
+  {
+   "n": 18,
+   "where": "Proposition 3, last line",
+   "truth": "\\mathsf{Var}(\\mathsf{Err}((a, b))) remains implicitly $4^{-L-\\rho}$."
+  },
+  {
+   "n": 19,
+   "where": "Proof (sketch), line 3",
+   "truth": "of Lemma 1, defining the same auxiliary quantities $C_0$,$C_1$,$C_2$, we have"
+  },
+  {
+   "n": 20,
+   "where": "Final displayed equation (3 lines, bottom of page)",
+   "truth": "\\varphi_s(a, b) = \\mu_1 \\boxtimes_q \\mu_2 + e_2 \\mu_1 q + e_1 \\mu_2 q + e_1 e_2 q + e_2 I_1 q + e_1 I_2 q \\\\ + \\mathsf{Err}(RK \\boxdot_{\\alpha} (C_2, 0)) \\mod 1 \\\\ = \\mu_1 \\boxtimes_q \\mu_2 + e_2 \\mu_1 q + e_1 \\mu_2 q + e_1 e_2 q + \\mathsf{Err}(RK \\boxdot_{\\alpha} (C_2, 0)) \\mod 1"
+  }
+ ]
+}

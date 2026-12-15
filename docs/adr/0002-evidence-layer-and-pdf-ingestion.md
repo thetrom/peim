@@ -1,6 +1,7 @@
 # ADR 0002: Add a page-anchored evidence layer under the knowledge graph
 
 - **Status:** Proposed 2026-12-14. Not in force until Hector accepts it. Extends ADR 0001 and supersedes none of it.
+- **Accepted so far:** the parsing model, MinerU2.5-Pro (A1 and B1), accepted by Hector on 2026-12-15. It has only been run on a rented 48 GB GPU; running it on the local 8 GB card is not yet tested (ADR 0003, open items). The rest of this ADR is still Proposed.
 - **Decided by:** Claude, at Hector's request ("I'd like to keep a high-fidelity approach, but I don't know what that means").
 - **Plain-language report:** https://claude.ai/artifact/GdwjmJLWsh8Pj7NCSwsTFc
 
@@ -122,3 +123,31 @@ The embedding index took minutes to build and no generative model. Whether to bu
 - RAG-Anything's equation and image passes were not run (cost).
 - No second scorer.
 - MinerU's ten misses on ten pages say nothing certain about the other 1,309 pages. Rule 1 does that work.
+
+## Amendment 2 (2026-12-15): closeout round
+
+The caveats listed under Amendment 1 were tested in a confirming round. Plan, with the rule for each decision written before the run: [closeout-plan.md](../research/bakeoff-2026-12/closeout-plan.md). Results: [closeout-results.md](../research/bakeoff-2026-12/closeout-results.md). This amendment is Proposed with the rest of the ADR.
+
+**B1. A1 stands: the parsing model is MinerU2.5-Pro.** On 30 new pages from 25 papers not used before, two scorers working blind and separately (99.5% agreement) put it at 92% of 390 items on hard pages and 88% of 184 on ordinary pages, against 86% and 78% for PaddleOCR-VL 1.8 and 27% and 40% for the text layer [ours]. The first round's 95% on ten pages was a little generous; about nine items in ten is the figure to carry.
+
+**B2. A2 stands, and is sharpened.** MinerU's misses come in recognisable kinds: text inside figures is not transcribed, algorithm boxes come out as flat text, the nearest-integer bracket and ⊡ are still wrong, and a digit can change in a long constant. The text layer cannot check mathematics item by item, and it did catch every changed long constant. ADR 0003 turns this into automatic flags on each page. A second vision reader as a cross-check was measured and not adopted: more false alarms than hits.
+
+**B3. A4 is settled: rule 5 as reworded, and no embedding index for now.** With Claude as the answering model, keyword search and reading answered 50 of 50 questions, the 25 from the first round and 25 new ones written by separate sessions, with one unsupported statement. Answering from retrieved passages scored 28 of 50 for vector search and for keyword plus vector. Keyword search left nothing for a vector search to find. The reworded rule 5 stays as the rule; the index it permits is not built until the trigger in ADR 0003 ("When to look again") fires.
+
+**B4. The small-model caveat is closed.** The first round's ranking held and its absolute scores did not: the same method went from 16 of 25 with a 14B local model to 25 of 25 with Claude on the same questions.
+
+**B5. A reader error still reached a strong-model answer once in 50** (a square root drawn over too much of a formula). Rule 1 is not relaxed by any of this.
+
+**B6. Models.** A cheap Claude model may be used to find pages. The strong model reads and answers. Measured: cheap model alone 48 of 50 with a false "the paper does not say" and a copied reader error; cheap finder with strong reader 50 of 50. Details and token costs are in ADR 0003.
+
+**B7. Rule 4 stands and is closed: no automatic graph.** RAG-Anything was rerun with its equation pass, which reached 1,286 of 2,047 tables and equations (30 of 45 papers) before the spending ceiling stopped it. On the 50 questions it scored 26 with its own 14B model, with 50 unsupported statements, and 30 with Claude answering from the material it retrieved, against 50 for keyword search and reading. Questions on papers the pass had covered did no better than the rest (53% against 61%). By the rule written before the run, rule 4 is not revisited until a new tool or a much larger library gives a reason.
+
+**Cost of the closeout round.** $9.44 of RunPod credit against an approved ceiling of $10 (balance $16.82 before, $7.38 after; pod deleted). Both rounds together: $17.20.
+
+**Still not verified after the closeout round**
+
+- RAG-Anything's equation pass covered 63% of its items and its image pass was not run. Its graph was built by a 14B model.
+
+- The answering model, the question writers and both scorers were all Claude. Scoring was blind to which method wrote which answer. No person has scored a sample.
+- The 50 questions no longer separate the best methods from each other. They name their papers, which favours keyword search.
+- Nothing here tests scanned papers, or a library much larger than 45 papers.

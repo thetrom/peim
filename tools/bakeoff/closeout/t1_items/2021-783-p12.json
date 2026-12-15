@@ -1,0 +1,105 @@
+{
+ "page": "2021-783-p12",
+ "items": [
+  {
+   "n": 1,
+   "where": "Table 1 row 'Conv1' (columns: Layer | Input Size | #Inputs | Filter Size | #Filters | Output Size | #Outputs)",
+   "truth": "Conv1 | $32 \\times 32$ | 3 | $3 \\times 3$ | 16 | $32 \\times 32$ | 16"
+  },
+  {
+   "n": 2,
+   "where": "Table 1 rows Conv2 '2-1', '2-2', '2-3' (three identical rows)",
+   "truth": "$32 \\times 32$ | 16 | $3 \\times 3$ | 16 | $32 \\times 32$ | 16"
+  },
+  {
+   "n": 3,
+   "where": "Table 1 row Conv3 '3-1-1'",
+   "truth": "3-1-1 | $32 \\times 32$ | 16 | $3 \\times 3$ | 32 | $16 \\times 16$ | 32"
+  },
+  {
+   "n": 4,
+   "where": "Table 1 row Conv3 '3-1-2'",
+   "truth": "3-1-2 | $16 \\times 16$ | 32 | $3 \\times 3$ | 32 | $16 \\times 16$ | 32"
+  },
+  {
+   "n": 5,
+   "where": "Table 1 row Conv3 '3-1-s'",
+   "truth": "3-1-s | $32 \\times 32$ | 16 | $1 \\times 1$ | 32 | $16 \\times 16$ | 32"
+  },
+  {
+   "n": 6,
+   "where": "Table 1 rows Conv3 '3-2' and '3-3' (two identical rows)",
+   "truth": "$16 \\times 16$ | 32 | $3 \\times 3$ | 32 | $16 \\times 16$ | 32"
+  },
+  {
+   "n": 7,
+   "where": "Table 1 row Conv4 '4-1-1'",
+   "truth": "4-1-1 | $16 \\times 16$ | 32 | $3 \\times 3$ | 64 | $8 \\times 8$ | 64"
+  },
+  {
+   "n": 8,
+   "where": "Table 1 row Conv4 '4-1-2'",
+   "truth": "4-1-2 | $8 \\times 8$ | 64 | $3 \\times 3$ | 64 | $8 \\times 8$ | 64"
+  },
+  {
+   "n": 9,
+   "where": "Table 1 row Conv4 '4-1-s'",
+   "truth": "4-1-s | $16 \\times 16$ | 32 | $1 \\times 1$ | 64 | $8 \\times 8$ | 64"
+  },
+  {
+   "n": 10,
+   "where": "Table 1 rows Conv4 '4-2' and '4-3' (two identical rows)",
+   "truth": "$8 \\times 8$ | 64 | $3 \\times 3$ | 64 | $8 \\times 8$ | 64"
+  },
+  {
+   "n": 11,
+   "where": "Table 1 row 'Average Pooling'",
+   "truth": "Average Pooling | $8 \\times 8$ | 64 | $8 \\times 8$ | 64 | - | 64"
+  },
+  {
+   "n": 12,
+   "where": "Table 1 row 'Fully Connected'",
+   "truth": "Fully Connected | $64 \\times 1$ | 1 | - | - | - | 10"
+  },
+  {
+   "n": 13,
+   "where": "Section 5.2.1, 1st sentence",
+   "truth": "We set the ciphertext polynomial degree as $2^{16}$ and the secret key Hamming weight as 64."
+  },
+  {
+   "n": 14,
+   "where": "Section 5.2.1, 2nd sentence",
+   "truth": "The bit length of base modulus ($q_0$), special modulus, and default modulus are set as 60, 60, and 50, respectively."
+  },
+  {
+   "n": 15,
+   "where": "Section 5.2.1, 3rd-4th sentences",
+   "truth": "The bit length of modulus in the bootstrapping range is the same as that of $q_0$. The numbers of levels for the general homomorphic operations and the bootstrapping are set as 11 and 13, respectively."
+  },
+  {
+   "n": 16,
+   "where": "Section 5.2.1, 5th sentence",
+   "truth": "The maximum bit length of modulus is 1450, which satisfies 111.6-bit security."
+  },
+  {
+   "n": 17,
+   "where": "Section 5.2.1, 6th sentence",
+   "truth": "The security level $\\lambda$ is computed based on Cheon et al.'s hybrid dual attack [CHHS19], which is the fastest attack for the LWE with the sparse key."
+  },
+  {
+   "n": 18,
+   "where": "Table 2 (header and single row)",
+   "truth": "$\\lambda$ | Hamming Weight | Degree | Modulus Q | $q_0$ | Special Prime | Scaling Factor | Evaluation Level | Bootstrapping Level ; row: 111.6 | 64 | $2^{16}$ | 1450 bits | 60 bits | 60 bits | 50 bits | 11 | 13"
+  },
+  {
+   "n": 19,
+   "where": "Section 5.2.2, 1st-2nd sentences",
+   "truth": "The message is a $32 \\times 32 \\times 3$ CIFAR-10 RGB image, and a single image is processed at a time. We can use $2^{15}$ message slots in one ciphertext with our parameters, which is the half polynomial degree."
+  },
+  {
+   "n": 20,
+   "where": "Section 5.2.2, 3rd sentence",
+   "truth": "we employ the sparse packing method [CHK$^{+}$18a] to pack a channel of a CIFAR-10 image in one ciphertext using only $2^{10}$ sparse slots."
+  }
+ ]
+}

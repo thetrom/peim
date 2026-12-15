@@ -1,0 +1,100 @@
+{
+ "page": "2012-078-p16",
+ "items": [
+  {
+   "n": 1,
+   "where": "1st line, inline",
+   "truth": "We can now plug in what we know about $\\mathbf{c}_1, \\mathbf{c}_2$ from Eq. (1) in the lemma statement:"
+  },
+  {
+   "n": 2,
+   "where": "1st displayed equation, line 1",
+   "truth": "\\langle \\tilde{\\mathbf{c}}_{\\mathsf{add}}, \\tilde{\\mathbf{s}}_i \\rangle = \\left\\lfloor \\frac{q}{2} \\right\\rfloor \\cdot m_1 + e_1 + \\left\\lfloor \\frac{q}{2} \\right\\rfloor \\cdot m_2 + e_2 \\pmod{q}"
+  },
+  {
+   "n": 3,
+   "where": "1st displayed equation, line 2",
+   "truth": "= \\left\\lfloor \\frac{q}{2} \\right\\rfloor \\cdot [m_1 + m_2]_2 \\underbrace{- \\tilde{m} + e_1 + e_2}_{\\triangleq \\delta_2} , \\pmod{q}"
+  },
+  {
+   "n": 4,
+   "where": "line after 1st display, inline",
+   "truth": "where $\\tilde{m} \\in \\{0, 1\\}$ is defined as:"
+  },
+  {
+   "n": 5,
+   "where": "2nd displayed equation (cases)",
+   "truth": "\\tilde{m} \\triangleq \\begin{cases} 0, & \\text{if } q \\text{ is even,} \\\\ \\frac{1}{2} \\cdot (m_1 + m_2 - [m_1 + m_2]_2), & \\text{if } q \\text{ is odd,} \\end{cases}"
+  },
+  {
+   "n": 6,
+   "where": "line after cases, inline",
+   "truth": "and $|\\delta_2| \\le 1 + 2E$."
+  },
+  {
+   "n": 7,
+   "where": "3rd displayed equation (after 'Putting it all together,')",
+   "truth": "\\langle \\mathbf{c}_{\\mathsf{add}}, (1, \\mathbf{s}_i) \\rangle = \\left\\lfloor \\frac{q}{2} \\right\\rfloor \\cdot [m_1 + m_2]_2 + \\underbrace{\\delta_1 + \\delta_2}_{= e_{\\mathsf{add}}} \\pmod{q} ."
+  },
+  {
+   "n": 8,
+   "where": "line before 4th display, inline",
+   "truth": "Where the bound on $e_{\\mathsf{add}}$ is"
+  },
+  {
+   "n": 9,
+   "where": "4th displayed equation (bound on e_add)",
+   "truth": "|e_{\\mathsf{add}}| = |\\delta_1 + \\delta_2| \\le O(n^2 \\log^3 q) \\cdot B + O(1) \\cdot E \\le O(n \\log q) \\cdot \\max \\left\\{ E, (n \\log^2 q) \\cdot B \\right\\} ."
+  },
+  {
+   "n": 10,
+   "where": "paragraph heading and first sentence, 'Analysis for Multiplication.'",
+   "truth": "Analysis for Multiplication. The analysis for multiplication starts very similarly to addition:"
+  },
+  {
+   "n": 11,
+   "where": "5th displayed equation (first under 'Analysis for Multiplication')",
+   "truth": "\\langle \\mathbf{c}_{\\mathsf{mult}}, (1, \\mathbf{s}_i) \\rangle = \\langle \\tilde{\\mathbf{c}}_{\\mathsf{mult}}, \\tilde{\\mathbf{s}}_i \\rangle + \\underbrace{\\langle \\mathsf{BitDecomp}(\\tilde{\\mathbf{c}}_{\\mathsf{mult}}), \\mathbf{e}_{i-1:i} \\rangle}_{\\triangleq \\delta_1} \\pmod{q} ,"
+  },
+  {
+   "n": 12,
+   "where": "6th displayed equation (after 'and as before')",
+   "truth": "|\\delta_1| = O(n^2 \\log^3 q) \\cdot B ."
+  },
+  {
+   "n": 13,
+   "where": "paragraph 'Let us now focus on', inline",
+   "truth": "Let us now focus on $\\langle \\tilde{\\mathbf{c}}_{\\mathsf{mult}}, \\tilde{\\mathbf{s}}_i \\rangle$."
+  },
+  {
+   "n": 14,
+   "where": "same paragraph, last sentence, inline",
+   "truth": "This time, however, $\\tilde{\\mathbf{c}}_{\\mathsf{mult}}$ is a rounded tensor:"
+  },
+  {
+   "n": 15,
+   "where": "7th displayed equation (rounded tensor; left bracket floor, right bracket ceiling)",
+   "truth": "\\langle \\tilde{\\mathbf{c}}, \\tilde{\\mathbf{s}}_i \\rangle = \\left\\langle \\left\\lfloor \\frac{2}{q} \\cdot (\\mathsf{PowersOfTwo}(\\mathbf{c}_1) \\otimes \\mathsf{PowersOfTwo}(\\mathbf{c}_2)) \\right\\rceil , \\tilde{\\mathbf{s}}_{i-1} \\right\\rangle \\pmod{q} ."
+  },
+  {
+   "n": 16,
+   "where": "paragraph 'We start by showing', inline",
+   "truth": "$\\tilde{\\mathbf{s}}_{i-1}$ is a binary vector and thus has low norm. We define"
+  },
+  {
+   "n": 17,
+   "where": "8th displayed equation (definition of delta_2, two lines; first term has floor-left/ceiling-right bracket)",
+   "truth": "\\delta_2 \\triangleq \\left\\langle \\left\\lfloor \\frac{2}{q} \\cdot (\\mathsf{PowersOfTwo}(\\mathbf{c}_1) \\otimes \\mathsf{PowersOfTwo}(\\mathbf{c}_2)) \\right\\rceil , \\tilde{\\mathbf{s}}_{i-1} \\right\\rangle - \\left\\langle \\frac{2}{q} \\cdot (\\mathsf{PowersOfTwo}(\\mathbf{c}_1) \\otimes \\mathsf{PowersOfTwo}(\\mathbf{c}_2)), \\tilde{\\mathbf{s}}_{i-1} \\right\\rangle ,"
+  },
+  {
+   "n": 18,
+   "where": "9th displayed equation (definition of c', two lines; first term has floor-left/ceiling-right bracket)",
+   "truth": "\\mathbf{c}' \\triangleq \\left\\lfloor \\frac{2}{q} \\cdot (\\mathsf{PowersOfTwo}(\\mathbf{c}_1) \\otimes \\mathsf{PowersOfTwo}(\\mathbf{c}_2)) \\right\\rceil - \\frac{2}{q} \\cdot (\\mathsf{PowersOfTwo}(\\mathbf{c}_1) \\otimes \\mathsf{PowersOfTwo}(\\mathbf{c}_2)) ."
+  },
+  {
+   "n": 19,
+   "where": "page number at foot",
+   "truth": "15"
+  }
+ ]
+}

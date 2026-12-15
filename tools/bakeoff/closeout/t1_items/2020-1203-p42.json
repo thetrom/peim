@@ -1,0 +1,75 @@
+{
+ "page": "2020-1203-p42",
+ "items": [
+  {
+   "n": 1,
+   "where": "section heading",
+   "truth": "E.2 Precision Distribution"
+  },
+  {
+   "n": 2,
+   "where": "1st paragraph, 1st sentence",
+   "truth": "In this section, we plot in Figures 6 and 7 the CDF of the precision for the parameter sets I, II, III, IV and V of Section 6.3."
+  },
+  {
+   "n": 3,
+   "where": "1st paragraph, sentence on plaintext values",
+   "truth": "The plaintext values are of the form $a + bi$, for $a, b$ random reals between $-1$ and $1$."
+  },
+  {
+   "n": 4,
+   "where": "1st paragraph, sentence on comparison",
+   "truth": "The comparison is made against a non-encoded plaintext vector, hence these results also include the error of the encoding algorithms."
+  },
+  {
+   "n": 5,
+   "where": "1st paragraph, last sentence",
+   "truth": "The shapes of all the plots show that the distribution is smooth across all the different parameter sets of Table 5 and that 99% of the values are within $\\pm$ 2 bits of the mean."
+  },
+  {
+   "n": 6,
+   "where": "title of top-left plot",
+   "truth": "Set I - $n = 2^{14}$"
+  },
+  {
+   "n": 7,
+   "where": "title of top-right plot",
+   "truth": "Set I - $n = 2^{15}$"
+  },
+  {
+   "n": 8,
+   "where": "title of bottom-left plot",
+   "truth": "Set II - $n = 2^{14}$"
+  },
+  {
+   "n": 9,
+   "where": "title of bottom-right plot",
+   "truth": "Set II - $n = 2^{15}$"
+  },
+  {
+   "n": 10,
+   "where": "y-axis label of each plot (rotated)",
+   "truth": "$\\Pr[\\log(1/\\epsilon_i) < x]$"
+  },
+  {
+   "n": 11,
+   "where": "x-axis label of each plot",
+   "truth": "$\\log(1/\\epsilon)$"
+  },
+  {
+   "n": 12,
+   "where": "plot legend entries and y-axis ticks",
+   "truth": "Real, Imag ; 0, 0.2, 0.4, 0.6, 0.8, 1"
+  },
+  {
+   "n": 13,
+   "where": "x-axis ticks, top plots (Set I) and bottom plots (Set II)",
+   "truth": "Set I: 20, 30, 40 ; Set II: 25, 30, 35, 40, 45"
+  },
+  {
+   "n": 14,
+   "where": "Fig. 6 caption",
+   "truth": "Fig. 6: CDF of the precision for the parameters sets I and II of Table 5 in Section 6.3."
+  }
+ ]
+}

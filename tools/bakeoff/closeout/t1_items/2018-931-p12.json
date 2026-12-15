@@ -1,0 +1,95 @@
+{
+ "page": "2018-931-p12",
+ "items": [
+  {
+   "n": 1,
+   "where": "Top paragraph, line 1 (underlined procedure name and first ciphertext)",
+   "truth": "\\underline{\\mathtt{Mult}_{\\mathsf{evk}}(\\mathsf{ct}, \\mathsf{ct}')}. Given two ciphertexts $\\mathsf{ct} = \\left( \\mathsf{ct}^{(j)} = (c_0^{(j)}, c_1^{(j)}) \\right)_{0 \\le j \\le \\ell}$"
+  },
+  {
+   "n": 2,
+   "where": "Top paragraph, lines 1-2 (second ciphertext)",
+   "truth": "\\mathsf{ct}' = \\left( \\mathsf{ct}'^{(j)} = (c_0'^{(j)}, c_1'^{(j)}) \\right)_{0 \\le j \\le \\ell}"
+  },
+  {
+   "n": 3,
+   "where": "Top paragraph, line 3",
+   "truth": "\\mathsf{ct}_{\\mathsf{mult}} \\in \\prod_{j=0}^{\\ell} R_{q_j}^2"
+  },
+  {
+   "n": 4,
+   "where": "Step 1, displayed equation, row 1",
+   "truth": "d_0^{(j)} \\leftarrow c_0^{(j)} c_0'^{(j)} \\pmod{q_j},"
+  },
+  {
+   "n": 5,
+   "where": "Step 1, displayed equation, row 2",
+   "truth": "d_1^{(j)} \\leftarrow c_0^{(j)} c_1'^{(j)} + c_1^{(j)} c_0'^{(j)} \\pmod{q_j},"
+  },
+  {
+   "n": 6,
+   "where": "Step 1, displayed equation, row 3",
+   "truth": "d_2^{(j)} \\leftarrow c_1^{(j)} c_1'^{(j)} \\pmod{q_j}."
+  },
+  {
+   "n": 7,
+   "where": "Step 2",
+   "truth": "Compute $\\mathtt{ModUp}_{\\mathcal{C}_\\ell \\to \\mathcal{D}_\\ell}(d_2^{(0)}, \\dots, d_2^{(\\ell)}) = (\\tilde{d}_2^{(0)}, \\dots, \\tilde{d}_2^{(k-1)}, d_2^{(0)}, \\dots, d_2^{(\\ell)})$."
+  },
+  {
+   "n": 8,
+   "where": "Step 3, displayed equation",
+   "truth": "\\tilde{\\mathsf{ct}} = (\\tilde{\\mathsf{ct}}^{(0)} = (\\tilde{c}_0^{(0)}, \\tilde{c}_1^{(0)}), \\dots, \\tilde{\\mathsf{ct}}^{(k+\\ell)} = (\\tilde{c}_0^{(k+\\ell)}, \\tilde{c}_1^{(k+\\ell)})) \\in \\prod_{i=0}^{k-1} R_{p_i}^2 \\times \\prod_{j=0}^{\\ell} R_{q_j}^2"
+  },
+  {
+   "n": 9,
+   "where": "Step 3, text after the display ('where ...')",
+   "truth": "where $\\tilde{\\mathsf{ct}}^{(i)} = \\tilde{d}_2^{(i)} \\cdot \\mathsf{evk}^{(i)} \\pmod{p_i}$ and $\\tilde{\\mathsf{ct}}^{(k+j)} = d_2^{(j)} \\cdot \\mathsf{evk}^{(k+j)} \\pmod{q_j}$ for $0 \\le i < k$, $0 \\le j \\le \\ell$."
+  },
+  {
+   "n": 10,
+   "where": "Step 4, displayed equation, row 1",
+   "truth": "\\left( \\hat{c}_0^{(0)}, \\dots, \\hat{c}_0^{(\\ell)} \\right) \\leftarrow \\mathtt{ModDown}_{\\mathcal{D}_\\ell \\to \\mathcal{C}_\\ell} \\left( \\tilde{c}_0^{(0)}, \\dots, \\tilde{c}_0^{(k+\\ell)} \\right),"
+  },
+  {
+   "n": 11,
+   "where": "Step 4, displayed equation, row 2",
+   "truth": "\\left( \\hat{c}_1^{(0)}, \\dots, \\hat{c}_1^{(\\ell)} \\right) \\leftarrow \\mathtt{ModDown}_{\\mathcal{D}_\\ell \\to \\mathcal{C}_\\ell} \\left( \\tilde{c}_1^{(0)}, \\dots, \\tilde{c}_1^{(k+\\ell)} \\right)."
+  },
+  {
+   "n": 12,
+   "where": "Step 5",
+   "truth": "Output the ciphertext $\\mathsf{ct}_{\\mathsf{mult}} = (\\mathsf{ct}_{\\mathsf{mult}}^{(j)})_{0 \\le j \\le \\ell}$ where $\\mathsf{ct}_{\\mathsf{mult}}^{(j)} \\leftarrow (\\hat{c}_0^{(j)} + d_0^{(j)}, \\hat{c}_1^{(j)} + d_1^{(j)}) \\pmod{q_j}$ for $0 \\le j \\le \\ell$."
+  },
+  {
+   "n": 13,
+   "where": "Paragraph 'We first generate an extended ciphertext', lines 1-2",
+   "truth": "extended ciphertext $(d_0, d_1, d_2)$ that decrypts to the product of the input plaintexts under the extended secret key $(1, s, s^2)$."
+  },
+  {
+   "n": 14,
+   "where": "Bullet RS(ct), line 1",
+   "truth": "\\underline{\\mathtt{RS}(\\mathsf{ct})}. For a level-$\\ell$ ciphertext $\\mathsf{ct} = \\left( \\mathsf{ct}^{(j)} = (c_0^{(j)}, c_1^{(j)}) \\right)_{0 \\le j \\le \\ell} \\in \\prod_{j=0}^{\\ell} R_{q_j}^2$,"
+  },
+  {
+   "n": 15,
+   "where": "Bullet RS(ct), line 2",
+   "truth": "compute $c_i'^{(j)} \\leftarrow q_\\ell^{-1} \\cdot \\left( c_i^{(j)} - c_i^{(\\ell)} \\right) \\pmod{q_j}$ for $i = 0, 1$ and $0 \\le j < \\ell$."
+  },
+  {
+   "n": 16,
+   "where": "Bullet RS(ct), line 3",
+   "truth": "\\mathsf{ct}' \\leftarrow \\left( \\mathsf{ct}'^{(j)} = (c_0'^{(j)}, c_1'^{(j)}) \\right)_{0 \\le j \\le \\ell-1} \\in \\prod_{j=0}^{\\ell-1} R_{q_j}^2."
+  },
+  {
+   "n": 17,
+   "where": "Last paragraph, line 2",
+   "truth": "an encryption of $q_\\ell^{-1} \\cdot m \\approx q^{-1} \\cdot m$ at level $(\\ell - 1)$."
+  },
+  {
+   "n": 18,
+   "where": "Last paragraph, lines 3-5",
+   "truth": "an additional error from the approximation of $q$ to $q_\\ell$ and the rounding of the input ciphertext. The correctness of our scheme will be shown in Appendix A with noise analysis."
+  }
+ ]
+}

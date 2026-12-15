@@ -1,0 +1,95 @@
+{
+ "page": "2023-149-p8",
+ "items": [
+  {
+   "n": 1,
+   "where": "Table 1 caption",
+   "truth": "Table 1: Performance of bootstrapping in CGGI (single- and multi-bit plaintext space), CKKS (fully- and sparsely-packed ciphertexts), and BGV schemes$^{5}$. CGGI and CKKS experiments were run in OpenFHE v1.1.1; BGV experiments were obtained using HElib; all experiments were performed in the single-threaded mode and did not use AVX-512 acceleration"
+  },
+  {
+   "n": 2,
+   "where": "Table 1 header row",
+   "truth": "Scheme | Library | Number of Slots | Bits of Precision | Latency (sec) | Throughput slots/sec | Notes"
+  },
+  {
+   "n": 3,
+   "where": "Table 1 row 1 (CGGI TFHE, 1st sub-row)",
+   "truth": "CGGI TFHE | OpenFHE | 1 | 1 | 0.0295 | 33.9 | Latency of NAND"
+  },
+  {
+   "n": 4,
+   "where": "Table 1 row 2 (CGGI TFHE, 2nd sub-row)",
+   "truth": "CGGI TFHE | OpenFHE | 1 | 3-4 | 0.450 | 2.22 | Latency of f(x) mod p"
+  },
+  {
+   "n": 5,
+   "where": "Table 1 row 3 (CKKS 32,768 slots, 1st sub-row)",
+   "truth": "CKKS | OpenFHE | 32,768 | 13 | 44.0 | 745 | Full packing"
+  },
+  {
+   "n": 6,
+   "where": "Table 1 row 4 (CKKS 32,768 slots, 2nd sub-row)",
+   "truth": "CKKS | OpenFHE | 32,768 | 28 | 92.4 | 355 | 2 bootstrapping iterations to increase precision [BCC$^{+}$22]"
+  },
+  {
+   "n": 7,
+   "where": "Table 1 row 5 (CKKS 32 slots, 1st sub-row)",
+   "truth": "CKKS | OpenFHE | 32 | 18 | 21.5 | 1.49 | Sparse packing"
+  },
+  {
+   "n": 8,
+   "where": "Table 1 row 6 (CKKS 32 slots, 2nd sub-row)",
+   "truth": "CKKS | OpenFHE | 32 | 36 | 45.3 | 0.71 | 2 bootstrapping iterations to increase precision [BCC$^{+}$22]"
+  },
+  {
+   "n": 9,
+   "where": "Table 1 row 7 (BGV, 1st sub-row)",
+   "truth": "BGV | HElib | 1,024 | 1 | 15 | 68.3 | Thin bootstrapping [HS21]"
+  },
+  {
+   "n": 10,
+   "where": "Table 1 row 8 (BGV, 2nd sub-row)",
+   "truth": "BGV | HElib | 1,024 | 16 | 163 | 6.28 | Full bootstrapping [HS21]"
+  },
+  {
+   "n": 11,
+   "where": "section heading",
+   "truth": "6 Recommendations and concluding remarks"
+  },
+  {
+   "n": 12,
+   "where": "1st bullet",
+   "truth": "CKKS bootstrapping has the best performance when the ciphertext contains a large number of slots (more than 100) and/or higher precision is sought (more than 3-8 bits)."
+  },
+  {
+   "n": 13,
+   "where": "2nd bullet",
+   "truth": "DM/CGGI bootstrapping is more efficient when the number of slots is small (up to 100) and the desired precision is low (up to 3-8 bits)."
+  },
+  {
+   "n": 14,
+   "where": "3rd bullet, ending",
+   "truth": "that can be adequately approximated using polynomials, e.g., Chebyshev interpolation."
+  },
+  {
+   "n": 15,
+   "where": "4th bullet, 1st sentence",
+   "truth": "BGV/BFV bootstrapping is somewhat faster than DM/CGGI (if we consider slot-amortized time), but slower than CKKS."
+  },
+  {
+   "n": 16,
+   "where": "footnote 5, 2nd line",
+   "truth": "CGGI benchmark (1-bit): benchmark/src/binfhe-ginx.cpp"
+  },
+  {
+   "n": 17,
+   "where": "footnote 5, 3rd-4th lines",
+   "truth": "CGGI benchmark (3- or 4-bit): src/binfhe/examples/eval-function.cpp; 3 bits of precision ($p = 2^3$) for arbitrary functions and 4 bits ($p = 2^4$) for periodic functions [LMP22]"
+  },
+  {
+   "n": 18,
+   "where": "footnote 5, last three lines",
+   "truth": "CKKS full packed benchmark: src/pke/examples/simple-ckks-bootstrapping.cpp CKKS sparse benchmark: src/pke/examples/advanced-ckks-bootstrapping.cpp CKKS multi-iteration bootstrapping: src/pke/examples/iterative-ckks-bootstrapping.cpp"
+  }
+ ]
+}

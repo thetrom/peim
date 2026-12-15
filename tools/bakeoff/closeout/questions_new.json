@@ -1,0 +1,322 @@
+[
+ {
+  "id": "NA1",
+  "kind": "fact",
+  "q": "In Lyubashevsky, Peikert and Regev's \"On Ideal Lattices and Learning with Errors Over Rings\", if the ring-LWE problem is restricted to a bounded number ℓ of samples, how much wider is the fixed spherical error distribution for which they can prove hardness, compared with the non-spherical one with random parameters?",
+  "a": "Only about an ℓ^{1/4} factor wider (the paper points to its Theorem 5.2 for this).",
+  "src": [
+   [
+    "2012-230",
+    6
+   ]
+  ],
+  "evidence": "\"Fortunately, if we restrict the ring-LWE problem (in either its search or decision form) to any bounded number ℓ of samples, then we can prove hardness for a fixed, spherical error distribution that is only about an ℓ^{1/4} factor wider than the non-spherical one with random parameters (see Theorem 5.2).\""
+ },
+ {
+  "id": "NA2",
+  "kind": "equation",
+  "q": "In \"Fully Homomorphic Encryption over the Integers\" (van Dijk, Gentry, Halevi, Vaikuntanathan), what is the \"convenient parameter set to keep in mind\" for the somewhat homomorphic scheme's parameters ρ, ρ', η, γ and τ, and what overall complexity does that setting give?",
+  "a": "ρ = λ, ρ' = 2λ, η = Õ(λ^2), γ = Õ(λ^5) and τ = γ + λ; this setting results in a scheme with complexity Õ(λ^10).",
+  "src": [
+   [
+    "2009-616",
+    6
+   ]
+  ],
+  "evidence": "\"A convenient parameter set to keep in mind is ρ = λ, ρ' = 2λ, η = Õ(λ^2), γ = Õ(λ^5) and τ = γ + λ. (This setting results in a scheme with complexity Õ(λ^10).)\""
+ },
+ {
+  "id": "NA3",
+  "kind": "cross",
+  "q": "What mathematical object is a ciphertext in Brakerski and Vaikuntanathan's \"Efficient Fully Homomorphic Encryption from (Standard) LWE\" (as given in its introductory description of the LWE-based secret-key scheme), and what is it instead in the Gentry-Sahai-Waters paper \"Homomorphic Encryption from Learning with Errors: Conceptually-Simpler, Asymptotically-Faster, Attribute-Based\"?",
+  "a": "In Brakerski-Vaikuntanathan a ciphertext is a vector-plus-scalar pair c = (a, b = <a,s> + 2e + m) ∈ Z_q^n × Z_q. In Gentry-Sahai-Waters a ciphertext C is an N × N matrix over Z_q with \"small\" entries, satisfying C·v = μ·v + e for the secret key vector v.",
+  "src": [
+   [
+    "2011-344",
+    4
+   ],
+   [
+    "2013-340",
+    4
+   ]
+  ],
+  "evidence": "2011-344 p4: \"To encrypt a bit m ∈ {0,1} using secret key s ∈ Z_q^n, we choose a random vector a ∈ Z_q^n and a 'noise' e and output the ciphertext c = (a, b = <a,s> + 2e + m) ∈ Z_q^n × Z_q\". 2013-340 p4: \"a ciphertext C is a N × N matrix over Z_q, with 'small' entries (much smaller than q) and the secret key v is a N-dimensional vector over Z_q ... We say C encrypts μ when C·v = μ·v + e, where e is a 'small' error vector.\""
+ },
+ {
+  "id": "NA4",
+  "kind": "wrong-words",
+  "q": "In Brakerski's paper on fully homomorphic encryption from classical GapSVP (the one that avoids the 'ladder' of shrinking q values), at which end of the encrypted number does the plaintext bit sit, unlike in earlier schemes, and what especially computer-friendly choice of q does this make possible?",
+  "a": "The message bit is put in the most significant bit of the ciphertext (earlier homomorphic schemes used the least significant bit), so the modulus q can take any form; in particular q can be a power of 2.",
+  "src": [
+   [
+    "2012-078",
+    3
+   ]
+  ],
+  "evidence": "\"No restrictions on the modulus. Our modulus q can take any form (so long as it satisfies the size requirement). This is achieved by putting the message bit in the most significant bit of the ciphertext, rather than least significant as in previous homomorphic schemes ... In particular, in our scheme q can be a power of 2, which can simplify implementation of arithmetics.\""
+ },
+ {
+  "id": "NA5",
+  "kind": "absent",
+  "q": "What concrete lattice dimension n and modulus q do Gentry, Sahai and Waters recommend for 80-bit security in \"Homomorphic Encryption from Learning with Errors: Conceptually-Simpler, Asymptotically-Faster, Attribute-Based\"?",
+  "a": "Not in the library. The paper gives no concrete parameters or implementation; it treats parameters only asymptotically (e.g. Theorem 3: Õ((nL)^ω) field operations per NAND gate with ω < 2.3727, and it says it will \"view n as a fixed parameter\").",
+  "src": [],
+  "evidence": "Checked: read 2013-340 pages 3, 4, 9 and 12 (page 12 image: \"We will brush such issues under the rug and view n as a fixed parameter\"; Theorem 3 is asymptotic only). grep over 2013-340 for 80-bit / 128-bit / 'security level' / 2^{80} / timing / implementation terms finds nothing but a bibliography title and 'Concretely, it suffices to take m > 2n log q'. grep over all 45 papers for lines mentioning GSW together with '80-bit', 'lattice dimension' or a numeric n finds only an unrelated CHIMERA (2018-758) TRGSW external-product timing, not parameters attributed to the GSW paper."
+ },
+ {
+  "id": "NB1",
+  "kind": "fact",
+  "q": "In Alperin-Sheriff and Peikert's \"Faster Bootstrapping with Polynomial Error\", what total runtime in bit operations do the authors state for their bootstrapping algorithm when it is instantiated with a GSW scheme based on ring-LWE?",
+  "a": "Quasi-quadratic: Õ(λ^2) bit operations in total, since each homomorphic operation on ring-LWE-based GSW costs only Õ(λ) bit operations and the method needs Õ(λ) such operations.",
+  "src": [
+   [
+    "2014-094",
+    3
+   ]
+  ],
+  "evidence": "\"When instantiated with a GSW scheme based on ring-LWE [LPR10], in which the cost of each homomorphic operation is only Õ(λ) bit operations, the total runtime of our algorithm is a respectable Õ(λ^2) bit operations.\""
+ },
+ {
+  "id": "NB2",
+  "kind": "table",
+  "q": "In Halevi and Shoup's \"Bootstrapping for HElib\", the table of thin-bootstrapping experiments on plaintext spaces other than GF(2) includes a run with cyclotomic index m = 45551 and plaintext space GF(17). What total recryption time and amortized time are listed for that run?",
+  "a": "Total recryption time 66 seconds and amortized time 2.1 milliseconds (m = 45551 = 41·11·101, GF(17), 1000 slots, 32 usable levels).",
+  "src": [
+   [
+    "2014-873",
+    33
+   ]
+  ],
+  "evidence": "Table 4 (\"Experimental results with other plaintext spaces — thin bootstrapping\"), column m = 45551 = 41·11·101, plaintext space GF(17): \"usable levels 32\", \"total recrypt (sec) 66\", \"amortized time (ms) 2.1\"."
+ },
+ {
+  "id": "NB3",
+  "kind": "cross",
+  "q": "Chen and Han's \"Homomorphic Lower Digits Removal and Improved FHE Bootstrapping\" tabulates the asymptotic depth of the digit extraction step for their BGV method and for their FV method. What are those two depths, and what does Geelen and Vercauteren's \"Bootstrapping for BGV and BFV Revisited\" say about the resulting claim that FV/BFV is cheaper to bootstrap than BGV?",
+  "a": "Chen and Han give depth log(t) + log(h) for their BGV method versus log log(t) + log(h) for FV (t = p^r the plaintext modulus, h the 1-norm of the secret key), suggesting FV is more efficient. Geelen and Vercauteren call that claim erroneous: their unified analysis shows BGV and BFV bootstrapping are equivalent in time complexity (identical complexity).",
+  "src": [
+   [
+    "2018-067",
+    15
+   ],
+   [
+    "2022-1363",
+    3
+   ]
+  ],
+  "evidence": "2018-067 p15, Table 2: \"This work (BGV) | log(t) + log(h)\"; \"This work (FV) | log log(t) + log(h)\"; \"Here h = ||s||_1 is the 1-norm of the secret key, and t = p^r is the plaintext modulus.\" 2022-1363 p3: \"our analysis unifies bootstrapping for BGV and BFV, and as a result, shows their equivalence in time complexity. This adjusts the erroneous claim of Chen and Han [8] who state that BFV has a more efficient bootstrapping procedure than BGV.\""
+ },
+ {
+  "id": "NB4",
+  "kind": "wrong-words",
+  "q": "In Al Badawi and Polyakov's introductory overview from Duality Technologies comparing the ways of refreshing noisy encrypted data, the authors mention in passing how much quicker things got when other teams ran the work on graphics cards. What two improvement factors do they quote, and for which schemes?",
+  "a": "A 26x speed-up for CGGI (cuFHE, by executing many gates in parallel on a GPU) and a 100x speed-up for CKKS bootstrapping.",
+  "src": [
+   [
+    "2023-149",
+    7
+   ]
+  ],
+  "evidence": "\"For instance, cuFHE achieved a 26x speed-up for CGGI by executing many gates in parallel on a GPU [DS15] and [JKA+21] achieved a speed-up of 100x for CKKS bootstrapping.\""
+ },
+ {
+  "id": "NB5",
+  "kind": "absent",
+  "q": "In Lee, Micciancio, Kim, Choi, Deryabin, Eom and Yoo's \"Efficient FHEW Bootstrapping with Small Evaluation Keys, and Applications to Threshold Homomorphic Encryption\", what measured NAND-gate bootstrapping runtime (in milliseconds) do the authors report for their threshold scheme when several parties jointly generate the evaluation keys?",
+  "a": "Not in the library. The paper only measures the single-key setting (80.1 ms and a 12.67 MB blind rotation key for its Alg. 7 on parameter set 128_Ours/AP) and treats the threshold scheme analytically, arguing that the number of participants does not affect asymptotic complexity or key size but that larger parameters are needed in practice.",
+  "src": [],
+  "evidence": "Checked 2022-198 Section 5.2 runtime results (p21-22: Table 4 lists only four single-key rows, 128_Ours/AP Alg. 7 80.1 ms / 12.67 MB, AP 127.8 ms, GINX* 89.7 ms, GINX 84.1 ms) and Section 6 on threshold HE (p22-24: only key-generation protocol, complexity and error-variance analysis; \"the number of participants does not affect asymptotic computational complexity and key size ... In practice, a larger parameter is required due to larger error introduced by distributed key generation\"; no timings). grep of 2022-198 for runtime/timing/ms/seconds finds nothing outside Section 5; grep -il over the whole library for 'distributed generation' / 'distributed ... key generation' hits only 2022-198, and the other papers citing this work (2023-149 p4, 2024-463, 2022-1602) give no threshold timings."
+ },
+ {
+  "id": "NC1",
+  "kind": "equation",
+  "q": "In \"A Full RNS Variant of Approximate Homomorphic Encryption\" (Cheon, Han, Kim, Kim, Song), how is each output residue b^(j) computed in the approximate modulus reduction algorithm (ModDown from basis D to basis C), given the input residues b~ and the fast-conversion outputs a~?",
+  "a": "For 0 <= j < l: b^(j) = (prod_{i=0}^{k-1} p_i)^{-1} * (b~^(k+j) - a~^(j)) (mod q_j), where (a~^(0),...,a~^(l-1)) = Conv_{B->C}(b~^(0),...,b~^(k-1)); i.e. b^(j) = P^{-1} * (b~^(k+j) - a~^(j)) mod q_j.",
+  "src": [
+   [
+    "2018-931",
+    9
+   ]
+  ],
+  "evidence": "Algorithm 2 Approximate Modulus Reduction, line 4: \"b^{(j)} = (\\prod_{i=0}^{k-1} p_i)^{-1} \\cdot (\\tilde{b}^{(k+j)} - \\tilde{a}^{(j)}) (mod q_j).\" and below: \"The approximate modulus reduction algorithm needs to compute b^{(j)} = P^{-1} \\cdot (\\tilde{b}^{(k+j)} - \\tilde{a}^{(j)}) (mod q_j) for 0 <= j < \\ell\""
+ },
+ {
+  "id": "NC2",
+  "kind": "table",
+  "q": "In \"Bootstrapping Small Integers With CKKS\" (Bae, Kim, Stehle, Suvanto), in the table reporting look-up-table evaluation performance for various numbers of input/output bits, how long does the interpolation step take for 10-bit inputs/outputs, and what is the total look-up table evaluation time in that column?",
+  "a": "For 10 bits the interpolation time is 31.1 seconds and the total look-up table evaluation time is 50.3 seconds.",
+  "src": [
+   [
+    "2024-1637",
+    27
+   ]
+  ],
+  "evidence": "Table 4 (\"Performance evaluation for look-up-tables with various numbers of input/output bits\"), column 10: \"Interpolation time (sec) ... 31.1\"; \"Total time for look-up table evaluation (sec) ... 50.3\"."
+ },
+ {
+  "id": "NC3",
+  "kind": "cross",
+  "q": "Han and Ki (\"Better Bootstrapping for Approximate Homomorphic Encryption\") give a security estimate for their larger bootstrapping parameter set (N = 65536, log Q + log P = 1452). What security level do they state, and what security level do Bossuat, Mouchet, Troncoso-Pastoriza and Hubaux (\"Efficient Bootstrapping for Approximate Homomorphic Encryption with Non-Sparse Keys\") assign to that same parameter set in their parameter comparison table?",
+  "a": "Han and Ki list a security of 127.2 bits for Param 2 (N = 65536, log Q + log P = 1452); Bossuat et al. list the same set (N = 2^16, log(QP) = 1452, h = 64) with lambda < 100.",
+  "src": [
+   [
+    "2019-688",
+    22
+   ],
+   [
+    "2020-1203",
+    27
+   ]
+  ],
+  "evidence": "2019-688 Table 6 (Parameter sets): \"Param 2 | 27 | 7 | 65536 | 1270 | 1452 | 127.2\" (columns L, dnum, N, log Q, log Q + log P, Security). 2020-1203 Table 6 (Bootstrapping Parameters), row [19] under N = 2^16: \"1452 | 64 | < 100\" (columns log(QP), h, lambda)."
+ },
+ {
+  "id": "NC4",
+  "kind": "wrong-words",
+  "q": "In the PEGASUS paper (Lu, Huang, Hong, Ma, Qu), the authors note that their small secret has entries in {-1, 0, 1} whereas CHIMERA restricts it to zeros and ones. By what factor do they say their function-table step would speed up if they made the same restriction as CHIMERA?",
+  "a": "By a factor of 2 (the LUT evaluation would be accelerated by 2x with a binary secret key).",
+  "src": [
+   [
+    "2020-1606",
+    13
+   ]
+  ],
+  "evidence": "\"This enables us to use a ternary secret whose security is more well studied than the binary secret used in CHIMERA. Note that, if we use a binary secret key s as the CHIMERA does, the performance of our LUT evaluation would be accelerated by 2x.\""
+ },
+ {
+  "id": "NC5",
+  "kind": "absent",
+  "q": "In the CHIMERA paper (Boura, Gama, Georgieva, Jetchev), the implementation section lists an evaluation of the non-linear function log|x| on 1024 slots in parallel during the HEAAN bootstrapping. What running time do the authors report for that evaluation?",
+  "a": "Not in the library. The paper lists that evaluation (log|x| on 1024 slots during HEAAN bootstrapping, versus traditional bootstrapping followed by a Taylor approximation) as implemented but gives no timing for it; it gives timings only for the other items (32 s + 7 s for the bootstrapped sigmoid, 80 ms external product, 160 ms TRLWE internal product).",
+  "src": [],
+  "evidence": "Checked 2018-758 Section 5 (PDF pages 26-27, page image of p. 27 viewed): the bullet \"Evaluation of the non-linear function log|x| on 1024 slots in parallel during the bootstrapping for HEAAN (Algorithm 4), versus the traditional bootstrapping followed by a Taylor approximation.\" has no time. Grep over all 45 papers: 'log |x|' and '1024 slots' occur only on 2018-758 p027; other papers mentioning CHIMERA (2020-1606, 2021-729, 2022-1602, 2022-198, 2024-1637, 2014-873) give no such timing (2020-1606 only benchmarks CHIMERA key-switching and LUT)."
+ },
+ {
+  "id": "ND1",
+  "kind": "fact",
+  "q": "In the paper \"Privacy-Preserving Machine Learning with Fully Homomorphic Encryption for Deep Neural Network\" (Joon-Woo Lee et al., the ResNet-20 over RNS-CKKS work), how much memory did the simulation of the encrypted ResNet-20 require, and on what machine was it run?",
+  "a": "The simulation required 172GB of memory; it ran on a dual Intel Xeon Platinum 8280 CPU (112 cores) machine with 512GB of memory.",
+  "src": [
+   [
+    "2021-783",
+    18
+   ]
+  ],
+  "evidence": "\"Our simulation environment is a dual Intel Xeon Platinum 8280 CPU (112 cores) with 512GB memory. ... The required memory for this simulation is 172GB.\" (Section 6.1)"
+ },
+ {
+  "id": "ND2",
+  "kind": "equation",
+  "q": "In \"On the concrete hardness of Learning with Errors\" by Albrecht, Player and Scott, how are the modulus q and the noise rate alpha set for the \"FHE\" example parameter family, given the dimension n and the multiplicative depth L?",
+  "a": "q = 2^{16.5·L + 5.4} · 8^{2L−3} · n^L and α = 3.2·√(2π)/q (inspired by the parameters of [GHS12c]), with a binary secret s_(i) ←$ {0,1}.",
+  "src": [
+   [
+    "2015-046",
+    34
+   ]
+  ],
+  "evidence": "\"FHE: Given n and the multiplicative depth L we set q = 2^{16.5·L+5.4} · 8^{2L−3} · n^L and α = 3.2√(2π)/q inspired by parameters suggested in [GHS12c]. We always assume s_(i) ←$ {0,1} ...\" (Section 7, Examples)"
+ },
+ {
+  "id": "ND3",
+  "kind": "table",
+  "q": "In Chillotti, Joye and Paillier's \"Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks\", the table of performance results over encrypted data lists run-times per network, parameter set and machine. What is the run-time of the depth-100 network NN-100 at 128-bit security (parameter set III) on the GPU-equipped AWS machine (AWS2), and what accuracy is reported for that row?",
+  "a": "37.65 s, with an accuracy of 83.0 %.",
+  "src": [
+   [
+    "2021-091",
+    11
+   ]
+  ],
+  "evidence": "Table 2(b) \"Results over encrypted data\", 128-bit security row: \"NN-100 (III) 481.61 s 81.47 s 37.65 s 83.0 %\" (columns PC, AWS, AWS2, Accuracy); AWS2 is defined on the same page as the AWS machine \"but with 8 NVIDIA A100 Tensor Core GPUs\"."
+ },
+ {
+  "id": "ND4",
+  "kind": "wrong-words",
+  "q": "Peikert's survey of ten years of lattice-based cryptography describes a quantity measuring how much Gaussian \"blur\" is needed to wash out essentially all of a lattice's discrete structure. What upper bound does it quote, credited to Banaszczyk and to Micciancio-Regev, on this quantity for error tolerance 2^{-n}, in terms of the shortest nonzero vector of the dual lattice?",
+  "a": "For any full-rank lattice L in R^n, η_{2^{-n}}(L) ≤ √n / λ_1(L*), i.e. the smoothing parameter is at most the square root of n divided by the minimum distance of the dual lattice (Theorem 2.3.1).",
+  "src": [
+   [
+    "2015-939",
+    11
+   ]
+  ],
+  "evidence": "\"Theorem 2.3.1 ([Ban93, MR04]). For any full-rank lattice L ⊆ R^n, we have η_{2^{-n}}(L) ≤ √n/λ_1(L*).\" (Section 2.3, paragraph 'Smoothing parameter')"
+ },
+ {
+  "id": "ND5",
+  "kind": "absent",
+  "q": "In Chillotti, Joye and Paillier's \"Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks\", what gadget decomposition base B and number of levels ℓ were used for the bootstrapping keys in the 128-bit parameter set (III) of the MNIST experiments?",
+  "a": "Not in the library. The paper's table of cryptographic parameters gives only (k, N, σ) for GLWE and (n, σ) for LWE (for set III: k=1, N=4096, σ=2^-62, n=938, σ=2^-23) and the word size Ω = 64 bits; B and ℓ appear only as symbolic parameters of the gadget decomposition.",
+  "src": [],
+  "evidence": "Read 2021-091 pages 10-11 (Section 6, Tables 1 and 2) and grepped all 28 pages for 'decompos', 'B =', 'ell =': the base and level count are only symbolic (p006 Section 3.3, p014 appendix 'B := B_κS and ℓ := ℓ_κS'), never numeric. Grepped the whole library for NN-20/NN-50/NN-100: only 2021-091 (p010-011) and 2021-1402 (p005-006) mention these experiments, and 2021-1402 gives only run-times, no decomposition parameters."
+ },
+ {
+  "id": "NE1",
+  "kind": "fact",
+  "q": "In the SoK on private transformer inference by Kei and Chow (\"SoK: Private Transformer Inference Across Systems, Models, and Cryptography\"), what security concern is reported about Euston's SVD-based lightweight client-side design, and how does the SoK assess its practical impact?",
+  "a": "The SoK says a public preprint argues that the SVD-based representation leaks the mask subspace, potentially allowing the server to recover private inputs from the plaintext matrices U and V. It adds that the attack has not been independently validated, so its practical impact remains unclear.",
+  "src": [
+   [
+    "2026-2005",
+    5
+   ]
+  ],
+  "evidence": "\"The efficiency gain [40] assumes that transmitting U and V in plaintext hides the masked input. A public preprint [41] argues that the SVD-based representation leaks the mask subspace, potentially allowing the server to recover private inputs from U and V. As the attack has not been independently validated, its practical impact remains unclear.\""
+ },
+ {
+  "id": "NE2",
+  "kind": "equation",
+  "q": "In the Powerformer paper (Park, Lee and Lee), how is the Batch Power-Max (BPMax) function that replaces softmax defined, and what replaces its denominator at inference time?",
+  "a": "BPMax(x) = (x+c)^p / max_i \\sum_l (x_{i,j,k,l}+c)^p, which becomes (x+c)^p / R_d: the denominator is computed per batch during training and at inference is replaced by a fixed constant R_d computed in advance.",
+  "src": [
+   [
+    "2024-1429",
+    3
+   ]
+  ],
+  "evidence": "\"BPMax(x) = (x+c)^p / max_i \\sum_l (x_{i,j,k,l}+c)^p \\rightarrow (x+c)^p / R_d. During training, the denominator is computed per batch; during inference, it is replaced with a fixed constant R_d computed in advance.\""
+ },
+ {
+  "id": "NE3",
+  "kind": "table",
+  "q": "In the runtime breakdown table (amortized over 256 inputs) of \"Bootstrapping is All You Need: Secure Transformer Inference via Improved CKKS Functional Bootstrapping\" (Xiao et al.), how long does the GELU step E = GELU(D·W_1 + b_1) take in the authors' framework and in MOAI?",
+  "a": "141.1 s in the authors' framework versus 43.4 s in MOAI; it is the only step where their framework is slower than MOAI.",
+  "src": [
+   [
+    "2026-1255",
+    13
+   ],
+   [
+    "2026-1255",
+    12
+   ]
+  ],
+  "evidence": "Table 4 row \"E = GELU(D·W_1 + b_1) | R^{128x768} x R^{768x3072} | Ours: 3 -> 21 -> 3, 141.1 | MOAI: 10 -> 2, 43.4\"; page 12: \"The only operation that is slower in our framework is E = GELU(D · W_1 + b_1).\""
+ },
+ {
+  "id": "NE4",
+  "kind": "cross",
+  "q": "Euston (Gao et al.) and \"Bootstrapping is All You Need\" (Xiao et al.) both use CKKS with ring dimension N = 2^16 at 128-bit security. What modulus size and depth/level budget does each implementation state, and how much of that budget is taken by bootstrapping?",
+  "a": "Euston uses a 1763-bit composite modulus with a multiplicative depth of 35 layers, of which 14 are for bootstrapping. Bootstrapping is All You Need uses a maximum modulus \\lceil \\log_2(QP) \\rceil \\approx 1707 bits with a maximum level budget of 24, of which functional bootstrapping (FBS) consumes 18 levels.",
+  "src": [
+   [
+    "2026-046",
+    11
+   ],
+   [
+    "2026-1255",
+    11
+   ]
+  ],
+  "evidence": "Euston p.11: \"the polynomial ring dimension is set to N = 2^{16}, and a 1763-bit composite modulus is employed, providing 128-bit practical security. We construct a computational architecture with a multiplicative depth of 35 layers, of which 14 layers are specifically optimized for bootstrapping.\" Xiao et al. p.11: \"We set the polynomial degree to N = 2^{16} ... To achieve 128-bit security, we set the maximum CKKS modulus \\lceil \\log_2(QP) \\rceil \\approx 1707 bits ... We configure the scheme with a maximum level budget of 24, with FBS consuming 18 levels.\""
+ },
+ {
+  "id": "NE5",
+  "kind": "absent",
+  "q": "What encrypted-inference accuracy does the framework of \"Bootstrapping is All You Need: Secure Transformer Inference via Improved CKKS Functional Bootstrapping\" (Xiao et al.) achieve on the QNLI dataset?",
+  "a": "Not in the library. The paper evaluates accuracy only on RTE, SST-2 and MRPC (encrypted accuracy 69.39, 92.43 and 85.78 respectively) and never reports QNLI.",
+  "src": [],
+  "evidence": "Read the evaluation section (PDF pages 11-13) of 2026-1255: accuracy table lists only RTE, SST-2, MRPC. grep -il 'qnli' over all of corpus/parsed hits only 2026-046 (Euston's own QNLI accuracy for Euston/NEXUS) and 2026-2005 (a dataset-coverage table column); no file of 2026-1255 contains 'QNLI', and the paper's title/authors appear in no other paper of the library, so no other paper reports its QNLI accuracy."
+ }
+]

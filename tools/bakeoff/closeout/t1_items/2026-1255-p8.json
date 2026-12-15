@@ -1,0 +1,105 @@
+{
+ "page": "2026-1255-p8",
+ "items": [
+  {
+   "n": 1,
+   "where": "Algorithm 1, Input line",
+   "truth": "The target function $f_T(x)$, interval $[\\alpha,\\beta]$, trigonometric degree $d$, tolerance $\\epsilon$, maximum iterations $K_{\\max}$"
+  },
+  {
+   "n": 2,
+   "where": "Algorithm 1, Output line",
+   "truth": "A trigonometric polynomial $p(x)$ and reference nodes $\\{x_j\\}_{j=0}^{k}$"
+  },
+  {
+   "n": 3,
+   "where": "Algorithm 1, lines 1-3",
+   "truth": "1: Set $k = 2d+1$ \\quad 2: Initialize reference nodes $\\{x_j^{(0)}\\}_{j=0}^{k}$ with $k+1$ equispaced nodes on $[\\alpha,\\beta]$ \\quad 3: for $i \\leftarrow 1$ to $K_{\\max}$ do"
+  },
+  {
+   "n": 4,
+   "where": "Algorithm 1, line 4, displayed linear system (in braces)",
+   "truth": "\\left\\{ \\begin{array}{c} c_0^{(i)} + \\sum_{m=1}^{d} \\left( a_m^{(i)} \\cos\\left(m\\eta x_j^{(i-1)}\\right) + b_m^{(i)} \\sin\\left(m\\eta x_j^{(i-1)}\\right) \\right) + (-1)^j \\rho^{(i)} = f_T\\left(x_j^{(i-1)}\\right) \\\\ j = 0, 1, \\ldots, k \\end{array} \\right\\}"
+  },
+  {
+   "n": 5,
+   "where": "Algorithm 1, line 4, text after the system",
+   "truth": "to obtain $\\{c_0^{(i)}, a_1^{(i)}, b_1^{(i)}, \\ldots, a_d^{(i)}, b_d^{(i)}\\}$ and $\\rho^{(i)}$"
+  },
+  {
+   "n": 6,
+   "where": "Algorithm 1, line 5",
+   "truth": "Define $p^{(i)}(x) = c_0^{(i)} + \\sum_{m=1}^{d} \\left( a_m^{(i)} \\cos(m\\eta x) + b_m^{(i)} \\sin(m\\eta x) \\right)$ and $e^{(i)}(x) = f_T(x) - p^{(i)}(x)$"
+  },
+  {
+   "n": 7,
+   "where": "Algorithm 1, lines 6-7",
+   "truth": "6: Locate local extrema of $e^{(i)}(x)$ on $[\\alpha,\\beta]$ \\quad 7: Select $k+1$ extremum candidates $\\{x'_j\\}_{j=0}^{k}$ such that $e^{(i)}(x'_j)$ alternates in sign"
+  },
+  {
+   "n": 8,
+   "where": "Algorithm 1, line 8",
+   "truth": "if $i > 1$ and $\\left| \\rho^{(i)} - \\rho^{(i-1)} \\right| < \\epsilon$ then"
+  },
+  {
+   "n": 9,
+   "where": "Algorithm 1, lines 11 and 13",
+   "truth": "11: Update reference nodes: $\\{x_j^{(i)}\\}_{j=0}^{k} \\leftarrow \\{x'_j\\}_{j=0}^{k}$ \\quad 13: return $p^{(i)}(x)$ and $\\{x_j^{(i)}\\}_{j=0}^{k}$"
+  },
+  {
+   "n": 10,
+   "where": "left column, 2nd paragraph (inline)",
+   "truth": "the fused matrix $\\mathbf{W} \\cdot \\mathbf{U}_0^{\\top}$ no longer preserves the sparse FFT structure ... the decomposition of $\\mathbf{U}_0^{\\top}$. Concretely, let $B = n/n'$ and"
+  },
+  {
+   "n": 11,
+   "where": "left column, 1st displayed equation",
+   "truth": "\\widetilde{\\mathbf{x}} = \\mathsf{ILPack}(\\mathbf{x}^{(0)}, \\mathbf{x}^{(1)}, \\ldots, \\mathbf{x}^{(B-1)});"
+  },
+  {
+   "n": 12,
+   "where": "left column, text after 1st display",
+   "truth": "given $\\mathbf{W} \\in \\mathbb{R}^{n' \\times n'}$, the ``\\emph{row-packing $\\times$ plaintext}'' routine (cf. Section 2.5) computes:"
+  },
+  {
+   "n": 13,
+   "where": "left column, 2nd displayed equation (two lines)",
+   "truth": "\\widetilde{\\mathbf{x}} \\cdot \\tau(\\mathbf{W}) = \\widetilde{\\mathbf{x}} \\cdot (\\mathbf{W} \\otimes \\mathbf{I}_B) = \\mathsf{ILPack}(\\mathbf{x}^{(0)} \\cdot \\mathbf{W}, \\ldots, \\mathbf{x}^{(B-1)} \\cdot \\mathbf{W}),"
+  },
+  {
+   "n": 14,
+   "where": "left column, displayed equation with underbraces",
+   "truth": "\\mathbf{U}_0^{\\top} = \\underbrace{\\mathbf{M}_1 \\cdots \\mathbf{M}_{\\log B}}_{\\mathbf{S}_0} \\underbrace{\\mathbf{M}_{\\log B+1} \\cdots \\mathbf{M}_{\\log n}}_{\\mathbf{S}_1} = \\mathbf{S}_0 \\cdot \\mathbf{S}_1."
+  },
+  {
+   "n": 15,
+   "where": "left column, displayed equation after 'As shown in Section 3.1 of [29]'",
+   "truth": "\\mathbf{S}_0 = \\mathbf{I}_{n'} \\otimes \\mathbf{L}_B, \\text{ where } \\mathbf{L}_B \\in \\mathbb{R}^{B \\times B},"
+  },
+  {
+   "n": 16,
+   "where": "left column, offsets display, and right column top offsets display",
+   "truth": "$-(B-1),\\ \\ldots,\\ -1,\\ 0,\\ 1,\\ \\ldots,\\ B-1.$ \\quad and \\quad $0,\\ B,\\ 2B,\\ \\ldots,\\ (n'-1)B.$"
+  },
+  {
+   "n": 17,
+   "where": "right column, 1st three-line displayed equation",
+   "truth": "\\tau(\\mathbf{W}) \\cdot \\mathbf{S}_0 = (\\mathbf{W} \\otimes \\mathbf{I}_B) \\cdot (\\mathbf{I}_{n'} \\otimes \\mathbf{L}_B) = (\\mathbf{W} \\cdot \\mathbf{I}_{n'}) \\otimes (\\mathbf{I}_B \\cdot \\mathbf{L}_B) = \\mathbf{W} \\otimes \\mathbf{L}_B"
+  },
+  {
+   "n": 18,
+   "where": "right column, 2nd three-line displayed equation (after 'and') and the 'hence' equation",
+   "truth": "\\mathbf{S}_0 \\cdot \\tau(\\mathbf{W}) = (\\mathbf{I}_{n'} \\otimes \\mathbf{L}_B) \\cdot (\\mathbf{W} \\otimes \\mathbf{I}_B) = (\\mathbf{I}_{n'} \\cdot \\mathbf{W}) \\otimes (\\mathbf{L}_B \\cdot \\mathbf{I}_B) = \\mathbf{W} \\otimes \\mathbf{L}_B \\quad\\text{hence,}\\quad \\tau(\\mathbf{W}) \\cdot \\mathbf{S}_0 = \\mathbf{S}_0 \\cdot \\tau(\\mathbf{W})."
+  },
+  {
+   "n": 19,
+   "where": "right column, displayed equation after 'rewrite the fused transformation as:'",
+   "truth": "\\widetilde{\\mathbf{x}} \\cdot \\tau(\\mathbf{W}) \\cdot \\mathbf{U}_0^{\\top} = \\widetilde{\\mathbf{x}} \\cdot \\tau(\\mathbf{W}) \\cdot \\left(\\mathbf{S}_0 \\cdot \\mathbf{S}_1\\right) = \\widetilde{\\mathbf{x}} \\cdot \\mathbf{S}_0 \\cdot \\left(\\tau(\\mathbf{W}) \\cdot \\mathbf{S}_1\\right)."
+  },
+  {
+   "n": 20,
+   "where": "right column, last paragraph and last displayed equation",
+   "truth": "our functional S2C requires $O(n' + B)$ ciphertext-plaintext multiplications and $O(\\sqrt{n'} + \\sqrt{B})$ rotations, while consuming 2 levels. ... $\\mathsf{S2C}(\\widetilde{\\mathbf{x}}) = \\widetilde{\\mathbf{x}} \\cdot \\mathbf{U}_0^{\\top} = \\widetilde{\\mathbf{x}} \\cdot \\mathbf{S}_0 \\cdot \\mathbf{S}_1,$"
+  }
+ ]
+}

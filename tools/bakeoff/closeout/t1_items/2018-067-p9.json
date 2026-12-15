@@ -1,0 +1,105 @@
+{
+ "page": "2018-067-p9",
+ "items": [
+  {
+   "n": 1,
+   "where": "Claim, first line",
+   "truth": "f(x) has p-integral coefficients and a(m)\\binom{x}{m} is multiple of p^e for all x\\in\\mathbb{Z}"
+  },
+  {
+   "n": 2,
+   "where": "Claim, second line",
+   "truth": "when m>(e-1)(p-1)+1."
+  },
+  {
+   "n": 3,
+   "where": "1st displayed equation (after 'If we rewrite the equation 1,')",
+   "truth": "\\hat{f}(x)=p\\sum_{j=1}^{\\infty}F_{j\\cdot p}(x)=p\\sum_{j=1}^{\\infty}\\left(\\sum_{i=0}^{\\infty}(-1)^i\\binom{jp+i-1}{i}\\binom{x}{jp+i}\\right)."
+  },
+  {
+   "n": 4,
+   "where": "Sentence before 2nd displayed equation",
+   "truth": "By replacing the $jp+i$ to $m$, we arrive at the following equation:"
+  },
+  {
+   "n": 5,
+   "where": "2nd displayed equation",
+   "truth": "a(m)=p\\sum_{k=1}^{\\infty}(-1)^{m-kp}\\binom{m-1}{m-kp}."
+  },
+  {
+   "n": 6,
+   "where": "Paragraph 'In the equation, we can notice that the term'",
+   "truth": "(-1)^{m-kp}\\binom{m-1}{m-kp}"
+  },
+  {
+   "n": 7,
+   "where": "Same paragraph, 'is the coefficient of ... in the Taylor expansion of ...'",
+   "truth": "X^{m-pk} in the Taylor expansion of (1+X)^{-kp}"
+  },
+  {
+   "n": 8,
+   "where": "Same paragraph, last line",
+   "truth": "coefficient of X^m in the Taylor expansion of \\sum_{k=1}^{\\infty}pX^{kp}(1+X)^{-kp}."
+  },
+  {
+   "n": 9,
+   "where": "3rd displayed equation",
+   "truth": "\\sum_{k=1}^{\\infty}pX^{kp}(1+X)^{-kp}=p\\sum_{k=1}^{\\infty}(\\frac{X}{X+1})^{kp}=p\\frac{(1+X)^p}{(1+X)^p-X^p}"
+  },
+  {
+   "n": 10,
+   "where": "Sentence before 4th displayed equation (prose)",
+   "truth": "We can get a $m$-th coefficient of Taylor expansion from following equation:"
+  },
+  {
+   "n": 11,
+   "where": "4th displayed equation",
+   "truth": "p\\frac{(1+X)^p}{(1+X)^p-X^p}=p\\frac{(1+X)^p}{1+B(X)}=p(1+X)^p(1-B(X)+B(X)^2-\\cdots)."
+  },
+  {
+   "n": 12,
+   "where": "Paragraph starting 'Because'",
+   "truth": "Because B(X) is multiple of pX, the coefficient of X^m can be obtained from a finite number of powers of B(X). We can also find out the degree of B(X) is p-1, so"
+  },
+  {
+   "n": 13,
+   "where": "5th displayed equation (Deg)",
+   "truth": "\\mathsf{Deg}(p(1+X)^p(1-B(X)+\\cdots+(-1)^{(e-2)}B(X)^{(e-2)}))=(e-1)(p-1)+1."
+  },
+  {
+   "n": 14,
+   "where": "Sentence starting 'Hence these terms'",
+   "truth": "Hence these terms do not contribute to X^m. This means that a(m) is m-th coefficient of"
+  },
+  {
+   "n": 15,
+   "where": "6th displayed equation",
+   "truth": "p(1+X)^pB(X)^{e-1}\\sum_{i=0}^{\\infty}(-1)^iB(X)^i"
+  },
+  {
+   "n": 16,
+   "where": "Line after 6th displayed equation",
+   "truth": "which is multiple of p^e (since B(X) is multiple of p)."
+  },
+  {
+   "n": 17,
+   "where": "Paragraph 'By the claim above', first sentence",
+   "truth": "the p-adic valuation of a(m) is larger than \\frac{m}{p-1} and it is trivial that the p-adic valuation of m! is less than \\frac{m}{p-1}."
+  },
+  {
+   "n": 18,
+   "where": "Same paragraph, 'Indeed, we proved that'",
+   "truth": "a(m)\\binom{x}{m} is multiple of p^n for any integer when m>(e-1)(p-1)+1."
+  },
+  {
+   "n": 19,
+   "where": "Same paragraph, last sentence",
+   "truth": "\\hat{f}(x)=f(x)\\bmod p^e for all x\\in\\mathbb{Z}_{p^e}."
+  },
+  {
+   "n": 20,
+   "where": "Last paragraph",
+   "truth": "As a result, the degree (e-1)(p-1)+1 polynomial f(x) satisfies the conditions in lemma for the least residue system. For balanced residue system, we can just replace f(x) by f(x+(p-1)/2)."
+  }
+ ]
+}

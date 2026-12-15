@@ -1,0 +1,95 @@
+{
+ "page": "2020-1533-p22",
+ "items": [
+  {
+   "n": 1,
+   "where": "Table 2 title and library header row",
+   "truth": "Attack applied to HEAAN, PALISADE, SEAL, HElib ; HEAAN | PALISADE | SEAL | HElib"
+  },
+  {
+   "n": 2,
+   "where": "Table 2 second header row",
+   "truth": "$\\Delta_0$ | $B$ | $d = 5$ | $d = 10$ | $d = 5$ | $d = 10$ | $d = 5$ | $d = 10$ | $d = 5$ | $d = 10$"
+  },
+  {
+   "n": 3,
+   "where": "Table 2 row Logistic, $2^{30}$, B=1",
+   "truth": "Logistic | $2^{30}$ | 1 | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$"
+  },
+  {
+   "n": 4,
+   "where": "Table 2 row Logistic, $2^{40}$, B=1",
+   "truth": "$2^{40}$ | 1 | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | 3.1 | 6.7"
+  },
+  {
+   "n": 5,
+   "where": "Table 2 row Logistic, $2^{50}$, B=1",
+   "truth": "$2^{50}$ | 1 | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | 8.2 | 8.2"
+  },
+  {
+   "n": 6,
+   "where": "Table 2 rows Exponential, $2^{30}$, B=1 / 2 / 8",
+   "truth": "B=1: $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ ; B=2: $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | n/a | n/a ; B=8: $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | n/a | n/a"
+  },
+  {
+   "n": 7,
+   "where": "Table 2 row Exponential, $2^{40}$, B=1",
+   "truth": "$2^{40}$ | 1 | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | 1.9 | 8.2"
+  },
+  {
+   "n": 8,
+   "where": "Table 2 rows Exponential, $2^{40}$, B=2 / 8",
+   "truth": "B=2: $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | n/a | n/a ; B=8: $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | n/a | n/a"
+  },
+  {
+   "n": 9,
+   "where": "Table 2 row Exponential, $2^{50}$, B=1",
+   "truth": "$2^{50}$ | 1 | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | 8.1 | 8.2"
+  },
+  {
+   "n": 10,
+   "where": "Table 2 row Exponential, $2^{50}$, B=2",
+   "truth": "2 | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | $\\checkmark$ | n/a | n/a"
+  },
+  {
+   "n": 11,
+   "where": "Table 2 row Exponential, $2^{50}$, B=8",
+   "truth": "8 | 7.6 | 15.2 | 8.1 | 18.2 | 2.2 | 4.3 | n/a | n/a"
+  },
+  {
+   "n": 12,
+   "where": "Table 2 caption, 1st sentence",
+   "truth": "Table 2: The results of applying our attack to homomorphically computed logistic and exponential functions on random real numbers of magnitude $B \\in \\{1, 2, 8\\}$ packed into full $N/2 = 2^{15}$ slots, evaluated using their Maclaurin series of degree $d \\in \\{5, 10\\}$."
+  },
+  {
+   "n": 13,
+   "where": "Table 2 caption, 2nd sentence",
+   "truth": "For each parameter setting, we ran our experimental program 100 times for each library, and here ``$\\checkmark$'' indicates $\\mathsf{sk}$ was recovered in all these runs against a particular library."
+  },
+  {
+   "n": 14,
+   "where": "Table 2 caption, 3rd sentence",
+   "truth": "A few cells where a number is shown, correspond to extreme parameters when some runs failed to recover $\\mathsf{sk}$, and the number is the average $l_\\infty$ norm of the encoding error $\\varepsilon$ in these runs."
+  },
+  {
+   "n": 15,
+   "where": "bullet item (During rescaling)",
+   "truth": "During rescaling, RNS-HEAAN uses a power-of-2 rescaling factor, while the other libraries' rescaling factors are the primes or close to primes in the moduli chain. In particular, PALISADE optimizes the rescaling factors to reduce the errors and precision loss in many homomorphic operations [33]."
+  },
+  {
+   "n": 16,
+   "where": "paragraph 'PALISADE.', 1st sentence",
+   "truth": "In addition, PALISADE uses extended precision floating-point arithmetic in Decode, which has 64-bit precision on X86 CPUs."
+  },
+  {
+   "n": 17,
+   "where": "paragraph 'HElib.', 2nd sentence",
+   "truth": "It expects the input numbers to have magnitude at most 1 for optimal precisions."
+  },
+  {
+   "n": 18,
+   "where": "paragraph 'RNS-HEAAN.', 1st sentence",
+   "truth": "Looking back to RNS-HEAAN, its implementation of Decode introduces a small round-off error in a conversion from uint64_t to double."
+  }
+ ]
+}

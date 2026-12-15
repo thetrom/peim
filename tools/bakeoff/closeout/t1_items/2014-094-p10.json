@@ -1,0 +1,105 @@
+{
+ "page": "2014-094-p10",
+ "items": [
+  {
+   "n": 1,
+   "where": "Lemma 3.5, 1st sentence",
+   "truth": "Suppose $\\mathbf{C}_1, \\mathbf{C}_2$ are respectively designed to encrypt $\\mu_1, \\mu_2 \\in \\mathbb{Z}$ and have error vectors $\\mathbf{e}_1^t, \\mathbf{e}_2^t$."
+  },
+  {
+   "n": 2,
+   "where": "Lemma 3.5, 2nd sentence, first clause",
+   "truth": "Then $\\mathbf{C}_1 \\boxplus \\mathbf{C}_2$ has error vector $\\mathbf{e}_1^t + \\mathbf{e}_2^t$,"
+  },
+  {
+   "n": 3,
+   "where": "Lemma 3.5, 2nd sentence, second clause",
+   "truth": "and $\\mathbf{C}_1 \\boxdot \\mathbf{C}_2$ has error vector $\\mathbf{e}_1^t \\mathbf{X} + \\mu_1 \\mathbf{e}_2^t$, where $\\mathbf{X} \\leftarrow \\mathbf{G}^{-1}(\\mathbf{C}_2)$ is the matrix used in the evaluation of $\\boxdot$."
+  },
+  {
+   "n": 4,
+   "where": "Lemma 3.5, 3rd sentence",
+   "truth": "In particular, for any values of $\\mathbf{C}_i, \\mathbf{e}_i, \\mu_i$, the latter error vector is of the form $\\mathbf{e}^t + \\mu_1 \\mathbf{e}_2^t$, where the entries of $\\mathbf{e}$ are independent and subgaussian with parameter $O(\\|\\mathbf{e}_1\\|)$."
+  },
+  {
+   "n": 5,
+   "where": "paragraph 'Importantly, the error in', 1st clause",
+   "truth": "Importantly, the error in $\\mathbf{C}_1 \\boxdot \\mathbf{C}_2$ is quasi-additive and asymmetric with respect to the errors in $\\mathbf{C}_1, \\mathbf{C}_2$:"
+  },
+  {
+   "n": 6,
+   "where": "same paragraph, remainder",
+   "truth": "while the first error vector $\\mathbf{e}_1^t$ is multiplied by a short (subgaussian) matrix $\\mathbf{X}$, the second error vector $\\mathbf{e}_2^t$ is only multiplied by the (scalar) message $\\mu_1$, which we will ensure remains in $\\{0, 1\\}$."
+  },
+  {
+   "n": 7,
+   "where": "Proof of Lemma 3.5, opening line",
+   "truth": "The first claim is immediate, by linearity. For the second claim, because $\\mathbf{G} \\cdot \\mathbf{X} = \\mathbf{C}_2$ we have"
+  },
+  {
+   "n": 8,
+   "where": "Proof display, line 1",
+   "truth": "\\mathbf{s}^t (\\mathbf{C}_1 \\boxdot \\mathbf{C}_2) = \\mathbf{s}^t \\mathbf{C}_1 \\cdot \\mathbf{X}"
+  },
+  {
+   "n": 9,
+   "where": "Proof display, line 2",
+   "truth": "= (\\mathbf{e}_1^t + \\mu_1 \\cdot \\mathbf{s}^t \\mathbf{G}) \\mathbf{X}"
+  },
+  {
+   "n": 10,
+   "where": "Proof display, line 3",
+   "truth": "= \\mathbf{e}_1^t \\mathbf{X} + \\mu_1 (\\mathbf{e}_2^t + \\mu_2 \\cdot \\mathbf{s}^t \\mathbf{G})"
+  },
+  {
+   "n": 11,
+   "where": "Proof display, line 4",
+   "truth": "= (\\mathbf{e}_1^t \\mathbf{X} + \\mu_1 \\mathbf{e}_2^t) + \\mu_1 \\mu_2 \\cdot \\mathbf{s}^t \\mathbf{G}."
+  },
+  {
+   "n": 12,
+   "where": "paragraph 'As observed in [BV14]', 1st sentence",
+   "truth": "As observed in [BV14], the asymmetric noise growth allows for performing a long chain of homomorphic multiplications while only incurring a polynomial-factor error growth, because $\\boxdot$ is defined to be right associative."
+  },
+  {
+   "n": 13,
+   "where": "same paragraph, 2nd sentence",
+   "truth": "For convenience of analysis, in such a chain we always include the fixed ciphertext $\\mathbf{G}$, which is designed to encrypt $\\mu = 1$ and has zero error, as the rightmost ciphertext in the chain."
+  },
+  {
+   "n": 14,
+   "where": "same paragraph, final parenthesis",
+   "truth": "(In [BV14] a weaker independence guarantee was achieved by a separate “partial re-randomization” procedure, which requires additional public key material.)"
+  },
+  {
+   "n": 15,
+   "where": "Corollary 3.6, 1st sentence",
+   "truth": "Suppose that $\\mathbf{C}_i$ for $i \\in [k]$ are respectively designed to encrypt $\\mu_i \\in \\{0, \\pm 1\\}$ and have error vectors $\\mathbf{e}_i^t$."
+  },
+  {
+   "n": 16,
+   "where": "Corollary 3.6, displayed equation (large boxed-dot operator with subscript i in [k])",
+   "truth": "\\mathbf{C} \\leftarrow \\underset{i \\in [k]}{\\boxdot} \\mathbf{C}_i \\boxdot \\mathbf{G} = \\mathbf{C}_1 \\boxdot (\\mathbf{C}_2 \\boxdot (\\cdots (\\mathbf{C}_k \\boxdot \\mathbf{G}) \\cdots))"
+  },
+  {
+   "n": 17,
+   "where": "Corollary 3.6, text after display",
+   "truth": "has an error vector whose entries are mutually independent and subgaussian with parameter $O(\\|\\mathbf{e}\\|)$, where $\\mathbf{e}^t = (\\mathbf{e}_1^t, \\ldots, \\mathbf{e}_k^t) \\in \\mathbb{Z}^{kn\\ell}$ is the concatenation of the individual error vectors."
+  },
+  {
+   "n": 18,
+   "where": "Proof of Corollary 3.6",
+   "truth": "By Lemma 3.5, the error vector in $\\mathbf{C}$ is $\\sum_i \\mathbf{e}_i^t \\mathbf{X}_i$, where each $\\mathbf{e}_i^t \\mathbf{X}_i$ is a fresh independent vector that has mutually independent coordinates and is subgaussian with parameter $O(\\|\\mathbf{e}_i\\|)$. The claim then follows by Pythagorean additivity."
+  },
+  {
+   "n": 19,
+   "where": "Section heading",
+   "truth": "4 Homomomorphic Encryption for Symmetric Groups"
+  },
+  {
+   "n": 20,
+   "where": "Section 4, 1st paragraph (S_5, S_r, citations)",
+   "truth": "symmetric group $S_5$) with small additive noise growth; the use of $S_5$ comes from its essential role in Barrington’s theorem [Bar86]. ... a homomorphic cryptosystem for any symmetric group $S_r$."
+  }
+ ]
+}

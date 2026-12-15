@@ -1,0 +1,90 @@
+{
+ "page": "2022-1363-p22",
+ "items": [
+  {
+   "n": 1,
+   "where": "running header",
+   "truth": "22 R. Geelen and F. Vercauteren"
+  },
+  {
+   "n": 2,
+   "where": "1st paragraph, last line before the first display",
+   "truth": "of Chen and Han [8]. They use the special automorphism $\\tau_{n/2^i+1}$ that maps"
+  },
+  {
+   "n": 3,
+   "where": "1st displayed equation (unnumbered)",
+   "truth": "\\tau_{n/2^i+1} \\colon x^{2^i} \\mapsto -x^{2^i}."
+  },
+  {
+   "n": 4,
+   "where": "2nd paragraph, 1st line",
+   "truth": "That is, it negates the coefficients of $x^{2^i \\cdot k}$ for odd $k$"
+  },
+  {
+   "n": 5,
+   "where": "2nd paragraph, recursion",
+   "truth": "on input a plaintext $\\boldsymbol{\\alpha}_0$, we compute $\\boldsymbol{\\alpha}_{i+1} = \\boldsymbol{\\alpha}_i + \\tau_{n/2^i+1}(\\boldsymbol{\\alpha}_i)$ for $i < \\log_2(d)$"
+  },
+  {
+   "n": 6,
+   "where": "2nd paragraph, end of recursion",
+   "truth": "d \\cdot \\boldsymbol{\\alpha} = \\boldsymbol{\\alpha}_{\\log_2(d)}"
+  },
+  {
+   "n": 7,
+   "where": "2nd paragraph, compensating factor",
+   "truth": "of $d^{-1} \\pmod{p^e}$ in the subsequent linear transformation"
+  },
+  {
+   "n": 8,
+   "where": "Eq. (22)",
+   "truth": "\\boldsymbol{\\alpha} \\mapsto \\sum_{h \\in S} \\boldsymbol{\\kappa}_h \\cdot \\tau_h(\\boldsymbol{\\alpha}), \\quad (22)"
+  },
+  {
+   "n": 9,
+   "where": "paragraph after Eq. (22)",
+   "truth": "where the constants $\\boldsymbol{\\kappa}_h$ are computed by solving a system of linear equations based on $\\ell$ independent input-output pairs"
+  },
+  {
+   "n": 10,
+   "where": "paragraph 'Correctness.'",
+   "truth": "\\boldsymbol{\\kappa}_h = \\kappa_h(x)"
+  },
+  {
+   "n": 11,
+   "where": "Lemma 2 statement",
+   "truth": "Lemma 2. If the set $S$ is generated using the procedure from above, then the optimized coefficient-to-slot transformation for power-of-two cyclotomics can be expressed as Equation (22)."
+  },
+  {
+   "n": 12,
+   "where": "Proof, sentence before the display",
+   "truth": "First, note that the functionality of the inverse map is precisely opposite to Equation (20). Therefore, we have"
+  },
+  {
+   "n": 13,
+   "where": "displayed equation in Proof (unnumbered)",
+   "truth": "\\alpha(x) = \\sum_{j=0}^{\\ell-1} \\alpha_{dj} x^{dj} \\mapsto \\beta(x) = \\sum_{h \\in S} \\kappa_h(x) \\cdot \\tau_h(\\alpha(x)),"
+  },
+  {
+   "n": 14,
+   "where": "paragraph after that display, 1st line",
+   "truth": "where $\\beta(x)$ contains $(\\alpha_0, \\ldots, \\alpha_{d(\\ell-1)})$ in the slots"
+  },
+  {
+   "n": 15,
+   "where": "same paragraph, 2nd line",
+   "truth": "$\\kappa_h(x)$ by successively choosing $(\\alpha_0, \\ldots, \\alpha_{d(\\ell-1)})$ as each possible unit vector"
+  },
+  {
+   "n": 16,
+   "where": "final displayed matrix equation: left matrix",
+   "truth": "\\begin{bmatrix} \\zeta^{h_1 \\cdot 0} & \\ldots & \\zeta^{h_\\ell \\cdot 0} \\\\ \\vdots & \\ddots & \\vdots \\\\ \\zeta^{h_1 \\cdot d(\\ell-1)} & \\ldots & \\zeta^{h_\\ell \\cdot d(\\ell-1)} \\end{bmatrix}"
+  },
+  {
+   "n": 17,
+   "where": "final displayed matrix equation: unknown vector and right-hand side",
+   "truth": "\\begin{bmatrix} \\kappa_{h_1}(\\zeta) \\\\ \\vdots \\\\ \\kappa_{h_\\ell}(\\zeta) \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ \\vdots \\\\ 0 \\end{bmatrix},"
+  }
+ ]
+}
