@@ -1,9 +1,9 @@
 # ADR 0003: A paper library that grows: the ingestion pipeline
 
-- **Status:** Proposed 2026-12-15. Not in force until Hector accepts it. Builds on ADR 0002 (the three layers and its rules) and changes none of it. Points marked "open until closeout" are settled by the tests in [the closeout plan](../research/bakeoff-2026-12/closeout-plan.md).
+- **Status:** Proposed 2026-12-15, revised the same day with the closeout results. Not in force until Hector accepts it. Builds on ADR 0002 (the three layers and its rules) and changes none of it. Points that were "open until closeout" now carry the result of the test that settled them ([closeout results](../research/bakeoff-2026-12/closeout-results.md)).
 - **Decided by:** Claude, at Hector's request ("come up with an architecture and pipeline so that we can have this solid base", "I'll download more PDFs in the future").
 
-Figures marked [measured] were measured in the December bake-off ([research note](../research/bakeoff-2026-12/README.md)). Figures and design choices marked [ours] are our own reasoning or arithmetic and have not been tested.
+Figures marked [measured] were measured in the December bake-off ([research note](../research/bakeoff-2026-12/README.md)) or its closeout round. Figures and design choices marked [ours] are our own reasoning or arithmetic and have not been tested.
 
 ## Context
 
@@ -17,6 +17,37 @@ Three things the bake-off measured shape this design:
 2. **Automatic indexes were expensive and no better.** The graph index took about two GPU-hours and three million generated tokens for the same papers and scored lower with more unsupported statements [measured].
 3. **Three kinds of mistake appeared that storage can help prevent** [measured]: a reader error flowing into answers (the CKKS rounding bracket); the right paper in the wrong version (52 ms in the conference paper answered as 13 ms from the journal version); and a missed search reported as "the paper does not say".
 
+## The whole pipeline on one page
+
+```mermaid
+flowchart TD
+    H[Hector drops PDFs in the inbox] --> I[1 Intake: hash, skip duplicates, spot new versions]
+    I --> R[2 Render page images]
+    I --> T[3 Extract the PDF text layer]
+    R --> M[4 Read: MinerU on a GPU, minutes, once per paper]
+    M --> C[5 Check: no model. Flags pages to look at]
+    T --> C
+    C --> X[6 Add pages to the keyword index]
+    X --> P[7 Report to the Teacher thread]
+    subgraph Library on disk
+      S[(Source: PDF + page images)]
+      E[(Evidence: text layer + MinerU pages + flags)]
+      K[(Keyword index, rebuildable)]
+    end
+    R --> S
+    M --> E
+    T --> E
+    X --> K
+    Q[Hector asks the Teacher a question] --> A[Claude searches by keyword, reads pages]
+    K --> A
+    E --> A
+    A --> V[Before anything is recorded: compare with the page image]
+    S --> V
+    V --> N[Answer or note, citing paper, version and page]
+```
+
+In words. **Adding papers** is a batch job that uses no Claude tokens: ordinary code plus a small open reading model on a GPU for a few minutes. **Asking questions** uses Claude and no GPU: Claude searches the stored pages by keyword, reads the ones it needs, and checks what it copies against the page image. The two halves meet only at the files on disk.
+
 ## Decision
 
 ### 1. Who does what: a small model on a GPU reads, Claude answers
@@ -27,9 +58,19 @@ Three things the bake-off measured shape this design:
 | Search, read pages, check against the image, answer, write notes | Claude, in the Teacher's threads, using the search and read tools below | Every question |
 | Hash, render, extract the text layer, check, index | Ordinary code, no model | Every ingest |
 
-The small local answering model in the bake-off was a stand-in so that all seven candidates could be compared on equal terms. It is not part of the pipeline. Nothing in the pipeline calls a paid model API: the reader runs on open weights (Apache 2.0 on its model page, stored copy of 2026-12-09), and the answering model is the one Hector already talks to.
+The small local answering model in the first round was a stand-in so that all seven candidates could be compared on equal terms. It is not part of the pipeline. In the closeout round Claude, given the same three search tools, answered 50 of 50 questions correctly where the stand-in had managed 16 of 25 [measured]. Nothing in the pipeline calls a paid model API: the reader runs on open weights (Apache 2.0 on its model page, stored copy of 2026-12-09), and the answering model is the one Hector already talks to.
 
 Claude is deliberately not the reader. A general vision model was the fourth-best reader in stage 1, was the slowest by two orders of magnitude, and "repaired" a typo that is in the paper [measured, for Qwen3-VL-8B; Claude was not tested as a bulk reader]. Claude looking at one page image remains the checking step of ADR 0002 rule 1.
+
+**Which Claude model does what** [measured in the closeout round, 50 questions]:
+
+| Arrangement | Correct | Tokens per question | Use |
+| --- | --- | --- | --- |
+| The strong model searches and reads | 50 | about 45,000 for a first question, about 15,500 for each further one in the same thread | The default. Simplest, and nothing is handed between models. |
+| A cheap model finds pages, the strong model reads them | 50 | about 12,000 strong plus about 17,000 cheap | Optional. Use it in a long Teacher conversation, so that the searching stays out of the Teacher's own context and only the pages that mattered come back. The token saving on the strong model is modest. |
+| A cheap model searches, reads and answers | 48 | about 17,600 cheap | Not for anything that will be recorded. Its misses were a false "the paper does not say" and a rounding symbol copied wrongly from the transcription. Acceptable for "which papers mention X" look-ups. |
+
+The rule that follows: **a cheap model may find; the strong model reads and answers; nothing is recorded without the page-image check.** No Claude model of either size is used for ingestion.
 
 ### 2. One library folder, with files as the source of truth
 
@@ -69,13 +110,21 @@ Only `source.pdf` cannot be re-made. Everything else is derived from it by a rec
 | 2. Render | One image per page at 200 dpi, the setting the bake-off scored. | CPU |
 | 3. Text layer | `pdftotext -layout`, one file per page. | CPU |
 | 4. Read | MinerU2.5-Pro over the page images: Markdown with LaTeX equations and tables, plus its block-level JSON with positions on the page. A page that errors is recorded and retried once; it never stops the batch. | GPU, minutes |
-| 5. Check | No model. Page counts agree across layers; no empty page; no runaway repetition (two readers looped in stage 1, MinerU did not [measured]); pages where the text layer and the transcription disagree are flagged for rule 3 of ADR 0002. | CPU |
+| 5. Check | No model. Page counts agree across layers; no empty page; no runaway repetition (two readers looped in stage 1, MinerU did not [measured]); flags as described under "What the check stage flags". | CPU |
 | 6. Index | Add the new pages to the search index. | CPU |
 | 7. Report | A short list for the Teacher thread: what arrived, what was flagged, what is a new version of something already cited. | CPU |
 
 Stage 4 talks to a MinerU server at an address given in a setting. Whether that server is a RunPod machine started for the batch and deleted after it, or Hector's own card, is a setting and not a design change. For a RunPod batch the pipeline starts the machine, waits, parses, copies the results back, deletes the machine and confirms the deletion, using the helper already in `tools/bakeoff/rp.py`. Expected cost for a batch of ten papers: under 50 cents, nearly all of it machine start-up [ours].
 
-**Open until closeout (T2):** exactly how stage 5 compares the text layer with the transcription, and whether a second reader's transcription is stored as a third witness. The text layer flattens exponents (2^13 becomes 213), so a naive comparison would flag every equation. T2 measures which comparison catches real errors.
+**What the check stage flags** (settled by T2). On 30 new pages MinerU got about 9% of hard-page items wrong [measured], in a few recognisable ways. The check stage writes these flags into each page's record, and the read-page tool shows them:
+
+- *Strings in the text layer that are missing from the transcription* (runs of four or more letters and digits). This caught all three long constants in which MinerU had changed or dropped a digit, at a cost of about 1.5 reported strings per page, most of them noise [measured].
+- *Has a figure.* MinerU does not transcribe text inside figures [measured: 8 of 8 items on one page]. Read the figure from the page image.
+- *Has an algorithm box.* MinerU writes these as plain text, so subscripts and superscripts can come out flat [measured: 6 items on one page].
+- *Contains a floor or ceiling bracket.* It may be a nearest-integer bracket ⌊·⌉ on the page; every vision reader tested gets this wrong [measured in both rounds].
+- *Contains □.* It may be ⊡ on the page [measured in both rounds].
+
+A second reader's transcription is **not** stored in the first version. Comparing MinerU with the runner-up could have flagged at most 71% of MinerU's misses, with more false alarms than real ones (67 against 41) [measured]. The folder layout leaves room to add one later.
 
 ### 5. Changing the reader
 
@@ -106,7 +155,7 @@ Two rules for the Teacher follow from the bake-off and are proposed for `teacher
 
 The keyword index is one SQLite file using its built-in full-text search: no server, part of Python, and pages can be added one batch at a time [ours; the bake-off used an in-memory ranked keyword search, not SQLite]. The index is disposable. Deleting it and rebuilding from `evidence/` gives the same result.
 
-**Open until closeout (T3):** whether an embedding index is built beside the keyword index, and whether it is consulted first, second or not at all. If it is built, it is one more disposable file in `index/`, made with a small open embedding model, and what it returns is a pointer to a page that still has to be read (ADR 0002, Amendment 1, A4).
+**No embedding index in the first version** (settled by T3). With Claude answering, keyword search and reading found the answer to every one of the 45 questions that had one, so a vector search as a second finder had nothing to add; answering from retrieved passages scored 28 of 50 [measured]. If an embedding index is wanted later it is one more disposable file in `index/`, and what it returns is a pointer to a page that still has to be read (ADR 0002, Amendment 1, A4). The trigger for looking again is under "When to look again".
 
 **Open until closeout (T4):** rule 4 of ADR 0002. As proposed here, no model-written graph, summary or description is stored anywhere in the library.
 
@@ -151,14 +200,15 @@ The parsed pages from the bake-off become the first evidence layer; they were ma
 ## Not decided here
 
 - The three points marked "open until closeout".
-- Where the reader runs day to day (RunPod or Hector's card). Decided by T5 and by Hector's preference; the design is the same either way.
+- Where the reader runs day to day (RunPod or Hector's own 8 GB card). The design is the same either way. Not measured on the 8 GB card. A rough guess is 20 to 60 minutes for today's 1,319 pages with the vLLM server under WSL, against 8 minutes on the rented 48 GB card [guess, unmeasured]. For a batch of a few new papers either is a few minutes. The test is to run the 30 closeout pages on the card, time them, and compare the output with the RunPod output file by file; it needs a session on Hector's PC and can be done whenever he wants.
 - How titles, authors and years get into the manifest. The working agreement rules out writing them from memory. Proposed: taken from the knowledge graph when the paper is already listed there, otherwise left empty for the Teacher thread to fill from the paper's own first page.
 - Changes to the ontology for page and version citations. Left to the Teacher thread, as in ADR 0002.
 
 ## Not verified
 
 - No part of this pipeline has been built or run. The stage timings are the bake-off's, which rendered and parsed the same 45 papers by script.
-- That MinerU2.5-Pro runs on an 8 GB card with the same output (test T5).
+- That MinerU2.5-Pro runs on an 8 GB card with the same output, and how fast.
+- That the flags in the check stage are worth their noise in daily use. They were chosen from 68 known misses on 40 pages.
 - The licence of the MinerU helper package the bake-off scripts use (`mineru-vl-utils`). The model page read states Apache 2.0 for the model and gives no licence for the package.
 - SQLite full-text search on pages full of LaTeX. The exact-match tool exists because ranked keyword search is expected to be weak on symbols [ours].
 - Behaviour above a few thousand pages.
