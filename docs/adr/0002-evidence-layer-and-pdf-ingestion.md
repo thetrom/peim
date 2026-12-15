@@ -1,6 +1,7 @@
 # ADR 0002: Add a page-anchored evidence layer under the knowledge graph
 
 - **Status:** Proposed 2026-12-14. Not in force until Hector accepts it. Extends ADR 0001 and supersedes none of it.
+- **Accepted so far:** the parsing model, MinerU2.5-Pro (A1 and B1), accepted by Hector on 2026-12-15. It has only been run on a rented 48 GB GPU; running it on the local 8 GB card is not yet tested (ADR 0003, open items). The rest of this ADR is still Proposed.
 - **Decided by:** Claude, at Hector's request ("I'd like to keep a high-fidelity approach, but I don't know what that means").
 - **Plain-language report:** https://claude.ai/artifact/GdwjmJLWsh8Pj7NCSwsTFc
 
