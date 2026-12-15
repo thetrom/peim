@@ -1,0 +1,100 @@
+{
+ "page": "2020-1203-p13",
+ "items": [
+  {
+   "n": 1,
+   "where": "Algorithm 4, Input line",
+   "truth": "\\textbf{Input:} $\\mathsf{ct} = (c_0, c_1) \\in R^2_{Q_\\ell}$ and a set of $r$ rotation keys $\\widetilde{\\mathsf{rot}}_{r_k}$."
+  },
+  {
+   "n": 2,
+   "where": "Algorithm 4, Output line",
+   "truth": "\\textbf{Output:} $\\mathbf{v}$ a list containing each $r_k$ rotation of $\\mathsf{ct}$."
+  },
+  {
+   "n": 3,
+   "where": "line 1 of Algorithm 4",
+   "truth": "$\\mathbf{d} \\leftarrow \\big[[c_1]_{q_{\\alpha_{0 \\le i < \\beta}}}\\big]_{PQ_\\ell}$ // (Decompose)"
+  },
+  {
+   "n": 4,
+   "where": "line 3 of Algorithm 4",
+   "truth": "$(a, b) \\leftarrow (\\langle \\mathbf{d}, \\widetilde{\\mathsf{rot}}^0_{r_k} \\rangle, \\langle \\mathbf{d}, \\widetilde{\\mathsf{rot}}^1_{r_k} \\rangle)$ // (MultSum)"
+  },
+  {
+   "n": 5,
+   "where": "line 4 of Algorithm 4 (nearest-integer brackets: floor on left, ceiling on right)",
+   "truth": "$(a, b) \\leftarrow (\\lfloor P^{-1} \\cdot a \\rceil, \\lfloor P^{-1} \\cdot b \\rceil)$ // (ModDown)"
+  },
+  {
+   "n": 6,
+   "where": "line 5 of Algorithm 4",
+   "truth": "$\\mathbf{v}_{r_k} \\leftarrow (\\phi_{r_k}(c_0 + a), \\phi_{r_k}(b))$ // (Permute)"
+  },
+  {
+   "n": 7,
+   "where": "paragraph between Algorithms 4 and 5, 1st sentence",
+   "truth": "Halevi and Shoup propose to express an $n \\times n$ matrix $M$ in diagonal form and to use a baby-step giant-step (BSGS) algorithm (Algorithm 5) to evaluate the matrix product in $\\mathcal{O}(\\sqrt{n})$ rotations [16, 17]."
+  },
+  {
+   "n": 8,
+   "where": "Algorithm 5, Input line",
+   "truth": "\\textbf{Input:} $\\mathsf{ct}$ a ciphertext encrypting $\\mathbf{m} \\in \\mathbb{C}^n$, $\\mathbf{M}_{diag}$ the diagonal rows of $\\mathbf{M}$ a $n \\times n$ matrix with $n = n_1 n_2$."
+  },
+  {
+   "n": 9,
+   "where": "Algorithm 5, Output line",
+   "truth": "\\textbf{Output:} The evaluation $\\mathsf{ct}' = \\mathbf{M} \\times \\mathsf{ct}$."
+  },
+  {
+   "n": 10,
+   "where": "line 1 of Algorithm 5",
+   "truth": "\\textbf{for} $i = 0; i < n_1; i = i + 1$ \\textbf{do}"
+  },
+  {
+   "n": 11,
+   "where": "line 2 of Algorithm 5",
+   "truth": "$\\mathsf{ct}_i \\leftarrow \\mathsf{Rotate}_i(\\mathsf{ct})$"
+  },
+  {
+   "n": 12,
+   "where": "line 4 of Algorithm 5",
+   "truth": "$\\mathsf{ct}' \\leftarrow (0, 0)$"
+  },
+  {
+   "n": 13,
+   "where": "line 5 of Algorithm 5",
+   "truth": "\\textbf{for} $j = 0; j < n_2; j = j + 1$ \\textbf{do}"
+  },
+  {
+   "n": 14,
+   "where": "line 6 of Algorithm 5",
+   "truth": "$\\mathbf{r} \\leftarrow (0, 0)$"
+  },
+  {
+   "n": 15,
+   "where": "line 8 of Algorithm 5",
+   "truth": "$\\mathbf{r} \\leftarrow \\mathsf{Add}(\\mathbf{r}, \\mathsf{Mul}(\\mathsf{ct}_i, \\mathsf{Rotate}_{-n_1 \\cdot j}(\\mathbf{M}^{(n_1 \\cdot j + i)}_{diag})))$"
+  },
+  {
+   "n": 16,
+   "where": "line 10 of Algorithm 5",
+   "truth": "$\\mathsf{ct}' \\leftarrow \\mathsf{Add}(\\mathsf{ct}', \\mathsf{Rotate}_{n_1 \\cdot j}(\\mathbf{r}))$"
+  },
+  {
+   "n": 17,
+   "where": "lines 12-13 of Algorithm 5",
+   "truth": "$\\mathsf{ct}' \\leftarrow \\mathsf{Rescale}(\\mathsf{ct}')$ ; \\textbf{return} $\\mathsf{ct}'$"
+  },
+  {
+   "n": 18,
+   "where": "numbered list item 1 (Decompose)",
+   "truth": "\\textit{Decompose}: Decompose a polynomial of $R_{Q_\\ell}$ in base $\\mathbf{w}$ and return the result in $R_{PQ_\\ell}$. This operation requires NTTs and CRT basis extensions."
+  },
+  {
+   "n": 19,
+   "where": "numbered list item 3 (ModDown)",
+   "truth": "\\textit{ModDown}: Divide a polynomial of $R_{PQ_\\ell}$ by $P$ and return the result in $R_{Q_\\ell}$. This operation requires NTTs and CRT basis extensions."
+  }
+ ]
+}

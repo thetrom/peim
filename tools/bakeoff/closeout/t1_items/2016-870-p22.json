@@ -1,0 +1,105 @@
+{
+ "page": "2016-870-p22",
+ "items": [
+  {
+   "n": 1,
+   "where": "Proof paragraph, lines 2-4 (prose)",
+   "truth": "The noise bound for the CAnd gate is exactly the one from Theorem 3.14, however, we need to explain why there is a max in the CMux formula instead of the sum we would obtain by blindly applying thm 3.14."
+  },
+  {
+   "n": 2,
+   "where": "Proof paragraph, line 5 ('Let ... recall that')",
+   "truth": "\\boldsymbol{d}=\\boldsymbol{d_1}-\\boldsymbol{d_0}"
+  },
+  {
+   "n": 3,
+   "where": "Proof paragraph, end of line 5 ('the expression of')",
+   "truth": "C\\boxdot\\boldsymbol{d}"
+  },
+  {
+   "n": 4,
+   "where": "Proof paragraph, line 6 ('is ...')",
+   "truth": "\\mathrm{Dec}_{\\boldsymbol{h},\\beta,\\epsilon}(\\boldsymbol{d})\\cdot\\boldsymbol{z_C}+\\mu_C\\boldsymbol{\\epsilon}_{\\mathrm{dec}}+\\mu_C\\boldsymbol{z_d}+(\\boldsymbol{0},\\mu_C\\cdot\\mu_d)"
+  },
+  {
+   "n": 5,
+   "where": "Proof paragraph, lines 6-7 ('where ... and ...')",
+   "truth": "C=\\boldsymbol{z_C}+\\mu_C\\cdot\\boldsymbol{h} and \\boldsymbol{d}=\\boldsymbol{z_d}+\\mu_d"
+  },
+  {
+   "n": 6,
+   "where": "Proof paragraph, last line",
+   "truth": "\\|\\boldsymbol{\\epsilon}_{\\mathrm{dec}}\\|_{\\infty}\\leq\\epsilon. Thus, \\mathtt{CMux}(C,\\boldsymbol{d_1},\\boldsymbol{d_0}) is the sum of four terms:"
+  },
+  {
+   "n": 7,
+   "where": "Proof, 1st list item",
+   "truth": "\\mathrm{Dec}_{\\boldsymbol{h},\\beta,\\epsilon}(\\boldsymbol{d})\\cdot\\boldsymbol{z_C} of norm \\leq(k+1)\\ell N\\beta\\eta_C;"
+  },
+  {
+   "n": 8,
+   "where": "Proof, 2nd list item",
+   "truth": "\\mu_C\\boldsymbol{\\epsilon}_{\\mathrm{dec}} of norm \\leq(kN+1)\\epsilon;"
+  },
+  {
+   "n": 9,
+   "where": "Proof, 3rd list item",
+   "truth": "z_{d_0}+\\mu_C(z_{d_1}-z_{d_0}), which is either z_{d_1} or z_{d_0}, depending on the value of \\mu_C;"
+  },
+  {
+   "n": 10,
+   "where": "Proof, 4th list item",
+   "truth": "\\mu_{d_0}+\\mu_C\\cdot(\\mu_{d_1}-\\mu_{d_0}), which is the output message \\mu_C?\\mu_{d_1}{:}\\mu_{d_0}, and is not part of the noise."
+  },
+  {
+   "n": 11,
+   "where": "Line after the list (prose)",
+   "truth": "Thus, summing the three terms concludes the proof."
+  },
+  {
+   "n": 12,
+   "where": "Corollary 5.3 heading and statement (prose)",
+   "truth": "Corollary 5.3 (Average noise of boolean gates). In the conditions of thm 5.1, and in the conditions of Assumption 3.6, we have:"
+  },
+  {
+   "n": 13,
+   "where": "Corollary 5.3, 1st list item",
+   "truth": "\\mathsf{Var}(\\mathsf{Err}(\\mathtt{Cst}(\\mu)))=0;"
+  },
+  {
+   "n": 14,
+   "where": "Corollary 5.3, 2nd list item",
+   "truth": "\\mathsf{Var}(\\mathsf{Err}(\\mathtt{Not}(\\boldsymbol{d})))=\\mathsf{Var}(\\mathsf{Err}(\\boldsymbol{d}));"
+  },
+  {
+   "n": 15,
+   "where": "Corollary 5.3, 3rd list item",
+   "truth": "\\mathsf{Var}(\\mathsf{Err}(\\mathtt{CAnd}(C,\\boldsymbol{d})))\\leq\\mathsf{Var}(\\mathsf{Err}(\\boldsymbol{d}))+\\vartheta(C);"
+  },
+  {
+   "n": 16,
+   "where": "Corollary 5.3, 4th list item, first line",
+   "truth": "\\mathsf{Var}(\\mathsf{Err}(\\mathtt{CMux}(C,\\boldsymbol{d_1},\\boldsymbol{d_0})))\\leq\\max(\\mathsf{Var}(\\mathsf{Err}(\\boldsymbol{d_0})),\\mathsf{Var}(\\mathsf{Err}(\\boldsymbol{d_1})))+\\vartheta(C),"
+  },
+  {
+   "n": 17,
+   "where": "Corollary 5.3, 4th list item, second line ('where')",
+   "truth": "\\vartheta(C)=(k+1)\\ell N\\beta^2\\mathsf{Var}(\\mathsf{Err}(C))+(kN+1)\\epsilon^2."
+  },
+  {
+   "n": 18,
+   "where": "Proof of Corollary 5.3 (prose)",
+   "truth": "Same as thm 5.2, replacing all norm inequalities by Variance inequalities."
+  },
+  {
+   "n": 19,
+   "where": "Paragraph starting 'It is clear' (prose)",
+   "truth": "just apply the noise recurrence formula from theorem 5.2 or cor. 5.3 to get the output noise level. Indeed, it is not allowed to connect a data wire to an control input."
+  },
+  {
+   "n": 20,
+   "where": "Last paragraph, first sentence (prose with citations)",
+   "truth": "Interestingly, these circuits were historically obtained in [20, 10, 16] with the internal product of GSW"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "page": "2011-277-p24",
+ "items": [
+  {
+   "n": 1,
+   "where": "1st paragraph, lines 1-2, inline",
+   "truth": "circumscribed by $\\mathcal{P}_q$, and the smallest radius of a ball that circumscribes $\\mathcal{P}_q$. It is possible to choose $q$ so that the ratio $r_{q,out}/r_{q,in}$ is $\\mathrm{poly}(d)$."
+  },
+  {
+   "n": 2,
+   "where": "1st paragraph, line 3, inline",
+   "truth": "such as $f(x) = x^d + 1$"
+  },
+  {
+   "n": 3,
+   "where": "1st paragraph, lines 5-6, inline",
+   "truth": "we will refer to $r_{\\mathbf{B},out}$ as the outer radius associated to the parallelepiped determined by basis $\\mathbf{B}$. Also, in the field $\\mathbb{Q}(x)/f(x)$ overlying this ring"
+  },
+  {
+   "n": 4,
+   "where": "1st paragraph, lines 7-8, inline",
+   "truth": "that $\\|q^{-1}\\| = 1/\\|q\\|$ up to a $\\mathrm{poly}(d)$ factor. For convenience, let $\\alpha(d)$ be a polynomial such that $\\|q^{-1}\\| = 1/\\|q\\|$ up to a $\\alpha(d)$ factor"
+  },
+  {
+   "n": 5,
+   "where": "1st paragraph, last two lines, inline",
+   "truth": "$\\gamma_R$ denotes the expansion factor of $R$ -- i.e., $\\max\\{\\|\\mathbf{a}\\cdot\\mathbf{b}\\|/\\|\\mathbf{a}\\|\\|\\mathbf{b}\\| : \\mathbf{a},\\mathbf{b} \\in R\\}$."
+  },
+  {
+   "n": 6,
+   "where": "Lemma 11, lines 1-2, inline",
+   "truth": "Let $q_1$ and $q_2$, $\\|q_1\\| < \\|q_2\\|$, be two $\\alpha$-good elements of $R$. Let $\\mathbf{B}_I$ be a short basis (with outer radius $r_{\\mathbf{B}_I,out}$) of an ideal $I$ of $R$ such that $q_1 - q_2 \\in I$."
+  },
+  {
+   "n": 7,
+   "where": "Lemma 11, lines 2-3, inline",
+   "truth": "$\\mathbf{c}' \\leftarrow \\mathsf{Scale}(\\mathbf{c}, q_2, q_1, I)$ -- that is, $\\mathbf{c}'$ is an $R$-element at most $2r_{\\mathbf{B}_I,out}$ distant from $(q_1/q_2)\\cdot\\mathbf{c}$ such that $\\mathbf{c}' - \\mathbf{c} \\in I$."
+  },
+  {
+   "n": 8,
+   "where": "Lemma 11, first displayed inequality (after 'with')",
+   "truth": "\\|[\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2}\\| < \\left(r_{q_2,in}/\\alpha(d)^2 - (\\|q_2\\|/\\|q_1\\|)\\gamma_R \\cdot 2r_{\\mathbf{B}_I,out} \\cdot \\ell_1^{(R)}(\\mathbf{s})\\right)/(\\alpha(d)\\cdot\\gamma_R^2)"
+  },
+  {
+   "n": 9,
+   "where": "Lemma 11, second display (after 'we have')",
+   "truth": "[\\langle\\mathbf{c}',\\mathbf{s}\\rangle]_{q_1} = [\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2} \\bmod I \\quad\\text{and}\\quad \\|[\\langle\\mathbf{c}',\\mathbf{s}\\rangle]_{q_1}\\| < \\alpha(d)\\cdot\\gamma_R^2\\cdot(\\|q_1\\|/\\|q_2\\|)\\cdot\\|[\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2}\\| + \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})"
+  },
+  {
+   "n": 10,
+   "where": "Lemma 11, last line, inline",
+   "truth": "where $\\ell_1^{(R)}(\\mathbf{s})$ is defined as $\\sum_i \\|\\mathbf{s}[i]\\|$."
+  },
+  {
+   "n": 11,
+   "where": "Proof, first displayed equation",
+   "truth": "[\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2} = \\langle\\mathbf{c},\\mathbf{s}\\rangle - kq_2"
+  },
+  {
+   "n": 12,
+   "where": "Proof, second displayed equation (after 'for some $k \\in R$. For the same $k$, let')",
+   "truth": "e_{q_1} = \\langle\\mathbf{c}',\\mathbf{s}\\rangle - kq_1 \\in R"
+  },
+  {
+   "n": 13,
+   "where": "Proof, line beginning 'Note that'",
+   "truth": "Note that $e_{q_1} = [\\langle\\mathbf{c}',\\mathbf{s}\\rangle]_{q_1} \\bmod q_1$. We claim that $\\|e_{q_1}\\|$ is so small that $e_{q_1} = [\\langle\\mathbf{c}',\\mathbf{s}\\rangle]_{q_1}$. We have:"
+  },
+  {
+   "n": 14,
+   "where": "Proof, first aligned chain, lines 1-2",
+   "truth": "\\|e_{q_1}\\| = \\|-kq_1 + \\langle(q_1/q_2)\\cdot\\mathbf{c},\\mathbf{s}\\rangle + \\langle\\mathbf{c}' - (q_1/q_2)\\cdot\\mathbf{c},\\mathbf{s}\\rangle\\| \\\\ \\le \\|-kq_1 + \\langle(q_1/q_2)\\cdot\\mathbf{c},\\mathbf{s}\\rangle\\| + \\|\\langle\\mathbf{c}' - (q_1/q_2)\\cdot\\mathbf{c},\\mathbf{s}\\rangle\\|"
+  },
+  {
+   "n": 15,
+   "where": "Proof, first aligned chain, line 3",
+   "truth": "\\le \\gamma_R\\cdot\\|q_1/q_2\\|\\cdot\\|[\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2}\\| + \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})"
+  },
+  {
+   "n": 16,
+   "where": "Proof, first aligned chain, line 4",
+   "truth": "\\le \\gamma_R^2\\cdot\\|q_1\\|\\cdot\\|{q_2}^{-1}\\|\\cdot\\|[\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2}\\| + \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})"
+  },
+  {
+   "n": 17,
+   "where": "Proof, first aligned chain, line 5",
+   "truth": "\\le \\alpha(d)\\cdot\\gamma_R^2\\cdot(\\|q_1\\|/\\|q_2\\|)\\cdot\\|[\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2}\\| + \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})"
+  },
+  {
+   "n": 18,
+   "where": "Paragraph between the two chains, inline",
+   "truth": "the magnitude of $e_{q_1}$ may actually be less than the magnitude of $e_{q_2}$ if $\\|q_1\\|/\\|q_2\\|$ is small enough. Let us continue with the inequalities, substituting in the bound for $\\|[\\langle\\mathbf{c},\\mathbf{s}\\rangle]_{q_2}\\|$:"
+  },
+  {
+   "n": 19,
+   "where": "Proof, second aligned chain, lines 1-2 (one inequality broken over two lines)",
+   "truth": "\\|e_{q_1}\\| \\le \\alpha(d)\\cdot\\gamma_R^2\\cdot(\\|q_1\\|/\\|q_2\\|)\\cdot\\left(r_{q_2,in}/\\alpha(d)^2 - (\\|q_2\\|/\\|q_1\\|)\\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})\\right)/(\\alpha(d)\\cdot\\gamma_R^2) \\\\ + \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})"
+  },
+  {
+   "n": 20,
+   "where": "Proof, second aligned chain, lines 3-5",
+   "truth": "\\le (\\|q_1\\|/\\|q_2\\|)\\cdot\\left(r_{q_2,in}/\\alpha(d)^2 - (\\|q_2\\|/\\|q_1\\|)\\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})\\right) + \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s}) \\\\ \\le \\left(r_{q_1,in} - \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s})\\right) + \\gamma_R\\cdot 2r_{\\mathbf{B}_I,out}\\cdot \\ell_1^{(R)}(\\mathbf{s}) \\\\ = r_{q_1,in}"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "page": "2015-939-p87",
+ "items": [
+  {
+   "n": 1,
+   "where": "[Mic98]",
+   "truth": "D. Micciancio. The shortest vector in a lattice is hard to approximate to within some constant. SIAM J. Comput., 30(6):2008–2035, 2000. Preliminary version in FOCS 1998."
+  },
+  {
+   "n": 2,
+   "where": "[Mic01]",
+   "truth": "D. Micciancio. Improving lattice based cryptosystems using the Hermite normal form. In CaLC, pages 126–145. 2001."
+  },
+  {
+   "n": 3,
+   "where": "[Mic02]",
+   "truth": "D. Micciancio. Generalized compact knapsacks, cyclic lattices, and efficient one-way functions. Computational Complexity, 16(4):365–411, 2007. Preliminary version in FOCS 2002."
+  },
+  {
+   "n": 4,
+   "where": "[Mic07]",
+   "truth": "D. Micciancio. The LLL Algorithm: Survey and Applications, chapter Cryptographic functions from worst-case complexity assumptions, pages 427–452. Information Security and Cryptography. Springer, December 2009. Preliminary version in Proceedings of LLL25, 2007."
+  },
+  {
+   "n": 5,
+   "where": "[Mic10]",
+   "truth": "D. Micciancio. Duality in lattice cryptography. In Public Key Cryptography. 2010. Invited talk."
+  },
+  {
+   "n": 6,
+   "where": "[Mic14]",
+   "truth": "D. Micciancio. Lecture notes on lattice algorithms and applications, 2014. Available at http://cseweb.ucsd.edu/~daniele/classes.html, last accessed 17 Oct 2014."
+  },
+  {
+   "n": 7,
+   "where": "[MM11]",
+   "truth": "D. Micciancio and P. Mol. Pseudorandom knapsacks and the sample complexity of LWE search-to-decision reductions. In CRYPTO, pages 465–484. 2011."
+  },
+  {
+   "n": 8,
+   "where": "[MP12]",
+   "truth": "D. Micciancio and C. Peikert. Trapdoors for lattices: Simpler, tighter, faster, smaller. In EUROCRYPT, pages 700–718. 2012."
+  },
+  {
+   "n": 9,
+   "where": "[MP13]",
+   "truth": "D. Micciancio and C. Peikert. Hardness of SIS and LWE with small parameters. In CRYPTO, pages 21–39. 2013."
+  },
+  {
+   "n": 10,
+   "where": "[MPSW09]",
+   "truth": "T. Malkin, C. Peikert, R. A. Servedio, and A. Wan. Learning an overcomplete basis: Analysis of lattice-based signatures with perturbations, 2009. Manuscript."
+  },
+  {
+   "n": 11,
+   "where": "[MR04]",
+   "truth": "D. Micciancio and O. Regev. Worst-case to average-case reductions based on Gaussian measures. SIAM J. Comput., 37(1):267–302, 2007. Preliminary version in FOCS 2004."
+  },
+  {
+   "n": 12,
+   "where": "[MR09]",
+   "truth": "D. Micciancio and O. Regev. Lattice-based cryptography. In Post Quantum Cryptography, pages 147–191. Springer, February 2009."
+  },
+  {
+   "n": 13,
+   "where": "[MV10]",
+   "truth": "D. Micciancio and P. Voulgaris. A deterministic single exponential time algorithm for most lattice problems based on Voronoi cell computations. In STOC, pages 351–358. 2010."
+  },
+  {
+   "n": 14,
+   "where": "[Ngu99]",
+   "truth": "P. Q. Nguyen. Cryptanalysis of the Goldreich-Goldwasser-Halevi cryptosystem from Crypto ’97. In CRYPTO, pages 288–304. 1999."
+  },
+  {
+   "n": 15,
+   "where": "[NPR99]",
+   "truth": "M. Naor, B. Pinkas, and O. Reingold. Distributed pseudo-random functions and KDCs. In EUROCRYPT, pages 327–346. 1999."
+  },
+  {
+   "n": 16,
+   "where": "[NR95]",
+   "truth": "M. Naor and O. Reingold. Synthesizers and their application to the parallel construction of pseudo-random functions. J. Comput. Syst. Sci., 58(2):336–375, 1999. Preliminary version in FOCS 1995."
+  },
+  {
+   "n": 17,
+   "where": "[NR97]",
+   "truth": "M. Naor and O. Reingold. Number-theoretic constructions of efficient pseudo-random functions. J. ACM, 51(2):231–262, 2004. Preliminary version in FOCS 1997."
+  },
+  {
+   "n": 18,
+   "where": "Page number (bottom centre)",
+   "truth": "85"
+  }
+ ]
+}

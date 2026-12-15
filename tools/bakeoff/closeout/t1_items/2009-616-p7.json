@@ -1,0 +1,105 @@
+{
+ "page": "2009-616-p7",
+ "items": [
+  {
+   "n": 1,
+   "where": "Remark 3.4, line 1, inline",
+   "truth": "have noise at most $2^{\\rho'+2}$"
+  },
+  {
+   "n": 2,
+   "where": "Remark 3.4, line 2, inline",
+   "truth": "has noise at most $2^{\\eta-4} < p/8$"
+  },
+  {
+   "n": 3,
+   "where": "Remark 3.4, line 3, inline",
+   "truth": "The bound $2^{\\eta-2} < p/2$ would suffice for correct decryption."
+  },
+  {
+   "n": 4,
+   "where": "Remark 3.4, last line, prose",
+   "truth": "below $p/8$ in Section 6 to perform the decryption operation using a very shallow arithmetic circuit."
+  },
+  {
+   "n": 5,
+   "where": "Paragraph after Remark 3.4, inline",
+   "truth": "The definition of the set $\\mathcal{C}_{\\mathcal{E}}$ from above is rather indirect."
+  },
+  {
+   "n": 6,
+   "where": "Paragraph after Remark 3.4, prose",
+   "truth": "a $k$-fan-in $\\mathsf{Add}$ gate clearly increases the magnitude of the integers by at most a factor of $k$. However, a 2-fan-in $\\mathsf{Mult}$ gate may \\emph{square} the magnitude of the integers"
+  },
+  {
+   "n": 7,
+   "where": "Lemma 3.5, line 1, inline",
+   "truth": "and let $C^{\\dagger}$ be the associated integer circuit"
+  },
+  {
+   "n": 8,
+   "where": "Lemma 3.5, line 2, inline",
+   "truth": "Let $f(x_1, \\ldots, x_t)$ be the multivariate polynomial computed by $C^{\\dagger}$; let $d$ be its degree."
+  },
+  {
+   "n": 9,
+   "where": "Lemma 3.5, line 3, inline inequality",
+   "truth": "$|\\vec{f}| \\cdot (2^{\\rho'+2})^d \\le 2^{\\eta-4}$"
+  },
+  {
+   "n": 10,
+   "where": "Lemma 3.5, lines 3-4, inline",
+   "truth": "(where $|\\vec{f}|$ is the $l_1$ norm of the coefficient vector of $f$) then $C \\in \\mathcal{C}_{\\mathcal{E}}$."
+  },
+  {
+   "n": 11,
+   "where": "Eq. (1)",
+   "truth": "d \\;\\le\\; \\frac{\\eta - 4 - \\log|\\vec{f}|}{\\rho' + 2} \\qquad (1)"
+  },
+  {
+   "n": 12,
+   "where": "Paragraph after Eq. (1), inline",
+   "truth": "by $\\mathcal{P}_{\\mathcal{E}}$ the set of permitted polynomials and by $C(\\mathcal{P}_{\\mathcal{E}})$ the set of circuits that compute them."
+  },
+  {
+   "n": 13,
+   "where": "Paragraph after Eq. (1), last line, inline",
+   "truth": "$C(\\mathcal{P}_{\\mathcal{E}}) \\subseteq \\mathcal{C}_{\\mathcal{E}}$"
+  },
+  {
+   "n": 14,
+   "where": "Remark 3.6, lines 1-2, inline",
+   "truth": "where $\\log|\\vec{f}|$ is small in relation to $\\eta$, $\\rho' = \\omega(\\log\\lambda)$ and $t, \\tau \\le \\lambda^{\\beta}$"
+  },
+  {
+   "n": 15,
+   "where": "Remark 3.6, lines 2-3, inline",
+   "truth": "polynomials of degree up to $\\alpha\\lambda\\log^2\\lambda$ (for some constants $\\alpha, \\beta$)"
+  },
+  {
+   "n": 16,
+   "where": "Remark 3.6, last line, inline",
+   "truth": "it is sufficient to set $\\eta = \\rho' \\cdot \\Theta(\\lambda\\log^2\\lambda)$."
+  },
+  {
+   "n": 17,
+   "where": "Section 3.3.1, 2nd paragraph, inline",
+   "truth": "the form $x'_i = q'_i p + 2r'_i$ where the $r'_i$'s are chosen as usual from the interval $(-2^{\\rho}, 2^{\\rho})$ but the $q_i$'s are chosen much larger"
+  },
+  {
+   "n": 18,
+   "where": "Section 3.3.1, 2nd paragraph, inline",
+   "truth": "Specifically, for $i = 0, \\ldots \\gamma$, we set:"
+  },
+  {
+   "n": 19,
+   "where": "Section 3.3.1, displayed equation (unnumbered)",
+   "truth": "q'_i \\xleftarrow{\\$} \\mathbb{Z} \\cap [2^{\\gamma+i-1}/p,\\ 2^{\\gamma+i}/p), \\quad r'_i \\xleftarrow{\\$} \\mathbb{Z} \\cap (-2^{\\rho}, 2^{\\rho}), \\quad x'_i \\leftarrow 2(q'_i \\cdot p + r'_i),"
+  },
+  {
+   "n": 20,
+   "where": "Section 3.3.1, text after displayed equation, inline",
+   "truth": "thus getting $x'_i \\in [2^{\\gamma+i},\\ 2^{\\gamma+i+1}]$. ... beyond $2^{\\gamma}$, we reduce it first modulo $x'_{\\gamma}$, then modulo $x'_{\\gamma-1}$, and so on all the way down to $x'_0$ ... cannot be larger than $2x'_{\\gamma}$"
+  }
+ ]
+}

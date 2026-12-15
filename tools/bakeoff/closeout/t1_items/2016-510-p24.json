@@ -1,0 +1,105 @@
+{
+ "page": "2016-510-p24",
+ "items": [
+  {
+   "n": 1,
+   "where": "header line",
+   "truth": "24 Jean-Claude Bajard, Julien Eynard, M. Anwar Hasan, and Vincent Zucca"
+  },
+  {
+   "n": 2,
+   "where": "1st paragraph, line 1 ('It remains to show that')",
+   "truth": "[\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu]_{m_{\\mathtt{sk}}}=\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu"
+  },
+  {
+   "n": 3,
+   "where": "1st paragraph, line 2 ('that ...')",
+   "truth": "-\\lfloor\\frac{m_{sk}}{2}\\rfloor\\leqslant \\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu\\leqslant\\lfloor\\frac{m_{sk}-1}{2}\\rfloor"
+  },
+  {
+   "n": 4,
+   "where": "1st paragraph, line 3 ('because ... we can write')",
+   "truth": "\\ell\\geqslant 1"
+  },
+  {
+   "n": 5,
+   "where": "1st paragraph, line 3 ('we can write ... Then,')",
+   "truth": "m_{\\mathtt{sk}}\\geqslant 2(\\ell+\\lceil\\lambda\\rceil)\\geqslant 2\\lfloor\\lambda\\rfloor+1"
+  },
+  {
+   "n": 6,
+   "where": "1st displayed system (left brace), first line",
+   "truth": "\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu\\leqslant\\ell-1+\\lceil\\lambda\\rceil\\leqslant\\frac{m_{sk}}{2}-1\\leqslant\\lfloor\\frac{m_{sk}-1}{2}\\rfloor\\ ,"
+  },
+  {
+   "n": 7,
+   "where": "1st displayed system (left brace), second line",
+   "truth": "\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu\\geqslant-\\lfloor\\lambda\\rfloor\\geqslant-\\frac{m_{sk}-1}{2}\\geqslant-\\lfloor\\frac{m_{sk}}{2}\\rfloor\\ ."
+  },
+  {
+   "n": 8,
+   "where": "paragraph starting 'Thus,'",
+   "truth": "Thus, $[\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu]_{m_{\\mathtt{sk}}}=\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu$, and it follows that, by computing the right member of (13), we obtain the following equalities:"
+  },
+  {
+   "n": 9,
+   "where": "displayed equation after 'the following equalities:', first line",
+   "truth": "\\sum_{i=1}^{\\ell}|x\\frac{m_i}{M}|_{m_i}\\frac{M}{m_i}-[\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu]_{m_{\\mathtt{sk}}}M=(x+\\mu M)+\\alpha_{\\mathtt{sk},(x+\\mu M)} M"
+  },
+  {
+   "n": 10,
+   "where": "same displayed equation, 2nd and 3rd lines",
+   "truth": "-(\\alpha_{\\mathtt{sk},(x+\\mu M)}+\\mu)M \\\\ =x\\ ."
+  },
+  {
+   "n": 11,
+   "where": "Section A.9 'Proposition 2', inline chain",
+   "truth": "\\|\\mathtt{DR}_2(\\mathtt{ct}'_{\\star})\\|_{\\infty}\\leqslant\\|\\frac{t}{q}\\mathtt{ct}'_{\\star}\\|_{\\infty}+\\frac{1}{2}\\leqslant\\delta t\\frac{q}{2}(1+\\rho)^2+\\frac{1}{2}"
+  },
+  {
+   "n": 12,
+   "where": "Section A.10 'Lemma 8', display after 'First, we have'",
+   "truth": "\\big(\\langle\\xi_q(\\boldsymbol{c}),-(\\overrightarrow{\\boldsymbol{e}}+\\overrightarrow{\\boldsymbol{a}}\\boldsymbol{s})\\rangle+\\boldsymbol{s}\\langle\\xi_q(\\boldsymbol{c}),\\overrightarrow{\\boldsymbol{a}}\\rangle\\big)\\bmod q=-\\langle\\xi_q(\\boldsymbol{c}),\\overrightarrow{\\boldsymbol{e}}\\rangle\\bmod q\\ ."
+  },
+  {
+   "n": 13,
+   "where": "Section A.10, inline after 'Second, by using'",
+   "truth": "q_i<2^{\\nu}"
+  },
+  {
+   "n": 14,
+   "where": "Section A.10, display after 'we obtain' (two lines)",
+   "truth": "\\|\\langle\\xi_q(\\boldsymbol{c}),\\overrightarrow{\\boldsymbol{e}}\\rangle\\|_{\\infty}=\\|\\sum_{i=1}^{k}|\\boldsymbol{c}\\frac{q_i}{q}|_{q_i}\\boldsymbol{e}_i\\|_{\\infty}<\\sum_{i=1}^{k}\\delta q_i\\|\\boldsymbol{e}_i\\|_{\\infty}\\leqslant\\delta B_{err}\\sum_{i=1}^{k}q_i \\\\ <\\delta B_{err}k2^{\\nu}\\ ."
+  },
+  {
+   "n": 15,
+   "where": "Section A.11 'Proposition 3', first sentence and 'We denote'",
+   "truth": "\\mathtt{Relin}_{\\mathtt{RNS}}(\\widetilde{\\mathtt{ct}}_{mult}+\\mathtt{b}) ; \\widetilde{\\mathtt{ct}}_{mult}=(\\boldsymbol{c}_0,\\boldsymbol{c}_1,\\boldsymbol{c}_2)"
+  },
+  {
+   "n": 16,
+   "where": "Section A.11, display after 'we can write'",
+   "truth": "\\xi_q(\\boldsymbol{c}_2+\\boldsymbol{b}_2)=\\xi_q(\\boldsymbol{c}_2)+\\xi_q(\\boldsymbol{b}_2)-\\overrightarrow{\\boldsymbol{u}}"
+  },
+  {
+   "n": 17,
+   "where": "Section A.11, paragraph starting 'where', first sentence",
+   "truth": "\\overrightarrow{\\boldsymbol{u}}=(\\boldsymbol{u}_1,\\ldots,\\boldsymbol{u}_k) is such that, for any (i,j)\\in[1,k]\\times[0,n-1], (\\boldsymbol{u}_i)_j\\in\\{0,q_i\\}"
+  },
+  {
+   "n": 18,
+   "where": "Section A.11, same paragraph, 'it can be noticed that ... and that ...'",
+   "truth": "\\||\\boldsymbol{b}_2\\frac{q_i}{q}|_{q_i}-\\boldsymbol{u}_i\\|_{\\infty}<q_i ; \\langle\\overrightarrow{\\boldsymbol{u}},(\\boldsymbol{s}^2\\frac{q}{q_1},\\ldots,\\boldsymbol{s}^2\\frac{q}{q_k})\\rangle\\equiv 0\\bmod q"
+  },
+  {
+   "n": 19,
+   "where": "Section A.11, display after 'leads to the following equality:'",
+   "truth": "\\langle\\overrightarrow{\\boldsymbol{u}},\\mathtt{rlk}_{\\mathtt{RNS}}[0]\\rangle+\\langle\\overrightarrow{\\boldsymbol{u}},\\mathtt{rlk}_{\\mathtt{RNS}}[1]\\rangle\\boldsymbol{s}=\\langle\\overrightarrow{\\boldsymbol{u}},\\overrightarrow{\\boldsymbol{e}}\\rangle=\\sum_{i=1}^{k}\\boldsymbol{u}_i\\boldsymbol{e}_i\\ (\\mathrm{mod}q)\\ ."
+  },
+  {
+   "n": 20,
+   "where": "Section A.11, 'Consequently, we have that, in ...' and final display (two lines)",
+   "truth": "\\mathcal{R}_q\\times\\mathcal{R}_q ; \\mathtt{Relin}_{\\mathtt{RNS}}(\\widetilde{\\mathtt{ct}}_{mult}+\\mathtt{b})=\\mathtt{Relin}_{\\mathtt{RNS}}(\\widetilde{\\mathtt{ct}}_{mult})+\\mathtt{Relin}_{\\mathtt{RNS}}(\\mathtt{b}) \\\\ -(\\langle\\overrightarrow{\\boldsymbol{u}},\\mathtt{rlk}_{\\mathtt{RNS}}[0]\\rangle,\\langle\\overrightarrow{\\boldsymbol{u}},\\mathtt{rlk}_{\\mathtt{RNS}}[1]\\rangle)\\ ."
+  }
+ ]
+}

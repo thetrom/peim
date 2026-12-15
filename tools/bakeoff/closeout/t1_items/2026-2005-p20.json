@@ -1,0 +1,90 @@
+{
+ "page": "2026-2005-p20",
+ "items": [
+  {
+   "n": 1,
+   "where": "Section A, paragraph",
+   "truth": "Table 2 consolidates the 12 open problems and 16 outlooks by theme and representative systems."
+  },
+  {
+   "n": 2,
+   "where": "Section B, 1st sentence",
+   "truth": "Within the frozen public-release window (1 January 2022 to 30 June 2026), we build the corpus in three stages: base census, eligibility screening, and auditable supplementation."
+  },
+  {
+   "n": 3,
+   "where": "Section B.1, 1st paragraph",
+   "truth": "Its primary venue set is restricted to a frozen, named list of peer-reviewed conferences and journals spanning security, privacy, and cryptography; AI, ML, computer vision, and natural language processing; and systems, architecture, and design automation."
+  },
+  {
+   "n": 4,
+   "where": "Section B.1, 2nd paragraph, group (1)",
+   "truth": "Searches combine terms from three groups: (1) models (“transformer,” “BERT,” “GPT,” “LLM,” “large language model,” “ViT,” and “vision transformer”)"
+  },
+  {
+   "n": 5,
+   "where": "Section B.1, 2nd paragraph, group (2)",
+   "truth": "(2) private inference terminology (“private inference,” “privacy-preserving inference,” “secure inference,” “encrypted inference,” and “oblivious inference”)"
+  },
+  {
+   "n": 6,
+   "where": "Section B.1, 2nd paragraph, group (3)",
+   "truth": "(3) cryptographic backends (“homomorphic encryption,” “HE,” “MPC,” “secure multiparty computation,” “secret sharing,” “FSS,” “function secret sharing,” “garbled circuit,” and “oblivious transfer”)"
+  },
+  {
+   "n": 7,
+   "where": "Section B.2, 1st paragraph, inline predicate",
+   "truth": "For every candidate work $w$, corpus membership is determined by the same predicate, $E(w) = C(w) \\wedge R(w) \\wedge A(w) \\wedge F(w) \\wedge T(w) \\wedge S(w)$."
+  },
+  {
+   "n": 8,
+   "where": "Section B.2, 1st paragraph, last two sentences",
+   "truth": "Existing rows receive no grandfathered exemption from this predicate. The acronym \\emph{CRAFTS} summarizes the six admission requirements."
+  },
+  {
+   "n": 9,
+   "where": "Section B.2, item C",
+   "truth": "\\emph{C}---\\textbf{Cryptographic privacy.} The work performs private inference with cryptographic computation, such as SS, HE, OT, GC, FSS, or their combinations. Non-cryptographic approaches (\\emph{e.g.}, TEE, differential privacy, federated learning), verifiable-only systems, and orthogonal attack studies (\\emph{e.g.}, membership inference, model extraction) are out of scope."
+  },
+  {
+   "n": 10,
+   "where": "Section B.2, item R, heading and 1st sentence",
+   "truth": "\\emph{R}---\\textbf{Recognized publication venue.} The work must either be peer reviewed in the frozen primary venue set or qualify as a pure preprint under the frontier-supplement rule below."
+  },
+  {
+   "n": 11,
+   "where": "Section B.2, item A",
+   "truth": "\\emph{A}---\\textbf{Analyzability.} Public technical detail must suffice to identify the private computation, deployment or threat model, key techniques, and taxonomy placement."
+  },
+  {
+   "n": 12,
+   "where": "Section B.2, item F, heading and example sentence",
+   "truth": "\\emph{F}---\\textbf{Integrated and materially distinguishable private inference framework.} ... For example, FastQuery [126] is contextual as it contributes an isolated embedding-table component rather than a complete private inference framework."
+  },
+  {
+   "n": 13,
+   "where": "Section B.2, item T",
+   "truth": "\\emph{T}---\\textbf{Substantive transformer instantiation.} The framework must be instantiated or evaluated end-to-end on a transformer workload (\\emph{e.g.}, BERT, GPT, or ViT). ... for example, PPML-Quantized [95] and SHARK [121]."
+  },
+  {
+   "n": 14,
+   "where": "Section B.2, item S, heading and last sentence",
+   "truth": "\\emph{S}---\\textbf{Selection window, versioning, and deduplication.} ... We use the latest public version for technical classification and the earliest public release for chronology and ordering in Tables 6--7."
+  },
+  {
+   "n": 15,
+   "where": "Section B.3, 1st paragraph, 2nd-3rd sentences",
+   "truth": "Chen \\emph{et al.}'s 61-work SoK [14] serves as an independent cross-check, but not an eligibility authority. A pure preprint may enter through the frontier-supplement route only if it satisfies \\emph{CRAFTS}, provides sufficient technical detail for evaluation, and contributes a materially distinct and analytically relevant design not already represented in the corpus."
+  },
+  {
+   "n": 16,
+   "where": "Section B.3, 1st paragraph, audit reason codes",
+   "truth": "Each screened preprint receives an audit reason code (inclusion, component-only, duplicate, insufficient-maturity/evidence, no-distinct-design-point, or out-of-scope)."
+  },
+  {
+   "n": 17,
+   "where": "Section B.3, 'Audit trail and analytical emphasis.' paragraph, 1st sentence",
+   "truth": "For every candidate, the audit record logs the discovery route, publication-route decision, eligibility rationale, version relationship, and deduplication outcome."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "page": "2016-510-p11",
+ "items": [
+  {
+   "n": 1,
+   "where": "Running header",
+   "truth": "A Full RNS Variant of FV like Somewhat Homomorphic Encryption Schemes 11"
+  },
+  {
+   "n": 2,
+   "where": "First paragraph",
+   "truth": "The parameter $\\rho$ is determined in practice. Notice that, in base $q$, $\\mathtt{ct}'_i$ and $\\mathtt{ct}_i$ are equal."
+  },
+  {
+   "n": 3,
+   "where": "Lemma 5, first line",
+   "truth": "Let the residues of $\\mathtt{ct}'_i \\equiv \\mathtt{ct}_i \\bmod q$ be given in base $q \\cup \\mathcal{B}_{sk}$"
+  },
+  {
+   "n": 4,
+   "where": "Lemma 5, second line (norm bound)",
+   "truth": "\\|\\mathtt{ct}'_i\\|_\\infty \\leqslant \\frac{q}{2}(1+\\rho) \\text{ for } i \\in \\{1,2\\}"
+  },
+  {
+   "n": 5,
+   "where": "Lemma 5, second line (product)",
+   "truth": "Let $\\mathtt{ct}'_\\star = \\mathtt{ct}'_1 \\star \\mathtt{ct}'_2$. Then, for $j \\in \\{0,1,2\\}$,"
+  },
+  {
+   "n": 6,
+   "where": "Eq. (10)",
+   "truth": "\\mathtt{fastRNSFloor}_q(t \\cdot \\mathtt{ct}'_\\star[j], \\mathcal{B}_{sk}) = \\left\\lfloor \\frac{t}{q} \\mathtt{ct}'_\\star[j] \\right\\rceil + \\boldsymbol{b}_j \\text{ in } \\mathcal{B}_{sk}, \\text{ with } \\|\\boldsymbol{b}_j\\|_\\infty \\leqslant k \\ . \\quad (10)"
+  },
+  {
+   "n": 7,
+   "where": "Proposition 1, first line (definition of ct_mult)",
+   "truth": "\\widetilde{\\mathtt{ct}}_{mult} = \\mathtt{DR}_2(\\mathtt{ct}'_\\star) \\text{ with (9) satisfied}"
+  },
+  {
+   "n": 8,
+   "where": "Proposition 1, definition of r_infty (lines 1-2)",
+   "truth": "r_\\infty := \\frac{1+\\rho}{2}(1 + \\delta B_{key}) + 1"
+  },
+  {
+   "n": 9,
+   "where": "Proposition 1, lines 2-3",
+   "truth": "Let $\\boldsymbol{v}_i$ be the inherent noise of $\\mathtt{ct}'_i$. Then $\\widetilde{\\mathtt{ct}}_{mult}(\\boldsymbol{s}) = \\Delta [\\boldsymbol{m}_1 \\boldsymbol{m}_2]_t + \\tilde{\\boldsymbol{v}}_{mult} (\\mathrm{mod}\\ q)$ with:"
+  },
+  {
+   "n": 10,
+   "where": "Eq. (11), first line",
+   "truth": "\\|\\tilde{\\boldsymbol{v}}_{mult}\\|_\\infty < \\delta t (r_\\infty + \\frac{1}{2})(\\|\\boldsymbol{v}_1\\|_\\infty + \\|\\boldsymbol{v}_2\\|_\\infty) + \\frac{\\delta}{2} \\min \\|\\boldsymbol{v}_i\\|_\\infty + \\delta t |q|_t (r_\\infty + 1)"
+  },
+  {
+   "n": 11,
+   "where": "Eq. (11), second line",
+   "truth": "+ \\frac{1}{2}(3 + |q|_t + \\delta B_{key}(1 + \\delta B_{key})) \\ . \\quad (11)"
+  },
+  {
+   "n": 12,
+   "where": "Section 4.4, first two lines",
+   "truth": "Lemma 5 states that we have got back $\\mathtt{DR}_2(\\mathtt{ct}'_\\star) + \\mathtt{b}$ in $\\mathcal{B}_{\\mathtt{sk}}$ so far, where we have denoted $(\\boldsymbol{b}_0, \\boldsymbol{b}_1, \\boldsymbol{b}_2)$ by $\\mathtt{b}$."
+  },
+  {
+   "n": 13,
+   "where": "Section 4.4, lines 4-6",
+   "truth": "multiples of $M = m_1 \\ldots m_\\ell$ cannot be tolerated. $m_{\\mathtt{sk}}$ allows us to perform a complete Shenoy and Kumaresan like conversion [24]."
+  },
+  {
+   "n": 14,
+   "where": "Lemma 6, lines 1-2",
+   "truth": "Let $\\mathcal{B}$ be an RNS base and $m_{sk}$ be a modulus coprime to $M = \\prod_{m \\in \\mathcal{B}} m$. Let $x$ be an integer such that $|x| < \\lambda M$ (for some real number $\\lambda \\geqslant 1$)"
+  },
+  {
+   "n": 15,
+   "where": "Lemma 6, lines 3-4 (condition on m_sk)",
+   "truth": "m_{sk} \\geqslant 2(|\\mathcal{B}| + \\lceil \\lambda \\rceil)"
+  },
+  {
+   "n": 16,
+   "where": "Eq. (12)",
+   "truth": "\\alpha_{sk,x} := \\left[ (\\mathtt{FastBconv}(x, \\mathcal{B}, \\{m_{sk}\\}) - x_{sk}) M^{-1} \\right]_{m_{sk}} \\ . \\quad (12)"
+  },
+  {
+   "n": 17,
+   "where": "Eq. (13)",
+   "truth": "\\mathtt{FastBconvSK}(x, \\mathcal{B}_{sk}, q) := (\\mathtt{FastBconv}(x, \\mathcal{B}, q) - \\alpha_{sk,x} M) \\bmod q = x \\bmod q \\ . \\quad (13)"
+  },
+  {
+   "n": 18,
+   "where": "Sentence 'Consequently, since ...' after Eq. (13)",
+   "truth": "\\|\\mathtt{DR}_2(\\mathtt{ct}'_\\star) + \\mathtt{b}\\|_\\infty \\leqslant \\delta t \\frac{q}{2}(1+\\rho)^2 + \\frac{1}{2} + k"
+  },
+  {
+   "n": 19,
+   "where": "Eq. (14)",
+   "truth": "\\lambda M > \\delta t \\frac{q}{2}(1+\\rho)^2 + \\frac{1}{2} + k, \\ m_{sk} \\geqslant 2(|\\mathcal{B}| + \\lceil \\lambda \\rceil) \\ . \\quad (14)"
+  },
+  {
+   "n": 20,
+   "where": "Proposition 2, last sentence and final displayed equation",
+   "truth": "Let's assume that $\\mathtt{DR}_2(\\mathtt{ct}'_\\star) + \\mathtt{b}$ is given in $\\mathcal{B}_{sk}$, with $\\|\\mathtt{b}\\|_\\infty \\leqslant k$. Then, $\\mathtt{FastBconvSK}(\\mathtt{DR}_2(\\mathtt{ct}'_\\star) + \\mathtt{b}, \\mathcal{B}_{sk}, q) = (\\mathtt{DR}_2(\\mathtt{ct}'_\\star) + \\mathtt{b}) \\bmod q \\ .$"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "page": "2026-2005-p22",
+ "items": [
+  {
+   "n": 1,
+   "where": "left column, 1st displayed equation (FFN)",
+   "truth": "\\mathsf{FFN}(\\mathbf{X}) = F(\\mathbf{X}\\mathbf{W}_1 + \\mathbf{b}_1)\\mathbf{W}_2 + \\mathbf{b}_2,"
+  },
+  {
+   "n": 2,
+   "where": "left column, line after FFN equation",
+   "truth": "where $\\mathbf{W}_1 \\in \\mathbb{R}^{d \\times d_{\\mathrm{FFN}}}$, $\\mathbf{b}_1 \\in \\mathbb{R}^{d_{\\mathrm{FFN}}}$, $\\mathbf{W}_2 \\in \\mathbb{R}^{d_{\\mathrm{FFN}} \\times d}$, $\\mathbf{b}_2 \\in \\mathbb{R}^{d}$. In typical modern transformers, $F = \\mathsf{GELU}$, where"
+  },
+  {
+   "n": 3,
+   "where": "left column, 2nd displayed equation, first part (GELU)",
+   "truth": "\\mathsf{GELU}(x) = 0.5x\\left(1 + \\mathsf{Erf}\\left(\\tfrac{x}{\\sqrt{2}}\\right)\\right),"
+  },
+  {
+   "n": 4,
+   "where": "left column, 2nd displayed equation, second part (Erf)",
+   "truth": "\\mathsf{Erf}(x) = \\tfrac{2}{\\sqrt{\\pi}} \\int_0^x e^{-u^2}\\, du."
+  },
+  {
+   "n": 5,
+   "where": "left column, 'Layer Normalization (LayerNorm).' paragraph",
+   "truth": "LayerNorm normalizes each token vector $\\mathbf{x} \\in \\mathbb{R}^d$ by its mean $\\mu$ and standard deviation $\\sigma$, then applies a learned affine rescaling $(\\mathbf{g}, \\mathbf{b})$:"
+  },
+  {
+   "n": 6,
+   "where": "left column, 3rd displayed equation (LayerNorm)",
+   "truth": "\\mathsf{LayerNorm}(\\mathbf{x}) = \\frac{\\mathbf{g}}{\\sigma} * (\\mathbf{x} - \\mu) + \\mathbf{b},"
+  },
+  {
+   "n": 7,
+   "where": "left column, 4th displayed equation, first part (mu)",
+   "truth": "\\mu = \\frac{1}{d} \\sum_{i=1}^{d} \\mathbf{x}[i],"
+  },
+  {
+   "n": 8,
+   "where": "left column, 4th displayed equation, second part (sigma)",
+   "truth": "\\sigma = \\sqrt{\\frac{1}{d} \\sum_{i=1}^{d} (\\mathbf{x}[i] - \\mu)^2 + \\varepsilon},"
+  },
+  {
+   "n": 9,
+   "where": "left column, text after sigma equation",
+   "truth": "where $*$ denotes element-wise product and $\\varepsilon$ is a small constant added for numerical stability. The only non-polynomial bottleneck is the division by $\\sigma$ (\\S4.3)."
+  },
+  {
+   "n": 10,
+   "where": "left column, 'Transformer Block.' paragraph, last sentence",
+   "truth": "A block with input $\\mathbf{X} \\in \\mathbb{R}^{m \\times d}$ computes:"
+  },
+  {
+   "n": 11,
+   "where": "left column, 5th and 6th displayed equations (Y and Block)",
+   "truth": "\\mathbf{Y} = \\mathsf{LayerNorm}(\\mathbf{X} + \\mathsf{MHA}(\\mathbf{X})), \\qquad \\mathsf{Block}(\\mathbf{X}) = \\mathsf{LayerNorm}(\\mathbf{Y} + \\mathsf{FFN}(\\mathbf{Y}))."
+  },
+  {
+   "n": 12,
+   "where": "Section D, 1st paragraph, first two sentences",
+   "truth": "A $(t,n)$-SS scheme distributes a secret $x \\in \\mathbb{Z}_p$ into $n$ shares such that only sets of $\\geq t$ shares can reconstruct $x$. We primarily use $(2,2)$ additive SS, denoted $[\\![x]\\!]$, where $[\\![x]\\!]_0 + [\\![x]\\!]_1 = x \\bmod p$."
+  },
+  {
+   "n": 13,
+   "where": "Section D, 1st paragraph, RSS sentence",
+   "truth": "the common $(2,3)$-RSS setting, denoted $\\langle x \\rangle$, provides efficient multiplication and lightweight malicious-security checks through redundancy."
+  },
+  {
+   "n": 14,
+   "where": "Section D, 2nd and 3rd paragraphs",
+   "truth": "\\emph{HE} allows computation directly on ciphertexts $[x]$. ... Leading HE schemes BFV [127, 128] and CKKS [129, 130] are ring-LWE-based and support \\emph{single-instruction multiple-data (SIMD) batching}"
+  },
+  {
+   "n": 15,
+   "where": "Table 3, caption, header and footnote",
+   "truth": "Table 3: Commonly Supported Settings by Backends | header groups: Backend (Example) | Security (2PC, (2+1)PC, 3PC) | Deployment (Obliv., Outs., NI) | footnote: Obliv. = Oblivious; Outs. = Outsourced; NI = Noninteractive."
+  },
+  {
+   "n": 16,
+   "where": "Table 3 row 'Hybrid HE-MPC' (filled = ●, empty = ○; columns 2PC, (2+1)PC, 3PC | Obliv., Outs., NI)",
+   "truth": "Hybrid HE-MPC [31] | ● ○ ○ | ● ○ ○"
+  },
+  {
+   "n": 17,
+   "where": "Table 3 row 'OT-Based MPC'",
+   "truth": "OT-Based MPC [82] | ● ○ ○ | ● ● ○"
+  },
+  {
+   "n": 18,
+   "where": "Table 3 row 'Dealer-Aided MPC'",
+   "truth": "Dealer-Aided MPC [47] | ○ ● ○ | ● ● ○"
+  },
+  {
+   "n": 19,
+   "where": "Table 3 row 'Pure-SS'",
+   "truth": "Pure-SS [51] | ● ● ● | ● ● ○"
+  },
+  {
+   "n": 20,
+   "where": "Table 3 row 'Pure-HE'",
+   "truth": "Pure-HE [33] | ● ○ ○ | ● ○ ●"
+  }
+ ]
+}

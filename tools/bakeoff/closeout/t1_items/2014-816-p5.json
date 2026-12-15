@@ -1,0 +1,105 @@
+{
+ "page": "2014-816-p5",
+ "items": [
+  {
+   "n": 1,
+   "where": "top paragraph, 1st sentence",
+   "truth": "In particular $\\mathbf{D} \\bmod (3, P_i(X))$ is invertible except with probability $1/(q-1)$."
+  },
+  {
+   "n": 2,
+   "where": "top paragraph, 2nd sentence",
+   "truth": "By a union bound, $\\mathbf{D}$ is invertible modulo both $(3, P_1(X))$ and $(3, P_2(X))$, except with negligible probability $2/(q-1) = 2/(3^{N/2} - 1)$."
+  },
+  {
+   "n": 3,
+   "where": "top paragraph, last sentence",
+   "truth": "Indeed, Hensel lemma extends to matrices over $\\mathcal{R}$, considering that a matrix $\\mathbf{M} \\in \\mathcal{R}_Q^{k \\times k}$ is invertible if and only if its determinant over $\\mathcal{R}_Q$ is invertible."
+  },
+  {
+   "n": 4,
+   "where": "Section 3, 1st paragraph, sentences 1-2 (citation and parameters)",
+   "truth": "(see [4,32,3]). LWE symmetric encryption is parametrized by a dimension $n$, a message-modulus $t \\geqslant 2$, a ciphertext modulus $q = n^{O(1)}$ and a randomized rounding function $\\chi \\colon \\mathbb{R} \\to \\mathbb{Z}$."
+  },
+  {
+   "n": 5,
+   "where": "Section 3, 1st paragraph, sentences 3-4",
+   "truth": "The message space of the scheme is $\\mathbb{Z}_t$. (Typically, the rounding function has error distribution $|\\chi(x) - x| < q/2t$, and $t = 2$ is used to encrypt message bits.)"
+  },
+  {
+   "n": 6,
+   "where": "Section 3, 1st paragraph, last two sentences",
+   "truth": "The (secret) key of the encryption scheme is a vector $\\mathbf{s} \\in \\mathbb{Z}_q^n$, which may be chosen uniformly at random, or as a random short vector. The encryption of a message $m \\in \\mathbb{Z}_t$ under key $\\mathbf{s} \\in \\mathbb{Z}_q^n$ is"
+  },
+  {
+   "n": 7,
+   "where": "Eq. (1)",
+   "truth": "\\mathsf{LWE}_{\\mathbf{s}}^{t/q}(m) = (\\mathbf{a}, \\chi(\\mathbf{a} \\cdot \\mathbf{s} + mq/t) \\bmod q) \\in \\mathbb{Z}_q^{n+1}"
+  },
+  {
+   "n": 8,
+   "where": "paragraph after Eq. (1)",
+   "truth": "where $\\mathbf{a} \\leftarrow \\mathbb{Z}_q^n$ is chosen uniformly at random. Notice that when $t$ divides $q$, the encryption of $m$ equals $(\\mathbf{a}, \\mathbf{a} \\cdot \\mathbf{s} + e + mq/t \\bmod q)$, where the error $e$ is chosen according to a fixed noise distribution $\\chi(0)$."
+  },
+  {
+   "n": 9,
+   "where": "Eq. (2) (left bracket floor, right bracket ceiling)",
+   "truth": "m' = \\lfloor t(b - \\mathbf{a} \\cdot \\mathbf{s})/q \\rceil \\bmod t \\in \\mathbb{Z}_t."
+  },
+  {
+   "n": 10,
+   "where": "paragraph after Eq. (2), 2nd sentence",
+   "truth": "The error of a ciphertext $(\\mathbf{a}, b) \\in \\mathsf{LWE}_{\\mathbf{s}}^{t/q}(m)$ is the random variable $\\mathsf{err}(\\mathbf{a}, b) = (b - \\mathbf{a} \\cdot \\mathbf{s} - mq/t) \\bmod q$ describing the rounding error, reduced modulo $q$ to the centered interval $[-q/2, q/2]$."
+  },
+  {
+   "n": 11,
+   "where": "paragraph after Eq. (2), 3rd-4th sentences",
+   "truth": "Notice that the error $\\mathsf{err}(\\mathbf{a}, b)$ depends not just on $(\\mathbf{a}, b)$, but also on $\\mathbf{s}, q, t$ and $m$. Also, in the absence of any restriction on the error, a ciphertext $(\\mathbf{a}, b) \\in \\mathsf{LWE}_{\\mathbf{s}}^{t/q}(m)$ can be any vector in $\\mathbb{Z}_q^{n+1}$."
+  },
+  {
+   "n": 12,
+   "where": "paragraph after Eq. (2), last two sentences",
+   "truth": "We write $\\mathsf{LWE}_{\\mathbf{s}}^{t/q}(m, E)$ to denote the set of all ciphertexts $\\mathbf{c} \\in \\mathsf{LWE}_{\\mathbf{s}}^{t/q}(m)$ with error bounded by $|\\mathsf{err}(\\mathbf{c})| < E$. It is easy to check that for all $(\\mathbf{a}, b) \\in \\mathsf{LWE}_{\\mathbf{s}}^{t/q}(m, q/2t)$, the decryption procedure correctly recovers the encrypted message:"
+  },
+  {
+   "n": 13,
+   "where": "unnumbered display after Eq. (2) (all three bracket pairs: floor on left, ceiling on right)",
+   "truth": "\\lfloor t(b - \\mathbf{a} \\cdot \\mathbf{s})/q \\rceil \\bmod t = \\left\\lfloor \\frac{t}{q} \\cdot \\left( \\frac{q}{t} m + e \\right) \\right\\rceil = \\left\\lfloor m + \\frac{t}{q} e \\right\\rceil = m \\bmod t"
+  },
+  {
+   "n": 14,
+   "where": "line after that display",
+   "truth": "because $\\frac{t}{q}|e| < 1/2$."
+  },
+  {
+   "n": 15,
+   "where": "'Modulus switching.' paragraph, inline",
+   "truth": "randomized rounding function $[\\cdot]_{Q:q} \\colon \\mathbb{Z}_Q \\to \\mathbb{Z}_q$ defined as"
+  },
+  {
+   "n": 16,
+   "where": "unnumbered display defining [x]_{Q:q} (both brackets around qx/Q are floor)",
+   "truth": "[x]_{Q:q} = \\lfloor qx/Q \\rfloor + B"
+  },
+  {
+   "n": 17,
+   "where": "paragraph after that display, 1st sentence (floor brackets)",
+   "truth": "where $B \\in \\{0, 1\\}$ is a Bernoulli random variable with $\\Pr\\{B = 1\\} = (qx/Q) - \\lfloor qx/Q \\rfloor \\in [0, 1)$."
+  },
+  {
+   "n": 18,
+   "where": "same paragraph, 2nd-3rd sentences (floor brackets)",
+   "truth": "Notice that $\\mathbb{E}[[x]_{Q:q}] = \\lfloor qx/Q \\rfloor + \\mathbb{E}[B] = qx/Q$ and $|[x]_{Q:q} - (qx/Q)| < 1$ with probability 1. In particular, the rounding error $[x]_{Q:q} - (qx/Q)$ is subgaussian of parameter $\\sqrt{2\\pi}$."
+  },
+  {
+   "n": 19,
+   "where": "Eq. (3)",
+   "truth": "\\mathsf{ModSwitch}(\\mathbf{a}, b) = [(\\mathbf{a}, b)]_{Q:q} = (([a_1]_{Q:q}, \\ldots, [a_n]_{Q:q}), [b]_{Q:q})."
+  },
+  {
+   "n": 20,
+   "where": "Lemma 5",
+   "truth": "For any $\\mathbf{s} \\in \\mathbb{Z}_q^n$, $m \\in \\mathbb{Z}_t$ and ciphertext $\\mathbf{c} \\in \\mathsf{LWE}_{\\mathbf{s}}^{t/Q}(m)$ with subgaussian error of parameter $\\sigma$, the rounding $\\mathsf{ModSwitch}(\\mathbf{c}) = [\\mathbf{c}]_{Q:q}$ is a $\\mathsf{LWE}_{\\mathbf{s}}^{t/q}(m)$ ciphertext with subgaussian error of parameter $\\sqrt{(q\\sigma/Q)^2 + 2\\pi(||\\mathbf{s}||^2 + 1)}$."
+  }
+ ]
+}

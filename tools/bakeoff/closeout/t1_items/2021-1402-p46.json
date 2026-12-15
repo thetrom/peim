@@ -1,0 +1,105 @@
+{
+ "page": "2021-1402-p46",
+ "items": [
+  {
+   "n": 1,
+   "where": "Letter list, line 'q'",
+   "truth": "$q$: ciphertext modulus, $q = 2^{\\Omega}$ where $\\Omega$ is the bit-precision for the representation;"
+  },
+  {
+   "n": 2,
+   "where": "Letter list, line 'p'",
+   "truth": "$p$: plaintext modulus such that $p \\mid q$."
+  },
+  {
+   "n": 3,
+   "where": "Table row 1",
+   "truth": "$\\cdot$ | external product | Section 1.1"
+  },
+  {
+   "n": 4,
+   "where": "Table row 2 (floor)",
+   "truth": "$\\lfloor x \\rfloor$ | largest integer $\\leqslant x$ | Section 1.3"
+  },
+  {
+   "n": 5,
+   "where": "Table row 3 (ceiling)",
+   "truth": "$\\lceil x \\rceil$ | smallest integer $\\geqslant x$ | Section 1.3"
+  },
+  {
+   "n": 6,
+   "where": "Table row 4 (nearest-integer bracket: floor on left, ceiling on right)",
+   "truth": "$\\lfloor x \\rceil$ | nearest integer to $x$ | Section 1.3"
+  },
+  {
+   "n": 7,
+   "where": "Table row 5",
+   "truth": "$\\Phi(X)$ | cyclotomic polynomial | Section 1.1"
+  },
+  {
+   "n": 8,
+   "where": "Table row 6",
+   "truth": "$\\mathbb{B}$ | $\\mathbb{B} = \\{0, 1\\}$ | Section 1.3"
+  },
+  {
+   "n": 9,
+   "where": "Table row 7",
+   "truth": "$\\mathbb{B}_N[X]$ | $\\mathbb{B}_N[X] = \\mathbb{B}[X]/(X^N + 1)$ | Section 1.3"
+  },
+  {
+   "n": 10,
+   "where": "Table row 8",
+   "truth": "$\\mathbf{G}$ | gadget matrix | Section 4.1.3"
+  },
+  {
+   "n": 11,
+   "where": "Table row 9",
+   "truth": "$\\mathcal{P}$ | $\\mathcal{P} = \\mathbb{T}_p$ (plaintext space) | Section 2.1"
+  },
+  {
+   "n": 12,
+   "where": "Table row 10",
+   "truth": "$\\bar{\\mathcal{P}}$ | $\\bar{\\mathcal{P}} = \\mathbb{Z}/p\\mathbb{Z}$ | Section 4.1.3"
+  },
+  {
+   "n": 13,
+   "where": "Table row 11",
+   "truth": "$\\mathcal{P}_N[X]$ | $\\mathcal{P}_N[X] = \\mathcal{P}[X]/(X^N + 1)$ | Section 3.1"
+  },
+  {
+   "n": 14,
+   "where": "Table row 12",
+   "truth": "$\\bar{\\mathcal{P}}_N[X]$ | $\\bar{\\mathcal{P}}_N[X] = \\bar{\\mathcal{P}}[X]/(X^N + 1)$ | Section 4.2.3"
+  },
+  {
+   "n": 15,
+   "where": "Table row 13",
+   "truth": "$\\mathbb{R}_N[X]$ | $\\mathbb{R}_N[X] = \\mathbb{R}[X]/(X^N + 1)$ | Section 1.1"
+  },
+  {
+   "n": 16,
+   "where": "Table row 14",
+   "truth": "$\\mathbb{T}$ | $\\mathbb{T} = \\mathbb{R}/\\mathbb{Z}$ (real torus) | Section 1.1"
+  },
+  {
+   "n": 17,
+   "where": "Table row 15",
+   "truth": "$\\mathbb{T}_q$ | $\\mathbb{T}_q = \\frac{1}{q}\\mathbb{Z}/\\mathbb{Z}$ (discretized torus) | Section 2.1"
+  },
+  {
+   "n": 18,
+   "where": "Table row 16",
+   "truth": "$\\mathbb{T}_N[X]$ | $\\mathbb{T}_N[X] = \\mathbb{T}[X]/(X^N + 1)$ | Section 1.1"
+  },
+  {
+   "n": 19,
+   "where": "Table row 17",
+   "truth": "$\\mathbb{T}_{N,q}[X]$ | $\\mathbb{T}_{N,q}[X] = \\mathbb{T}_q[X]/(X^N + 1)$ | Section 3.1"
+  },
+  {
+   "n": 20,
+   "where": "Table row 18",
+   "truth": "$\\mathbb{Z}_N[X]$ | $\\mathbb{Z}_N[X] = \\mathbb{Z}[X]/(X^N + 1)$ | Section 1.1"
+  }
+ ]
+}

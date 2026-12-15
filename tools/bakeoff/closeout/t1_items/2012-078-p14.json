@@ -1,0 +1,100 @@
+{
+ "page": "2012-078-p14",
+ "items": [
+  {
+   "n": 1,
+   "where": "Proof of Theorem 4.2, lines 1-2, inline",
+   "truth": "Let $E_i$ be a bound on the noise in the ciphertext after the evaluation of the $i^{\\text{th}}$ level of gates."
+  },
+  {
+   "n": 2,
+   "where": "Proof of Theorem 4.2, 2nd paragraph, line 1, inline",
+   "truth": "By Lemma 3.1, $E_0 = N \\cdot B = O(n\\log q)\\cdot B$."
+  },
+  {
+   "n": 3,
+   "where": "Proof of Theorem 4.2, 2nd paragraph, line 2, inline",
+   "truth": "starting from the point where $E \\ge (n\\log^2 q)\\cdot B$, it will hold that $E_{i+1} = O(n\\log q)\\cdot E_i$."
+  },
+  {
+   "n": 4,
+   "where": "Proof of Theorem 4.2, 2nd paragraph, lines 2-3, inline",
+   "truth": "We get that $E_L = (O(n\\log q))^{L+O(1)}\\cdot B$."
+  },
+  {
+   "n": 5,
+   "where": "Proof of Theorem 4.2, last line, inline (floor brackets)",
+   "truth": "By Lemma 3.2, decryption will succeed if $E_L < \\lfloor q/2\\rfloor/2$ and the theorem follows."
+  },
+  {
+   "n": 6,
+   "where": "Section 4.2, first paragraph, prose with citation",
+   "truth": "Fully homomorphic encryption follows using the bootstrapping theorem (Theorem 2.2). ... previous works (e.g. [BV11b, Lemma 4.5]):"
+  },
+  {
+   "n": 7,
+   "where": "Lemma 4.4",
+   "truth": "For all $\\mathbf{c}$, the function $f_{\\mathbf{c}}(\\mathbf{s}) = \\mathsf{SI\\text{-}HE.Dec}_{\\mathbf{s}}(\\mathbf{c})$ can be implemented by a circuit of depth $O(\\log n + \\log\\log q)$."
+  },
+  {
+   "n": 8,
+   "where": "Sentence between Lemma 4.4 and Corollary 4.5, prose",
+   "truth": "An immediate corollary follows from Theorem 2.2, Theorem 4.2 and Lemma 4.4:"
+  },
+  {
+   "n": 9,
+   "where": "Corollary 4.5, line 1, inline",
+   "truth": "Let $n, q, \\chi, B$ be such that $|\\chi| \\le B$ and $q/B \\ge (n\\log q)^{O(\\log n+\\log\\log q)}$."
+  },
+  {
+   "n": 10,
+   "where": "Corollary 4.5, line 2, inline",
+   "truth": "based on the $\\mathsf{DLWE}_{n,q,\\chi}$ assumption."
+  },
+  {
+   "n": 11,
+   "where": "Corollary 4.5, 2nd paragraph, prose",
+   "truth": "Furthermore, if $\\mathsf{SI\\text{-}HE}$ is weak circular secure, then the same assumption implies full (non leveled) homomorphism."
+  },
+  {
+   "n": 12,
+   "where": "Paragraph beginning 'Finally', inline",
+   "truth": "reduce security from $\\mathsf{GapSVP}$ using Corollary 2.1, by choosing $q = \\tilde{O}(2^{n/2})$ and $B = q/(n\\log q)^{O(\\log n+\\log\\log q)} = q/n^{O(\\log n)}$:"
+  },
+  {
+   "n": 13,
+   "where": "Corollary 4.6, inline",
+   "truth": "worst case hardness of the $\\mathsf{GapSVP}_{n^{O(\\log n)}}$ problem."
+  },
+  {
+   "n": 14,
+   "where": "Paragraph '(Leveled) Fully Homomorphic Encryption without Bootstrapping.', last line, inline",
+   "truth": "Following [BGV12], ... based on the classical worst case hardness of $\\mathsf{GapSVP}_{2^{n^{\\epsilon}}}$, for any $\\epsilon > 0$."
+  },
+  {
+   "n": 15,
+   "where": "Optimizations, item 1, inline",
+   "truth": "Our tensored secret key $\\tilde{\\mathbf{s}}_{i-1}$ is obtained by tensoring a vector with itself."
+  },
+  {
+   "n": 16,
+   "where": "Optimizations, item 1, inline (binomial coefficient)",
+   "truth": "can be represented by only $\\binom{n_s}{2}$ (as opposed to our $n_s^2$), saving a factor of (almost) 2 in the representation length."
+  },
+  {
+   "n": 17,
+   "where": "Optimizations, item 2, lines 1-2, inline",
+   "truth": "When $B \\ll q$, some improvement can be achieved by using LWE in Hermite normal form. It is known (see e.g. [ACPS09])"
+  },
+  {
+   "n": 18,
+   "where": "Optimizations, item 2, line 3, inline",
+   "truth": "we sample $\\mathbf{s} \\xleftarrow{\\$} \\chi^n$ (instead of uniformly in $\\mathbb{Z}_q^n$)."
+  },
+  {
+   "n": 19,
+   "where": "Optimizations, item 2, last line, inline",
+   "truth": "$O(n\\log B)$ bits to represent $\\mathsf{BitDecomp}(\\mathbf{s})$, and its norm goes down accordingly."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "page": "2024-127-p6",
+ "items": [
+  {
+   "n": 1,
+   "where": "Section heading 2.2 (left column, top)",
+   "truth": "2.2 IND-CPA$^{\\mathsf{D}}$ Security"
+  },
+  {
+   "n": 2,
+   "where": "Sec. 2.2 paragraph, first sentence",
+   "truth": "IND-CPA$^{\\mathsf{D}}$ security, introduced in [37], augments IND-CPA security"
+  },
+  {
+   "n": 3,
+   "where": "Sec. 2.2 paragraph, inline pair of plaintexts and following clause",
+   "truth": "the underlying pair of plaintexts $(m_0, m_1)$, where $m_b$ is the encrypted plaintext (possibly the result of some prior evaluations) for $b$ being the challenge bit"
+  },
+  {
+   "n": 4,
+   "where": "Algorithm 1 header",
+   "truth": "Algorithm 1 Encryption oracle $\\mathcal{O}_{\\mathsf{Enc}}(m_0, m_1; \\mathsf{pk}, b, i)$"
+  },
+  {
+   "n": 5,
+   "where": "line 1 of Algorithm 1",
+   "truth": "$\\mathsf{ct} \\leftarrow \\mathsf{Enc}_{\\mathsf{pk}}(m_b)$"
+  },
+  {
+   "n": 6,
+   "where": "line 2 of Algorithm 1",
+   "truth": "$S[i] := (m_0, m_1, \\mathsf{ct})$"
+  },
+  {
+   "n": 7,
+   "where": "lines 3-4 of Algorithm 1",
+   "truth": "3: $i := i + 1$ ; 4: return $\\mathsf{ct}, i$"
+  },
+  {
+   "n": 8,
+   "where": "Algorithm 2 header (note lower-case 'eval' subscript)",
+   "truth": "Algorithm 2 Evaluation oracle $\\mathcal{O}_{\\mathsf{eval}}(C, i_1, \\ldots, i_k; b, S)$"
+  },
+  {
+   "n": 9,
+   "where": "line 1 of Algorithm 2",
+   "truth": "$\\mathsf{ct} \\leftarrow \\mathsf{Eval}_{\\mathsf{pk}}(C, S[i_1].\\mathsf{ct}, \\ldots, S[i_k].\\mathsf{ct})$"
+  },
+  {
+   "n": 10,
+   "where": "line 2 of Algorithm 2",
+   "truth": "$r_0 := C(S[i_1].m_0, \\ldots, S[i_k].m_0)$"
+  },
+  {
+   "n": 11,
+   "where": "line 3 of Algorithm 2",
+   "truth": "$r_1 := C(S[i_1].m_1, \\ldots, S[i_k].m_1)$"
+  },
+  {
+   "n": 12,
+   "where": "line 4 of Algorithm 2",
+   "truth": "$S[i] := (r_0, r_1, \\mathsf{ct})$"
+  },
+  {
+   "n": 13,
+   "where": "Algorithm 3 header",
+   "truth": "Algorithm 3 Decryption oracle $\\mathcal{O}_{\\mathsf{Dec}}(j; \\mathsf{sk}, S)$"
+  },
+  {
+   "n": 14,
+   "where": "line 1 of Algorithm 3",
+   "truth": "if $S[j].m_0 = S[j].m_1$ then"
+  },
+  {
+   "n": 15,
+   "where": "lines 2 and 5 of Algorithm 3",
+   "truth": "2: $m \\leftarrow \\mathsf{Dec}_{\\mathsf{sk}}(S[j].\\mathsf{ct})$ ; 5: return $\\perp$"
+  },
+  {
+   "n": 16,
+   "where": "Definition 2.3, inline text before the display",
+   "truth": "Let $\\Pi = (\\mathsf{KeyGen}, \\mathsf{Enc}, \\mathsf{Dec}, \\mathsf{Eval})$ be an FHE scheme. For an adversary $\\mathcal{A}$ that is given access to the (stateful) oracles $\\mathcal{O}_{\\mathsf{Enc}}$, $\\mathcal{O}_{\\mathsf{Eval}}$ and $\\mathcal{O}_{\\mathsf{Dec}}$ defined above, we define the advantage $\\mathsf{Adv}^{\\mathsf{INDCPAD}}(\\mathcal{A})$"
+  },
+  {
+   "n": 17,
+   "where": "Definition 2.3, displayed equation (unnumbered, bottom of left column)",
+   "truth": "\\left| 2 \\cdot \\Pr\\left[ b = b' \\,\\middle|\\, \\begin{array}{c} (\\mathsf{pk}, \\mathsf{sk}) \\leftarrow \\mathsf{KeyGen}; \\\\ b \\leftarrow \\mathcal{U}(\\{0,1\\}); \\\\ b' \\leftarrow \\mathcal{A}^{\\mathcal{O}_{\\mathsf{Enc}}, \\mathcal{O}_{\\mathsf{Eval}}, \\mathcal{O}_{\\mathsf{Dec}}}(\\mathsf{pk}) \\end{array} \\right] - 1 \\right| ."
+  },
+  {
+   "n": 18,
+   "where": "Definition 2.4, inline text before the display",
+   "truth": "with $b$ fixed to 0, we define the success probability $\\mathsf{Succ}^{\\mathsf{KRD}}(\\mathcal{A})$ against the KR$^{\\mathsf{D}}$ security of $\\Pi$ as:"
+  },
+  {
+   "n": 19,
+   "where": "Definition 2.4, displayed equation (unnumbered, right column)",
+   "truth": "\\left| \\Pr\\left[ \\mathsf{sk} = \\mathsf{sk}' \\,\\middle|\\, \\begin{array}{c} (\\mathsf{pk}, \\mathsf{sk}) \\leftarrow \\mathsf{KeyGen}; b = 0; \\\\ \\mathsf{sk}' \\leftarrow \\mathcal{A}^{\\mathcal{O}_{\\mathsf{Enc}}, \\mathcal{O}_{\\mathsf{Eval}}, \\mathcal{O}_{\\mathsf{Dec}}}(\\mathsf{pk}, b) \\end{array} \\right] \\right| ."
+  },
+  {
+   "n": 20,
+   "where": "Sec. 3.1 bullet list (bullets 2, 4, 6) and the sentence after it; the bracket in the Delta bullet is nearest-integer: floor on the left, ceiling on the right",
+   "truth": "$\\mathcal{R}$: the base ring, of the form $\\mathbb{Z}[X]/\\Phi(X)$ for some cyclotomic polynomial of degree $N$; $\\mathcal{R}_q$: the quotient ring $\\mathcal{R}/q\\mathcal{R}$; $\\Delta = \\lfloor q/t \\rceil$: the scale factor. The RLWE key $\\mathbf{s} \\in \\{-1, 0, 1\\}^N \\subset \\mathcal{R}$ is chosen ternary, possibly sparse (i.e., with many 0's)."
+  }
+ ]
+}

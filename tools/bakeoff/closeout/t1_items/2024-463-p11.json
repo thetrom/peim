@@ -1,0 +1,105 @@
+{
+ "page": "2024-463-p11",
+ "items": [
+  {
+   "n": 1,
+   "where": "Table 5.1 row '\\lambda'",
+   "truth": "$\\lambda$ | Security level (classical) of the parameter set."
+  },
+  {
+   "n": 2,
+   "where": "Table 5.1 row 'N'",
+   "truth": "$N$ | Dimension of the $\\mathsf{RLWE}$ instance."
+  },
+  {
+   "n": 3,
+   "where": "Table 5.1 row 'n'",
+   "truth": "$n$ | Dimension of the $\\mathsf{LWE}$ instance, $n = kN$ when modelling $\\mathsf{GLWE}$."
+  },
+  {
+   "n": 4,
+   "where": "Table 5.1 row 'q'",
+   "truth": "$q$ | $\\mathsf{LWE}$ modulus. Largest ciphertext modulus for $\\mathsf{BGV}$, $\\mathsf{BFV}$, $\\mathsf{CKKS}$, $\\mathsf{DM}$ and $\\mathsf{CGGI}$."
+  },
+  {
+   "n": 5,
+   "where": "Table 5.1 row 'q_ks'",
+   "truth": "$q_{\\mathsf{ks}}$ | $\\mathsf{LWE}$ modulus used for key switching in $\\mathsf{DM}$ and $\\mathsf{CGGI}$ when $\\sigma = 3.19$."
+  },
+  {
+   "n": 6,
+   "where": "Table 5.1 row 'Q'",
+   "truth": "$Q$ | Largest modulus of the ciphertext space, for $\\mathsf{BGV}$, $\\mathsf{BFV}$, $\\mathsf{CKKS}$."
+  },
+  {
+   "n": 7,
+   "where": "Table 5.1 row 'P'",
+   "truth": "$P$ | Auxiliary (hybrid key switching) modulus for $\\mathsf{BGV}$, $\\mathsf{BFV}$, $\\mathsf{CKKS}$, with $q = PQ$ bounded according to security level."
+  },
+  {
+   "n": 8,
+   "where": "Table 5.1 row 't'",
+   "truth": "$t$ | $\\mathsf{BGV}$/$\\mathsf{BFV}$/$\\mathsf{DM}$/$\\mathsf{CGGI}$ plaintext modulus."
+  },
+  {
+   "n": 9,
+   "where": "Table 5.1 row '\\chi_s' (bold s subscript)",
+   "truth": "$\\chi_{\\mathbf{s}}$ | Probability distribution of the $\\mathsf{LWE}$ secret."
+  },
+  {
+   "n": 10,
+   "where": "Table 5.1 row '\\chi_e' (bold e subscript)",
+   "truth": "$\\chi_{\\mathbf{e}}$ | Probability distribution of the error of a fresh $\\mathsf{LWE}$ sample."
+  },
+  {
+   "n": 11,
+   "where": "Table 5.1 row '\\sigma'",
+   "truth": "$\\sigma$ | Standard deviation of the $\\mathsf{LWE}$ error distribution, also target standard deviation of the error distribution for ciphertexts after $\\mathsf{CKKS}$ bootstrapping."
+  },
+  {
+   "n": 12,
+   "where": "Table 5.1 row 'L'",
+   "truth": "$L$ | Level, number of maximal repeated multiplications supported."
+  },
+  {
+   "n": 13,
+   "where": "Table 5.1 row 'd_num'",
+   "truth": "$d_{num}$ | Number of digits used for hybrid key switching."
+  },
+  {
+   "n": 14,
+   "where": "Table 5.1 rows 'Scaling Factor' and 'Base prime size'",
+   "truth": "Scaling Factor | $\\mathsf{CKKS}$ scaling factor. ; Base prime size | Smallest modulus of the ciphertext space for $\\mathsf{CKKS}$."
+  },
+  {
+   "n": 15,
+   "where": "Table 5.1 caption",
+   "truth": "Table 5.1: Notation used in Tables 5.2, 5.3, 5.4, 5.5, 5.6, 5.7 and 5.8."
+  },
+  {
+   "n": 16,
+   "where": "1st paragraph below the table, first sentence",
+   "truth": "uniform ternary or Gaussian with standard deviation $\\sigma = 3.19$, to give $\\mathsf{LWE}$ parameter sets that target the Category 128, 192, and 256 security levels."
+  },
+  {
+   "n": 17,
+   "where": "1st paragraph below the table, second sentence",
+   "truth": "This table is suitable in but not limited to the $\\mathsf{BFV}$/$\\mathsf{BGV}$/$\\mathsf{CKKS}$ application settings where the error distribution standard deviation $\\sigma = 3.19$ is typically fixed, but the modulus $q$ can be varied."
+  },
+  {
+   "n": 18,
+   "where": "2nd paragraph below the table, second sentence",
+   "truth": "So, using a different fixed error distribution with standard deviation close to $\\sigma = 3.19$, such as a centered binomial distribution resulting from 42 fair coin tosses centered at 0, would yield similar values for the maximal $\\log_2(q)$ as in Table 5.2."
+  },
+  {
+   "n": 19,
+   "where": "3rd paragraph below the table, first sentence",
+   "truth": "In the $\\mathsf{DM}$/$\\mathsf{CGGI}$ setting, $q$ is typically fixed to either 32-bit or 64-bit, and the error standard deviation can be varied."
+  },
+  {
+   "n": 20,
+   "where": "3rd paragraph below the table, second sentence",
+   "truth": "Thus, in Table 5.3, we present the minimal log (base 2) of the error distribution standard deviation $\\sigma$, that can be used in dimension $n = k \\cdot N$, for modulus $q$, and for secret distributions that are either uniform binary, uniform ternary, or Gaussian, to give $\\mathsf{LWE}$ parameter sets that target the Category 128, 192, and 256 security levels."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "page": "2022-198-p13",
+ "items": [
+  {
+   "n": 1,
+   "where": "Algorithm 1 caption",
+   "truth": "Algorithm 1 Blind Rotation: AP [DM15, AP14]"
+  },
+  {
+   "n": 2,
+   "where": "line 1 of Algorithm 1",
+   "truth": "\\textbf{procedure } \\textsc{BlindRotate}\\mathtt{AP}(\\boldsymbol{f}, (\\vec{\\alpha}, \\beta), \\{\\mathtt{brk}_{i,j,v} = \\mathsf{RGSW}_{\\boldsymbol{z}}(Y^{v B_r^j s_i})\\}_{i,j,v})"
+  },
+  {
+   "n": 3,
+   "where": "line 2 of Algorithm 1",
+   "truth": "\\mathtt{acc} \\leftarrow (0, \\boldsymbol{f} \\cdot Y^{\\beta})"
+  },
+  {
+   "n": 4,
+   "where": "line 3 of Algorithm 1",
+   "truth": "\\textbf{for } (i = 0; i < n; i = i + 1) \\textbf{ do}"
+  },
+  {
+   "n": 5,
+   "where": "line 4 of Algorithm 1",
+   "truth": "\\textbf{for } (j = 0; j < \\log_{B_r}(q); j = j + 1) \\textbf{ do}"
+  },
+  {
+   "n": 6,
+   "where": "line 5 of Algorithm 1 (floor brackets on both sides)",
+   "truth": "\\alpha_{i,j} = \\lfloor \\alpha_i / B_r^j \\rfloor \\pmod{B_r}"
+  },
+  {
+   "n": 7,
+   "where": "line 6 of Algorithm 1",
+   "truth": "\\mathtt{acc} \\leftarrow \\mathtt{acc} \\circledast \\mathtt{brk}_{i,j\\alpha_{i,j}}"
+  },
+  {
+   "n": 8,
+   "where": "line 7 of Algorithm 1",
+   "truth": "\\textbf{return } \\mathtt{acc} = \\mathsf{RLWE}_{\\boldsymbol{z}}(\\boldsymbol{f} \\cdot Y^{u})"
+  },
+  {
+   "n": 9,
+   "where": "section 'GINX Blind Rotation', 1st sentence",
+   "truth": "GINX blind rotation [CGGI20, GINX16] is more efficient than AP when the secret key $\\vec{s}$ is set to a binary or ternary vector, but its performance degrades when using larger secret keys [MP21]."
+  },
+  {
+   "n": 10,
+   "where": "same paragraph, 3rd line",
+   "truth": "each secret key element $s_i \\in \\mathbb{Z}_q$, $i \\in [0, N-1]$, is expressed as subset-sum"
+  },
+  {
+   "n": 11,
+   "where": "same paragraph, inline subset-sum",
+   "truth": "s_i = \\sum_{j=0}^{|U|-1} u_j \\cdot s_{i,j} where $s_{i,j} \\in \\{0,1\\}$ and $U \\subset \\mathbb{Z}_q$"
+  },
+  {
+   "n": 12,
+   "where": "same paragraph, choices of U",
+   "truth": "$U = \\{1, 2, 4, \\ldots, 2^{k-1}\\}$. But one can also use $U = \\{1\\}$ and $U = \\{1, -1\\}$ for binary and ternary secrets, respectively [MP21]."
+  },
+  {
+   "n": 13,
+   "where": "1st displayed equation (unnumbered)",
+   "truth": "\\mathtt{brk}^{GINX} = \\{\\mathtt{brk}_{i,j} = \\mathsf{RGSW}_{\\boldsymbol{z}}(s_{i,j})\\}"
+  },
+  {
+   "n": 14,
+   "where": "text after 1st display",
+   "truth": "where $i = 0, \\ldots, n-1$ and $j = 0, \\ldots, |U|-1$. In the algorithm, $\\mathtt{acc}$ is initiated to $\\mathtt{acc} = \\mathsf{RLWE}_{Q,\\boldsymbol{z}}(\\boldsymbol{f} \\cdot Y^{\\beta}) = (0, \\boldsymbol{f} \\cdot Y^{\\beta})$ and updated as"
+  },
+  {
+   "n": 15,
+   "where": "2nd displayed equation (unnumbered)",
+   "truth": "\\mathtt{acc} \\leftarrow \\mathtt{acc} + (Y^{\\alpha_i u_j} - 1) \\cdot (\\mathtt{acc} \\circledast \\mathsf{RGSW}_{\\boldsymbol{z}}(s_{i,j}))."
+  },
+  {
+   "n": 16,
+   "where": "paragraph after 2nd display",
+   "truth": "If $s_{i,j} = 1$, then $\\mathtt{acc} \\circledast \\mathsf{RGSW}_{\\boldsymbol{z}}(1)$ is equal to $\\mathtt{acc}$ and the accumulator is updated to $Y^{\\alpha_i u_j} \\cdot \\mathtt{acc}$. Repeating this procedure for all $j \\in [0, |U|-1]$ results in $Y^{\\alpha_i s_i} \\cdot \\mathtt{acc}$."
+  },
+  {
+   "n": 17,
+   "where": "line 1 of Algorithm 2 (caption: Blind Rotation: GINX [CGGI20, GINX16, MP21])",
+   "truth": "\\textbf{procedure } \\textsc{BlindRotate}\\mathtt{GINX}(\\boldsymbol{f}, (\\vec{\\alpha}, \\beta), \\{\\mathtt{brk}_{i,j} = \\mathsf{RGSW}_{\\boldsymbol{z}}(s_{i,j}) \\mid s_i = \\sum s_{i,j} u_j\\})"
+  },
+  {
+   "n": 18,
+   "where": "line 4 of Algorithm 2",
+   "truth": "\\textbf{for } (j = 0; j < |U|; j = j + 1) \\textbf{ do}"
+  },
+  {
+   "n": 19,
+   "where": "line 5 of Algorithm 2",
+   "truth": "\\mathtt{acc} \\leftarrow \\mathtt{acc} + (Y^{\\alpha_i u_j} - 1) \\cdot (\\mathtt{acc} \\circledast \\mathtt{brk}_{i,j})"
+  },
+  {
+   "n": 20,
+   "where": "last paragraph, citations",
+   "truth": "However, it is only optimized for ternary keys [KDE$^{+}$21, BIP$^{+}$22] and cannot be efficiently extended to larger keys. A variant of GINX was proposed in [JP22], which is a generalization of methods in [MP21] and [KDE$^{+}$21]"
+  }
+ ]
+}
