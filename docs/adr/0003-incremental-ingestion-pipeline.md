@@ -157,7 +157,7 @@ The keyword index is one SQLite file using its built-in full-text search: no ser
 
 **No embedding index in the first version** (settled by T3). With Claude answering, keyword search and reading found the answer to every one of the 45 questions that had one, so a vector search as a second finder had nothing to add; answering from retrieved passages scored 28 of 50 [measured]. If an embedding index is wanted later it is one more disposable file in `index/`, and what it returns is a pointer to a page that still has to be read (ADR 0002, Amendment 1, A4). The trigger for looking again is under "When to look again".
 
-**Open until closeout (T4):** rule 4 of ADR 0002. As proposed here, no model-written graph, summary or description is stored anywhere in the library.
+**Rule 4 of ADR 0002 is closed (closeout T4):** no model-written graph, summary or description is stored anywhere in the library. RAG-Anything with its equation pass scored 30 of 50 with Claude answering, against 50 for keyword search and reading.
 
 ### 7. Moving the 45 papers already on file
 
@@ -175,7 +175,7 @@ The parsed pages from the bake-off become the first evidence layer; they were ma
 
 | Alternative | Why not |
 | --- | --- |
-| Adopt PaperQA2 or RAG-Anything as the whole pipeline | Both bundle ingestion, storage and answering. Both scored below keyword search with more unsupported statements [measured, small model, RAG-Anything without its equation pass; T4 completes that]. Both keep their own storage format, which would make the library theirs and not ours. Either can still be pointed at `evidence/` later as an extra tool. |
+| Adopt PaperQA2 or RAG-Anything as the whole pipeline | Both bundle ingestion, storage and answering. Both scored below keyword search with more unsupported statements [measured: PaperQA2 with a small model; RAG-Anything with its equation pass over 30 of 45 papers scored 26 of 50 with a small model and 30 of 50 with Claude answering]. Both keep their own storage format, which would make the library theirs and not ours. Either can still be pointed at `evidence/` later as an extra tool. |
 | Have Claude read every page image as the reader | See Decision 1. Slower, costs usage on every page of every paper, and general vision models rewrite. |
 | Answer with a model on RunPod | Would need a GPU running whenever Hector asks a question, and a weaker model than the one he already uses. |
 | Parse only new papers when the reader changes | Leaves a mixed library. Re-reading costs cents. |

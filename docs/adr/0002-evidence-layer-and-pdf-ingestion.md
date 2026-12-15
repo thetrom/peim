@@ -139,7 +139,13 @@ The caveats listed under Amendment 1 were tested in a confirming round. Plan, wi
 
 **B6. Models.** A cheap Claude model may be used to find pages. The strong model reads and answers. Measured: cheap model alone 48 of 50 with a false "the paper does not say" and a copied reader error; cheap finder with strong reader 50 of 50. Details and token costs are in ADR 0003.
 
+**B7. Rule 4 stands and is closed: no automatic graph.** RAG-Anything was rerun with its equation pass, which reached 1,286 of 2,047 tables and equations (30 of 45 papers) before the spending ceiling stopped it. On the 50 questions it scored 26 with its own 14B model, with 50 unsupported statements, and 30 with Claude answering from the material it retrieved, against 50 for keyword search and reading. Questions on papers the pass had covered did no better than the rest (53% against 61%). By the rule written before the run, rule 4 is not revisited until a new tool or a much larger library gives a reason.
+
+**Cost of the closeout round.** $9.44 of RunPod credit against an approved ceiling of $10 (balance $16.82 before, $7.38 after; pod deleted). Both rounds together: $17.20.
+
 **Still not verified after the closeout round**
+
+- RAG-Anything's equation pass covered 63% of its items and its image pass was not run. Its graph was built by a 14B model.
 
 - The answering model, the question writers and both scorers were all Claude. Scoring was blind to which method wrote which answer. No person has scored a sample.
 - The 50 questions no longer separate the best methods from each other. They name their papers, which favours keyword search.
